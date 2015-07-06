@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      Main *********************************************************************
+-->
+<showtext goon="no" doonload="yes" 
+          url="html/5.ProbAtlas.html" >
+@b5. Probabilistic Atlas
+ 
+Here you will see how to use the 
+probabilistic atlas.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Press the "Help" button to the left or
+Press the 'a' key to get started...
+</showtext>
+
+<showtext goon="yes" doonload="yes" 
+          url="html/2.MovingAbout.html" >
+@b5. Probabilistic Atlas
+ 
+Outlines are now being loaded.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+@C1Please wait...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_SetTool("ARROWTOOL");
+  SMI_SetZooms("Coronal","1.000000","1.000000",1);
+  SMI_ShowHideWindow("NVMPROBATLAS","HIDE","406 140 0 0");
+  SMI_WaitForRedraw();
+  SMI_HideShowOutlines("Coronal",0);
+  SMI_HideShowOutlines("Sagittal",0);
+  SMI_HideShowOutlines("Axial",0);
+ 
+  // load outlines if none are loaded
+  SMI_GetNumOutlines(numOtls);
+  if ( numOtls < 1 ) {
+    Print("Loading Outlines...");
+    SMI_HideShowOutlines("Sagittal",1);
+    SMI_HideShowOutlines("Axial",1);
+    SMI_LoadAllOtlFiles();
+  } 
+  else {
+    Print("Not Loading Outlines.");
+  }
+} 
+]]></interpretC>
+
+<showtext goon="no" url="html/5.ProbAtlas.html" >
+@b5. Probabilistic Atlas
+ 
+Outlines have been loaded but are hidden.
+The probabilistic atlas has been warped
+to this particular scan using landmarks.
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Press 'a' to continue...
+</showtext>
+
+<showtext goon="no" url="html/5.ProbAtlas.html" >
+@b5. Probabilistic Atlas
+ 
+Point the mouse to part of the brain
+and press 'p' to bring up the atlas 
+window.  Probabilities of regions 
+will be shown.
+ 
+Double-click to change all views
+then press 'p' with the mouse in 
+other locations to see more.
+ 
+Show labels with 'R' to compare them
+with the atlas.
+ 
+Press 'a' to finish...
+</showtext>
+
+<showtext goon="yes" label="TheEnd">
+That's all she wrote.
+</showtext>
+
+</segmentorscript>

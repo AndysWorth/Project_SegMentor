@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<showtext goon="yes" doonload="yes">
+This won't be seen because the UI is not
+showing.
+ 
+This SegMentor script will calculate
+and save the volumes for this scan,
+count sulci, and connnectivity as well.
+  
+You don't need to do anything, so
+just relax...
+</showtext>
+
+<interpretC goon="yes" doonload="no">
+<![CDATA[ int main(void) {
+  SMI_CalculateVolumes(); // (loads outlins first)
+  //SMI_LoadContour();
+  //SMI_CountSulci();
+  SMI_CalculateConnectivity();
+
+  //
+  // buld strings for paths and result file
+  //
+  SMI_GetPIDStr(pidstr);                // PID
+  SMI_GetSCNStr(scnstr);                // SCN
+  strcat(pidpath,"Data/",pidstr);       // Data/PID
+  strcat(pidpath,pidpath,"/");          // Data/PID/
+  strcat(scnpath,pidpath,scnstr);       // Data/PID/SCN
+
+  //
+  // Save 'Done' file for this task
+  //
+  strcat(statfile,scnpath,"/status/Done_5.1.CalculateVolumes.txt");
+  SMI_AppendTaskDoneFileInfo("5.1. Calculate Volumes", statfile, 1);
+
+  //
+  // Quit and Re-run NVM
+  //
+  // 1=last run 0=more to do, NVM runstring must be <150 characters
+  //SMI_ReRunNVM(1,"-v -loadScript index.xml");
+  SMI_ThatsAllSheWrote();
+  } 
+]]></interpretC>
+
+</segmentorscript>

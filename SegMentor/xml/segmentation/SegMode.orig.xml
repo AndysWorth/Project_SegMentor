@@ -1,0 +1,128 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetScriptMessage("Seg Mode",1,3);
+  } 
+]]></interpretC>
+
+<subscript name="1: Load Contour" loadinto="1">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetStatusMessage("Loading contour... ");
+  SMI_LoadContour();
+  SMI_SetStatusMessage("Done loading contour.");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="2: Save Contour" loadinto="2">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetStatusMessage("Saving contour... ");
+  SMI_SaveContour();
+  SMI_SetStatusMessage("Done saving contour.");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="3: Sulci Menu" loadinto="3">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SulcusMenu();
+   } 
+]]></interpretC>
+</subscript>
+
+<subscript name="4: Parc Menu" loadinto="4">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_LabelSetPopup("parcLabels");
+   } 
+]]></interpretC>
+</subscript>
+
+<subscript name="5: Save All Otls" loadinto="5">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SaveAllOtlFiles(0);
+   } 
+]]></interpretC>
+</subscript>
+
+<subscript name="6: Extract WM" loadinto="6">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetStatusMessage("Starting WM extract... ");
+  SMI_ExtractAndLabelWM();
+  SMI_SetStatusMessage("Done with WM extract.");
+  } 
+]]></interpretC>
+</subscript>
+
+
+
+
+<subscript name="central" loadinto="12">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetCurContour("central");
+  SMI_SetStatusMessage("set sulcus line to 'central'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="postcentral" loadinto="13">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetCurContour("postcentral");
+  SMI_SetStatusMessage("set sulcus line to 'postcentral'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="superior_frontal" loadinto="14">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetCurContour("superior_frontal");
+  SMI_SetStatusMessage("set sulcus line to 'superior_frontal'");
+  } 
+]]></interpretC>
+</subscript>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_HideShowOutlines("Sagittal",0);
+  //SMI_HideShowExtractableContour("Sagittal",0);
+  //SMI_CopyNotInterpolate("Sagittal",1);
+  SMI_HideShowOutlines("Axial",0);
+  //SMI_HideShowExtractableContour("Axial",0);
+  //SMI_CopyNotInterpolate("Axial",1);
+  SMI_ShowHideWindow("SEGMENTOR","HIDE");
+  // show color-filled labels:
+  SMI_HideShowOtlColors("Coronal",1);
+  SMI_HideShowOtlColors("Sagittal",1);
+  SMI_HideShowOtlColors("Axial",1);
+  // make outline colors transparent:
+  SMI_SetEmbeddedOpacityScale("Coronal","Outline","1.0");
+  SMI_SetEmbeddedOpacityScale("Sagittal","Outline","1.0");
+  SMI_SetEmbeddedOpacityScale("Axial","Outline","1.0");
+  } 
+]]></interpretC>
+
+<interpretC goon="no" doonload="yes">
+<![CDATA[ int main(void) {
+  //From WM surface Demo startup files
+  //load all Otl files and contours
+  SMI_LoadAllOtlFiles();
+  SMI_SetStatusMessage("Loading contour... ");
+  SMI_LoadContour();
+  SMI_SetStatusMessage("Done loading contour.");
+  SMI_HideShowContour("Sagittal",0);
+  SMI_HideShowContour("Axial",0);
+  } 
+]]></interpretC>
+
+</segmentorscript>

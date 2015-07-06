@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<showtext goon="yes" doonload="yes" >
+@l@C1 Cingulate Sulcus
+ 
+Outlines are loading and a 3D rendering of cgs 
+will be shown.
+ 
+This is an automatic step.
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","HIDE");
+  SMI_LoadAllOtlFiles();
+ 
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+  //SMI_TurnOn3D(1,1,"0 1.0 118 128 138 0 000 000 000 ");
+  //  Setting 3D view and window position:
+  SMI_3DSetInitialPosition(); // always required
+ 
+  SMI_3DSetWindowLocAndSize(24, 122, 936, 573);
+  SMI_3DSetViewUp(" 0.0", " -1.0", " 0.0");
+
+  //SMI_3DSetClippingRange("221.0", "488.0");
+  //SMI_3DSetFocalPoint("286.0", " 95.0", "101.0");
+  //SMI_3DSetPosition("-157.0", " 46.0", "121.0");
+
+  // Spread out the sulcus a bit
+  SMI_SetImage3DSmoothDist(1);
+ 
+  //  Right Sulci:
+  SMI_TurnOn3D(8,1,"0 1.0 000 000 000 0 000 000 000");
+  //  Right WM
+  SMI_TurnOn3D(5,1,"0 1.0 118 128 138 0 000 000 000 ");
+  
+  SMI_Show3DROISurface();
+
+  SMI_3DAzimuth("90.0");
+  //SMI_3DElevation();
+  SMI_3DZoom("1.8");
+ 
+  //
+  // buld strings for paths and result png picture file
+  //
+  SMI_GetPIDStr(pidstr);                 // PID
+  SMI_GetSCNStr(scnstr);                 // SCN
+  strcat(pidpath,"3D/3Dsgs_",pidstr);    // .../PID
+  strcat(pidpath,pidpath,"_");           // .../PID_
+  strcat(scnpath,pidpath,scnstr);        // .../PID_SCN
+  strcat(fullname,scnpath,".png"); // .../PID_SCN.png
+  SMI_ScreenShot3D(fullname);
+  } 
+]]></interpretC>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_ThatsAllSheWrote();
+  } 
+]]></interpretC>
+
+</segmentorscript>
+

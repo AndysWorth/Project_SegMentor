@@ -1,0 +1,118 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<showtext goon="no" doonload="yes" url="../NVM/Help/Cropping.html">
+This part will guide you through 
+cropping.
+ 
+Hit the Enter key (with the main window selected
+and the mouse over an image) to begin...
+</showtext>
+
+<interpretC goon="yes" doonload="no">
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","SHOW");
+  SMI_ShowHideWindow("LANDMARKS","HIDE");
+  SMI_SetTool("LANDMARKTOOL");
+  SMI_ChooseLandmark("MIN_CROP");
+  SMI_SetTool("ARROWTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="no" doonload="no">
+MIN_CROP
+ 
+Adjust the slices in each view so that the
+projection lines cross at the minimum cropping 
+point. 
+ 
+First double-click on the sagittal 
+image near the upper left corner 
+(superior posterior)
+ 
+Then adjust coronal and axial image
+scroll bars.
+ 
+Click on sagittal image scroll bar to
+set rightmost extent (projection line
+will move to LEFT in coronal image).
+ 
+Press 'a' to continue...
+</showtext>
+
+<interpretC goon="yes" doonload="no">
+<![CDATA[ int main(void) {
+  SMI_SetTool("LANDMARKTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="no" doonload="no">
+Click where the projection lines 
+intersect in the coronal image to
+set the MIN_CROP landmark.
+ 
+Press 'a' to continue...
+</showtext>
+
+<interpretC goon="yes" doonload="no">
+<![CDATA[ int main(void) {
+  SMI_ChooseLandmark("MAX_CROP");
+  SMI_SetTool("ARROWTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="no" doonload="no">
+MAX_CROP
+ 
+Adjust the slices in each view so that the
+projection lines cross at the maximum cropping 
+point. 
+ 
+Click in the middle of the sagittal scroll
+bar so you can see the brain.
+ 
+Double-click on the sagittal 
+image near the lower right corner 
+(inferior anterior)
+ 
+Then adjust coronal and axial image
+scroll bars.
+ 
+Click on sagittal image scroll bar to
+set leftmost extent (projection line
+will move to RIGHT in coronal image).
+ 
+Press 'a' to continue...
+</showtext>
+
+<interpretC goon="yes" doonload="no">
+<![CDATA[ int main(void) {
+  SMI_SetTool("LANDMARKTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="no" doonload="no">
+Click where the projection lines 
+intersect in the coronal image to
+set the MAX_CROP landmark.
+ 
+Press 'a' to SAVE THE LANDMARK FILE
+and continue...
+</showtext>
+
+<interpretC goon="yes" doonload="no">
+<![CDATA[ int main(void) {
+  SMI_SaveLandmark();
+  SMI_ShowHideWindow("LANDMARKS","HIDE");
+  } 
+]]></interpretC>
+
+<showtext goon="no" doonload="no">
+Press 'a' to mark cropping and then
+all preprocessing steps as being done.
+ 
+Then quit and re-run NVM.
+</showtext>
+
+</segmentorscript>

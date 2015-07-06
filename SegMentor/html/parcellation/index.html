@@ -1,0 +1,93 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html;
+      charset=windows-1252">
+    <title>MRI Brain Labeling: Parcellation</title>
+  </head>
+  <body>
+    <h2>
+      <meta charset="utf-8">
+    </h2>
+    <h2><a href="../../index.html">MRI Brain Labeling</a>: Parcellation
+      of Cerebral Cortex<br>
+    </h2>
+    BrainColor Parcellation:<br>
+    <div align="center"><img alt="BrainColor Parcellation"
+        title="BrainColor Parcellation"
+        src="images/BrainColorScreenShot.png" height="646" width="792"><br>
+    </div>
+    <br>
+    Dividing the cerebral cortex into "Parcellation Units" is done by
+    adding "parcellation lines" to the already-labeled cerebral cortex
+    and extracting within these lines and then labeling.&nbsp; In this
+    SegMentor script, each Parcellation Unit (PU) is done on all slices
+    before proceeding to the next PU.<br>
+    <br>
+    To draw parcellation lines, first turn on the "draw-and-go" feature
+    by pressing control-left-click to get the drop-down menu:<br>
+    <blockquote>
+      <blockquote><img alt="ctrl-left-click drop-down menu"
+          title="ctrl-left-click drop-down menu"
+          src="images/Screen%20Shot%202014-02-24%20at%204.12.44%20PM.jpg"
+          height="139" width="244"><br>
+      </blockquote>
+    </blockquote>
+    Select "After drawing, go to next slice" so that once you let go of
+    the mouse button to draw a red contour, NVM will step to the next
+    slice.&nbsp; You can quickly go through all necessary slices using
+    this feature.<br>
+    <br>
+    Once the parcellation lines are drawn, press 'a' and the script will
+    do the rest: step through all slices to extract and label the
+    PU.&nbsp; <br>
+    <br>
+    Extraction is done automatically by 1) selecting a place to start,
+    2) by searching for contours or existing outlines, and 3) making a
+    list of the new outline locations.&nbsp; The extraction start
+    location (or "seed") is chosen by finding the first voxel that has a
+    red contour starting at the upper left and moving down and right:
+    the topmost leftmost red voxel will be found.&nbsp; The start/seed
+    location will be next to this contour voxel either above, below, or
+    to the right depending on the PU.<br>
+    <br>
+    The next automatic extraction step is to outline the PU by making a
+    list of the voxel locations that surround the PU that are either
+    previous outlines or newly drawn contours.&nbsp; From the extraction
+    start location, NVM searches for the first outline or contour voxel
+    by going up (or down, left or right).&nbsp; The script can determine
+    which way to go, but the usual extraction direction is up.&nbsp; <br>
+    <br>
+    The yellow voxels in the image below show various possible
+    start/seed locations adjacent to red parcellation lines. &nbsp; The
+    seed locations can be above, below, left or right of the first red
+    contour voxel found.&nbsp; The cyan lines show an example of the 4
+    extraction directions from an arbitrary seed location: up, down,
+    left or right.
+    <blockquote>
+      <blockquote><img alt="Seed location vs extraction direction"
+          title="Seed location vs extraction direction"
+          src="images/Screen%20Shot%202014-02-24%20at%204.08.51%20PM.jpg"
+          height="657" width="678"><br>
+      </blockquote>
+    </blockquote>
+    <br>
+    A separate SegMentor script is used for each PU so it sets the name
+    of the PU to use as the label, the seed location relative to the
+    first red contour found, and the extraction direction from that
+    seed.&nbsp; The seed location and extraction direction are chosen so
+    that the seed will be inside the new PU.<br>
+    <br>
+    After NVM finds the first outline/contour location it follows
+    adjacent outlines/contours all the way around the new PU and stops
+    when it returns to the first location.&nbsp; The last step in the
+    script is to give the newly-extraction outline the PU label.<br>
+    <br>
+    <br>
+    <br>
+    <ol>
+    </ol>
+    <p><font size="-2">&nbsp; © 2014 Neuromorphometrics, Inc. All rights
+        reserved.</font></p>
+  </body>
+</html>

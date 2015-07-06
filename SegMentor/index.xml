@@ -1,0 +1,217 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      Main To Do Tasks *********************************************************
+-->
+<task label="2012 Subscription" url="index.html">
+
+  <needs> 
+    <name>0. Check Scan Out</name>
+    <filename>xml/checkscanout.xml</filename>
+  </needs> 
+
+  <choice> 
+    <condition_text>Sync</condition_text>
+    <filename>xml/sync.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>Check Scan Back In</condition_text>
+    <filename>xml/checkscanbackin.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>1. Preprocessing</condition_text>
+    <filename>xml/preprocessing.xml</filename>
+  </choice> 
+
+  <choice>
+    <condition_text>2. Basic Segmentation</condition_text>
+    <filename>xml/segmentation.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>3. Parcellation</condition_text>
+    <filename>xml/parcellation.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>4. Quality Assurance</condition_text>
+    <filename>xml/qualityassurance.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>5. Postprocessing</condition_text>
+    <filename>xml/postprocessing.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>6. Visualization</condition_text>
+    <filename>xml/visualization.xml</filename>
+  </choice> 
+
+</task>
+
+<!-- 
+      Ctrl-left-click Pop Up Menu Items ***************************************
+-->
+<subscript name="Add Note" loadinto="11">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_AddNote(1,0,""); // 1 = save notes after adding, 0 = don't ask for name
+  } 
+]]></interpretC>
+</subscript>
+
+<!-- Do On Draw Done Number Scripts -->
+
+<subscript name="After drawing, go to next slice" loadinto="12">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetDoOnDrawDone(15);
+  SMI_SetScriptMessage("Draw then go FORWARD",2,4);
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="After drawing, go to previous slice" loadinto="13">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetDoOnDrawDone(16);
+  SMI_SetScriptMessage("Draw then go BACKWARD",3,4);
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Do nothing after drawing" loadinto="14">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetDoOnDrawDone(0);
+  SMI_SetScriptMessage("",0,0);
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="NextSlice" loadinto="15">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_GetCurrentSlice ("Coronal",curSlice);
+  nextSlice = curSlice + 1;
+  SMI_SetCurrentSlice("Coronal",nextSlice);
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="PrevSlice" loadinto="16">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_GetCurrentSlice ("Coronal",curSlice);
+  nextSlice = curSlice - 1;
+  SMI_SetCurrentSlice("Coronal",nextSlice);
+  } 
+]]></interpretC>
+</subscript>
+
+<!-- 
+      Start ********************************************************************
+-->
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","SHOW","12 140 446 260");
+  SMI_ShowHideWindow("SMTASKLIST","SHOW","12 425 0 0");
+  SMI_ShowHideWindow("LABELS","HIDE","12 850 0 0");
+  SMI_ShowHideWindow("AUTOCONTOUR","HIDE","12 978 0 0");
+  SMI_ShowHideWindow("NOTATIONSWINDOW","HIDE","129 140 0 0");
+  SMI_ShowHideWindow("SANITYWINDOW","HIDE","120 425 0 0");
+  SMI_ShowHideWindow("LANDMARKS","HIDE","331 850 0 0");
+  SMI_ShowHideWindow("HISTO","HIDE","330 779 0 0");
+  //SMI_ShowHideWindow("NVMPROBATLAS","HIDE","0 0 366 170");
+  }
+]]></interpretC>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  // check if this scan is marked as checked out locally
+  ischecked = SMI_GetCheckButtonValue(0,0);
+  Print("Return value from SMI_GetCheckButtonValue was ",ischecked);
+  if (ischecked == 1) {
+    // check if this is the very user that has the scan checked out
+    ret = SMI_CheckMatchTaskDoneFileInfo(0,0);
+    Print("Return value from SMI_CheckMatchTaskDoneFileInfo was ",ret);
+    if (ret != 0) { // then some other user checked out scan
+      SMI_GoTo("SomeOtherCheckedItOut");
+      } // if there is a match
+    else { // same user checked out this scan, all OK, fall through
+      SMI_GoTo("Main");
+      }
+    } // if ischecked
+  // else not checked, user must click button to go on
+  }
+]]></interpretC>
+
+<showtext goon="no" doonload="yes" url="index.html">
+This SegMentor script is your guide for 
+neuroanatomical labeling. 
+ 
+Press the Enter key (with the main window selected
+and the mouse over an image) to begin by checking
+the scan out...
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_GoTo("TheEnd");
+  } 
+]]></interpretC>
+
+<!-- 
+      SomeOtherCheckedItOut ****************************************************
+-->
+<interpretC goon="yes" label="SomeOtherCheckedItOut" >
+<![CDATA[ int main(void) {
+  SMI_ShowTaskDoneFileInfo(0,0);
+  // SMI_SetCheckButtonValue(task-1, subtask-1, value, dontask,donttouchfiles);
+  SMI_SetCheckButtonValue(0,0,0,1,1); 
+  } 
+]]></interpretC>
+
+<showtext goon="no" >
+Ruh Roh!  
+ 
+@l@C1  % 
+ 
+has checked out this scan.  You'll have to get
+them to check it in before you can work.
+ 
+Press 'a' to quite NVM.
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_ThatsAllSheWrote();
+  } 
+]]></interpretC>
+
+<!-- 
+      Main *********************************************************************
+-->
+<showtext goon="no" label="Main" >
+This scan is checked out to you.  You may
+now move about the brain.
+ 
+The scan was NOT sync'd just now but you 
+can use the 'Sync' button to sync at any time.
+ 
+Be sure to use the 'Check Scan Back In'
+button when you are done with this scan.
+ 
+Press Enter (or 'a') to continue...
+</showtext>
+
+<showtext goon="yes" label="TheEnd">
+That's all she wrote.
+</showtext>
+
+</segmentorscript>

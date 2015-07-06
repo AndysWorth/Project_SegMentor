@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  SMI_GetPIDStr(pidstr);           // PID
+  SMI_GetSCNStr(scnstr);           // SCN
+  SMI_GetSEGStr(segstr);           // SEG
+  strcat(pidpath,"Data/",pidstr);  // Data/PID
+  strcat(pidpath,pidpath,"/");     // Data/PID/
+  strcat(scnpath,pidpath,scnstr);  // Data/PID/SCN
+  strcat(otlpath,scnpath,"/otl/"); // Data/PID/SCN/otl
+  strcat(fullpath,otlpath,"glm_contour_RightPUs.bushort.gz");
+  SMI_LoadContour(fullpath);
+  }
+]]></interpretC>
+
+<showtext goon="no" doonload="yes" 
+url="html/parcellation/index.html">
+3.2.RightParcUnits
+This SegMentor script is your guide for 
+labeling the Right Parcellation Units.
+ 
+Hit the 'a' key to begin...
+</showtext>
+
+<task label="Parcellation" url="html/parcellation/index.html">
+<choice>
+  <condition_text>3.2.00. Right PUs Part 01</condition_text>
+  <filename>xml/parcellation/3.2.00.RightPUsPart01.xml</filename>
+</choice>
+
+<choice>
+  <condition_text>3.2.00. Right PUs Part 02</condition_text>
+  <filename>xml/parcellation/3.2.00.RightPUsPart02.xml</filename>
+</choice>
+
+<choice>
+  <condition_text>3.2.00. Right PUs Part 03</condition_text>
+  <filename>xml/parcellation/3.2.00.RightPUsPart03.xml</filename>
+</choice>
+
+<choice>
+  <condition_text>3.2.00. Right PUs Part 04</condition_text>
+  <filename>xml/parcellation/3.2.00.RightPUsPart04.xml</filename>
+</choice>
+
+<choice>
+  <condition_text>3.2.00. Right PUs Part 05</condition_text>
+  <filename>xml/parcellation/3.2.00.RightPUsPart05.xml</filename>
+</choice>
+
+<choice>
+  <condition_text>3.2.00. Extract Right PUs</condition_text>
+  <filename>xml/parcellation/3.2.e.Right.xml</filename>
+</choice>
+
+<choice>
+  <condition_text>3.2.00. Check Right PUs</condition_text>
+  <filename>xml/parcellation/3.2.CheckParcLines.xml</filename>
+</choice>
+
+</task>
+
+<showtext goon="yes" 
+url="html/parcellation/index.html">
+Done.
+</showtext>
+
+</segmentorscript>

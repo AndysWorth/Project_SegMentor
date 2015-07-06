@@ -1,0 +1,466 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","SHOW");
+  SMI_ShowHideWindow("LANDMARKS","HIDE");
+  SMI_SetTool("LANDMARKTOOL");
+  SMI_ChooseLandmark("AC_POINT");
+  SMI_SetTool("ARROWTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="no" doonload="yes" url="html/preprocessing/posnorm/index.html">
+This part will guide you through 
+positional normalization.
+ 
+Hit the Enter key (with the main window selected
+and the mouse over an image) to begin...
+</showtext>
+
+<interpretC goon="yes" doonload="no">
+<![CDATA[ int main(void) {
+  SMI_SetTool("LANDMARKTOOL");
+  SMI_ChooseLandmark("AC_POINT");
+  SMI_SetTool("ARROWTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="no" doonload="yes" url="html/preprocessing/posnorm/locateAC.html">
+The first step is to find the Anterior Commisure
+ 
+Find the sagittal slice that best shows this
+landmark.
+ 
+Double-click on the Sagittal slice to bring the
+other two views into the aproximate location.
+ 
+Adjust all three slice views until the AC is visible
+in all views.
+ 
+Press 'a' to continue...
+</showtext>
+
+<interpretC goon="yes" doonload="no">
+<![CDATA[ int main(void) {
+  SMI_SetTool("LANDMARKTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="no" doonload="no" url="html/preprocessing/posnorm/locateAC.html">
+The landmark tool has been selected for you.
+ 
+Click on the AC point in the coronal view and
+then use the adjustment arrows in the Landmark
+tool window to fine-tune.
+ 
+Press 'a' to go on to set the
+posterior commisure landmark...
+</showtext>
+
+<interpretC goon="yes" doonload="no">
+<![CDATA[ int main(void) {
+  SMI_SetTool("LANDMARKTOOL");
+  SMI_ChooseLandmark("PC_POINT");
+  SMI_SetTool("ARROWTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="no" url="html/preprocessing/posnorm/locatePC.html">
+Again, find the sagittal slice that best shows 
+the posterior commisure.
+ 
+Double-click on the Sagittal slice to bring the
+other two views into the aproximate location.
+ 
+Adjust all three slice views until the PC is visible
+in all views.
+ 
+Press 'a' to continue...
+</showtext>
+
+<interpretC goon="yes" doonload="no">
+<![CDATA[ int main(void) {
+  SMI_SetTool("LANDMARKTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="no" url="html/preprocessing/posnorm/locatePC.html">
+The landmark tool has been selected for you.
+ 
+Click on the PC point in the coronal view and
+then use the adjustment arrows in the Landmark
+tool window to fine-tune.
+ 
+Press 'a' to go on to set the
+mid-sagittal point...
+</showtext>
+
+<interpretC goon="yes" doonload="no">
+<![CDATA[ int main(void) {
+  SMI_SetTool("LANDMARKTOOL");
+  SMI_ChooseLandmark("MID_SAGITTAL_POINT");
+  SMI_SetTool("ARROWTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="no" url="html/preprocessing/posnorm/locateMSP.html">
+Again, find the sagittal slice that best shows 
+the mid-sagittal point.
+ 
+Double-click on the Sagittal slice to bring the
+other two views into the aproximate location.
+ 
+Adjust all three slice views until the MSP is visible
+in all views.
+ 
+Press 'a' to continue...
+</showtext>
+
+<interpretC goon="yes" doonload="no">
+<![CDATA[ int main(void) {
+  SMI_SetTool("LANDMARKTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="no" url="html/preprocessing/posnorm/locateMSP.html">
+The landmark tool has been selected for you.
+ 
+Click on the mid-sagittal point in the coronal 
+view and then use the adjustment arrows in the 
+Landmark tool window to fine-tune.
+ 
+Press 'a' to go on to save the landmark file...
+</showtext>
+
+<interpretC goon="yes" doonload="no">
+<![CDATA[ int main(void) {
+  SMI_SaveLandmark();
+  } 
+]]></interpretC>
+
+<showtext goon="no" doonload="no">
+Check that that worked.
+ 
+Press 'a' to run the pos norm command and
+then the resliced scan will be saved as a new scan.
+</showtext>
+
+<interpretC goon="yes" doonload="no">
+<![CDATA[ int main(void) {
+  SMI_DoSimplePosNorm();
+  SMI_SaveScanAsImg();
+  } 
+]]></interpretC>
+
+<showtext goon="yes" >
+Now copying status files to new scan
+  // for new scan, create directories:
+     status log otl (does otl need to be done?)
+  // Create Done_1.2.PostitionalNormalization.txt status file for old scan
+  // Copy Done_1.2.PostitionalNormalization.txt to new scan
+  // Copy old otl/glm_AutoContour.xml to new scan
+ 
+@C1Please wait...
+</showtext>
+
+<interpretC goon="yes" doonload="no">
+<![CDATA[ int main(void) {
+  SMI_WaitForRedraw();
+
+  //
+  // build strings for paths
+  //
+  SMI_GetPIDStr(pidstr);                // PID
+  SMI_GetSCNStr(scnstr);                // OLDSCN
+  strcat(pidpath,"Data/",pidstr);       // Data/PID
+  strcat(scnpath,pidpath,"/3");         // Data/PID/
+  strcat(scnpath,scnpath,scnstr);       // Data/PID/OLDSCN
+  strcat(otlpath,scnpath,"/otl");       // Data/PID/SCN/otl
+
+  //
+  // find new scan number by locating PID_OLDSCN_PosNormInfo.txt file
+  //
+  strcat(pnfile,otlpath,"/");      // Data/PID/SCN/otl/
+  strcat(pnfile,pnfile,PID);       // Data/PID/SCN/otl/PID
+  strcat(pnfile,pnfile,"_*_PosNormInfo.txt"); // .../PID_*_PosNormInfo.txt
+  strcat(cmd,"ls ",pnfile); // ls .../PID_*_PosNormInfo.txt
+  system(cmd);
+  if (errcode == 0) {
+    Print("No error for ",cmd);
+    }
+  else {
+    Print("Error was ",errcode);
+    Print("  for ",cmd);
+    }
+
+  strcat(statuspath,scnpath,"/status"); // Data/PID/SCN/status
+  Print("SegMentor says pidstr is ",pidstr);
+  Print("              pidpath is ",pidpath);
+  Print("              scnpath is ",scnpath);
+  Print("           statuspath is ",statuspath);
+
+  //
+  // create status directory in new scan
+  //
+  strcat(cmd,"mkdir -p ",statuspath); // mkdir -p Data/PID/SCN/status
+  system(cmd);
+  if (errcode == 0) {
+    Print("No error for ",cmd);
+    }
+  else {
+    Print("Error was ",errcode);
+    Print("  for ",cmd);
+    }
+
+  //
+  // create log directory in new scan (to save a step later)
+  //
+  strcat(cmd0,"mkdir -p ",scnpath); // mkdir -p Data/PID/SCN
+  strcat(cmd,cmd0,"/log"); // mkdir -p Data/PID/3/log
+  system(cmd);
+  if (errcode == 0) {
+    Print("No error for ",cmd);
+    }
+  else {
+    Print("Error was ",errcode);
+    Print("  for ",cmd);
+    }
+
+  //
+  // create otl directory in new scan (does this need to be done?)
+  //
+  strcat(cmd0,"mkdir -p ",scnpath); // mkdir -p Data/PID/SCN
+  strcat(cmd,cmd0,"/otl"); // mkdir -p Data/PID/SCN/otl
+  system(cmd);
+  if (errcode == 0) {
+    Print("No error for ",cmd);
+    }
+  else {
+    Print("Error was ",errcode);
+    Print("  for ",cmd);
+    }
+
+  //
+  // Create Done_1.2.PostitionalNormalization.txt status file for scan 2 
+  //
+  // SMI_SetCheckButtonValue(task-1, subtask-1, value, dontask, donttouchfiles);
+  SMI_SetCheckButtonValue(0,1,1,1,0); 
+
+  //
+  // Copy Done_1.1.BiasCorrection.txt to scan SCN
+  //
+  // cp Data/PID/2/status/Done_1.1.BiasCorrection.txt
+  //    Data/PID/3/status/
+  strcat(cmd0,"cp ",pidpath); // cp Data/PID/
+  strcat(cmd1,cmd0,"/2/status/Done_1.1.BiasCorrection.txt "); 
+  strcat(cmd2,cmd1,pidpath); 
+  strcat(cmd,cmd2,"/3/status/"); 
+  system(cmd);
+  if (errcode == 0) {
+    Print("No error for ",cmd);
+    }
+  else {
+    Print("Error was ",errcode);
+    Print("  for ",cmd);
+    }
+
+  //
+  // Copy Done_1.2.PostitionalNormalization.txt to scan 3
+  //
+  // cp Data/PID/2/status/Done_1.2.PostitionalNormalization.txt
+  //    Data/PID/3/status/
+  strcat(cmd0,"cp ",pidpath); // cp Data/PID/
+  strcat(cmd1,cmd0,"/2/status/Done_1.2.PostitionalNormalization.txt "); 
+  strcat(cmd2,cmd1,pidpath); 
+  strcat(cmd,cmd2,"/3/status/"); 
+  system(cmd);
+  if (errcode == 0) {
+    Print("No error for ",cmd);
+    }
+  else {
+    Print("Error was ",errcode);
+    Print("  for ",cmd);
+    }
+
+  //
+  // Copy 2/otl/glm_AutoContour.xml to scan 3
+  //
+  // cp Data/PID/2/otl/glm_AutoContour.xml Data/PID/3/otl/
+  strcat(cmd0,"cp ",pidpath); // cp Data/PID/
+  strcat(cmd1,cmd0,"/2/otl/glm_AutoContour.xml "); 
+  strcat(cmd2,cmd1,pidpath); 
+  strcat(cmd,cmd2,"/3/otl/"); 
+  system(cmd);
+  if (errcode == 0) {
+    Print("No error for ",cmd);
+    }
+  else {
+    Print("Error was ",errcode);
+    Print("  for ",cmd);
+    }
+
+  } 
+]]></interpretC>
+
+<showtext goon="yes" >
+Now adding .cvsignore files to new scan.
+ 
+@C1Please wait...
+</showtext>
+
+<interpretC goon="yes" doonload="no">
+<![CDATA[ int main(void) {
+  SMI_WaitForRedraw();
+
+  //
+  // create .cvsignore for PID dir (to ignore scan 2 and .DS_Store)
+  //
+  strcat(cmd0,"echo 2 > ",pidpath);
+  strcat(cmd,cmd0,"/.cvsignore");
+  system(cmd);
+  if (errcode == 0) {
+    Print("No error for ",cmd);
+    }
+  else {
+    Print("Error was ",errcode);
+    Print("  for ",cmd);
+    }
+  strcat(cmd0,"echo .DS_Store >> ",pidpath);
+  strcat(cmd,cmd0,"/.cvsignore");
+  system(cmd);
+  if (errcode == 0) {
+    Print("No error for ",cmd);
+    }
+  else {
+    Print("Error was ",errcode);
+    Print("  for ",cmd);
+    }
+
+  //
+  // create .cvsignore for new scan (to ignore asp/ NIFTI/ .DS_Store)
+  //
+  strcat(cmd0,"echo asp > ",scnpath);
+  strcat(cmd,cmd0,"/.cvsignore");
+  system(cmd);
+  if (errcode == 0) {
+    Print("No error for ",cmd);
+    }
+  else {
+    Print("Error was ",errcode);
+    Print("  for ",cmd);
+    }
+  strcat(cmd0,"echo NIFTI > ",scnpath);
+  strcat(cmd,cmd0,"/.cvsignore");
+  system(cmd);
+  if (errcode == 0) {
+    Print("No error for ",cmd);
+    }
+  else {
+    Print("Error was ",errcode);
+    Print("  for ",cmd);
+    }
+  strcat(cmd0,"echo .DS_Store >> ",scnpath);
+  strcat(cmd,cmd0,"/.cvsignore");
+  system(cmd);
+  if (errcode == 0) {
+    Print("No error for ",cmd);
+    }
+  else {
+    Print("Error was ",errcode);
+    Print("  for ",cmd);
+    }
+
+  } 
+]]></interpretC>
+
+<showtext goon="yes" >
+Now adding new scan to cvs repository.
+ 
+@C1Please wait...
+</showtext>
+
+<interpretC goon="yes" doonload="no">
+<![CDATA[ int main(void) {
+  SMI_WaitForRedraw();
+
+  //
+  // add the PID directory to repository (even if already there)
+  //
+  strcat(cmd,"cvs add ",pidpath); // cvs add Data/PID
+  Print("SegMentor says cmd is ",cmd);
+  system(cmd);
+  if (errcode == 0) {
+    Print("No error for ",cmd);
+    }
+  else {
+    Print("Error was ",errcode);
+    Print("  for ",cmd);
+    }
+
+  //
+  // add the new PID/SCN directory to repository
+  //
+  strcat(cmd,"cvs add ",scnpath); // cvs add Data/PID/3
+  Print("SegMentor says cmd is ",cmd);
+  system(cmd);
+  if (errcode == 0) {
+    Print("No error for ",cmd);
+    }
+  else {
+    Print("Error was ",errcode);
+    Print("  for ",cmd);
+    }
+
+  //
+  // add the PID/.cvsignore file
+  //
+  strcat(cmd0,"cvs add ",pidpath); // cvs add Data/PID
+  strcat(cmd,cmd0,"/.cvsignore");  // cvs add Data/PID/.cvsignore
+  Print("SegMentor says cmd is ",cmd);
+  system(cmd);
+  if (errcode == 0) {
+    Print("No error for ",cmd);
+    }
+  else {
+    Print("Error was ",errcode);
+    Print("  for ",cmd);
+    }
+
+  //
+  // finally, call sync script to completely add the new scan
+  //
+  strcat(pidscnstr,pidstr," 3"); // PID 3
+  Print("SegMentor says pidscnstr is ",pidscnstr);
+  ret = SMI_RunHelperApp("sync.command",pidscnstr,0); // cmd args background?
+  if (ret == 0) { // then sync of whole scan was OK
+    SMI_GoTo("SyncOK");
+    } // if sync of status OK
+  } 
+]]></interpretC>
+
+<showtext goon="no" >
+Gack!  The sync had problems!  
+ 
+Please check it out.
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_GoTo("TheEnd");
+  } 
+]]></interpretC>
+
+<showtext goon="no" label="SyncOK" >
+The scan was sync'd with the server.
+ 
+Quit NVM and load the new scan.
+</showtext>
+
+<showtext goon="yes" label="TheEnd">
+That's all she wrote.
+</showtext>
+
+</segmentorscript>

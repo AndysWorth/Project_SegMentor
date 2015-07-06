@@ -1,0 +1,97 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<showtext goon="no" doonload="yes" url="html/qualityassurance/index.html">
+This SegMentor script is your guide for 
+quality assurance. 
+ 
+Hit the Enter key (with the main window selected
+and the mouse over an image) to begin...
+</showtext>
+
+<task label="Quality Assurance" url="html/qualityassurance/index.html">
+
+  <choice>
+    <condition_text>QA Set-up</condition_text>
+    <filename>xml/qualityassurance/QASetup.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>OFG Labels</condition_text>
+    <filename>xml/qualityassurance/Orbital_ParcLabelWin.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>Frontal Labels</condition_text>
+    <filename>xml/qualityassurance/Frontal_ParcLabelWin.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>Medial Labels</condition_text>
+    <filename>xml/qualityassurance/Medial_ParcLabelWin.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>Lateral Labels</condition_text>
+    <filename>xml/qualityassurance/LateralSulcus_ParcLabelWin.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>Temporal Labels</condition_text>
+    <filename>xml/qualityassurance/Temporal_ParcLabelsWin.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>Parietal Labels</condition_text>
+    <filename>xml/qualityassurance/Parietal_ParcLabelWin.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>Lateral Sulcus Labels</condition_text>
+    <filename>xml/qualityassurance/LateralSulcus_ParcLabelWin.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>Occipital Labels</condition_text>
+    <filename>xml/qualityassurance/Occipital_ParcLabelWin.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>EDIT Contours</condition_text>
+    <filename>xml/qualityassurance/EDITContours_ParcLabelWin.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>4.1. Notes Added</condition_text>
+    <filename>xml/qualityassurance/4.1.NotesAdded.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>4.2. Notes Addressed</condition_text>
+    <filename>xml/qualityassurance/4.2.NotesAddressed.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>4.3. Final Anatomical Check</condition_text>
+    <filename>xml/qualityassurance/4.3.FinalAnatomicalCheck.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>4.4. Final Checks of Automated Fixes</condition_text>
+    <filename>xml/qualityassurance/4.4.FinalChecksOfAutoFixes.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>4.5. Fix Monkey</condition_text>
+    <filename>xml/qualityassurance/4.5.FixMonkey.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>4.6. Check Labels With Atlas</condition_text>
+    <filename>xml/qualityassurance/4.6.CheckWithAtlas.xml</filename>
+  </choice>
+
+</task>
+
+</segmentorscript>

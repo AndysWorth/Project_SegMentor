@@ -1,0 +1,158 @@
+<?xml version="1.0"?>
+
+<!-- 
+
+Copy the examples below to get what you want.
+
+The things to change are:
+
+ name: The name of the window.  Each enry must have one but the 
+       last one sticks).  This can be whatever you like. 
+ loadinto: The first two digits are the window number and the
+       second two are the button number within that window.
+       For example: 2001 is the first window and 01 is the first
+       button in that window.  
+       Window numbers must be 20..29
+       Button number can be 1..(whaever fits in the window)
+ subname: The text that shows up in the button.  The first example
+       below is the longest possible name.
+ color: R G and B values copied from (for instance) the 
+       parcLabels.xml file.
+
+Within the 'interpretC' part, you ALSO MUST edit the quoted text
+in SMI_ChooseLabel().  As stated in the comment in the first
+example below, this quoted text must exactly match most of the 
+text from the label file (e.g. parcLabels.xml).  In particular, 
+make sure the spaces match.  The only difference is that instead
+of putting in "Right" or "Left", put in "R-L" for labels that
+appear on the left or right.  For midline structures, just the
+name is needed.
+ 
+-->
+
+<segmentorscript>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","HIDE");
+  } 
+]]></interpretC>
+
+<subscript name="Temporal Labels" loadinto="2501">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2501"
+ subname="TMP"
+ color="34 139 34"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L TMP   temporal pole");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'TMP   temporal pole'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Temporal Labels" loadinto="2502">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2502"
+ subname="STG"
+ color="208 32 144"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L STG   superior temporal gyrus");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'STG   superior temporal gyrus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Temporal Labels" loadinto="2503">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2503"
+ subname="MTG"
+ color="240 230 140"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L MTG   middle temporal gyrus");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'MTG   middle temporal gyrus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Temporal Labels" loadinto="2504">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2504"
+ subname="ITG"
+ color="50 205 50"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L ITG   inferior temporal gyrus");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'ITG   inferior temporal gyrus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Temporal Labels" loadinto="2505">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2505"
+ subname="FuG"
+ color="205 92 92"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L FuG   fusiform gyrus");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'FuG   fusiform gyrus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Temporal Labels" loadinto="2506">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2506"
+ subname="Ent"
+ color="255 255 0"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L Ent   entorhinal area");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'Ent   entorhinal area'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Temporal Labels" loadinto="2507">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2507"
+ subname="PHG"
+ color="255 99 71"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L PHG   parahippocampal gyrus");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'PHG   parahippocampal gyrus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Temporal Labels" loadinto="2508">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2508"
+ subname="LiG"
+ color="0 100 0"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L LiG   lingual gyrus");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'LiG   lingual gyrus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<showtext goon="no" doonload="yes" url="html/qualityassurance/index.html">
+This SegMentor script only makes windows
+with buttons.  That's all.
+</showtext>
+
+</segmentorscript>

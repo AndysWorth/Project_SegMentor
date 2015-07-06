@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  SMI_ClearPossibleLabels("50.0");
+  SMI_SetPossibleLabel("Left Caudate",1);
+  SMI_SetPossibleLabel("Right Caudate",1);
+  SMI_SetPossibleLabel("Left Putamen",1);
+  SMI_SetPossibleLabel("Right Putamen",1);
+  SMI_SetPossibleLabel("Left Pallidum",1);
+  SMI_SetPossibleLabel("Right Pallidum",1);
+  SMI_SetPossibleLabel("Left Accumbens Area",1);
+  SMI_SetPossibleLabel("Right Accumbens Area",1);
+  SMI_SetPossibleLabel("Left vessel",1);
+  SMI_SetPossibleLabel("Right vessel",1);
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+          url="html/segmentation/2.1.CerebralExteriors.html">
+2.4. Basal Ganglia
+ 
+NVM is prepared to label only these:
+     Left Caudate
+     Right Caudate
+     Left Putamen
+     Right Putamen
+     Left Pallidum
+     Right Pallidum
+     Left Accumbens Area
+     Right Accumbens Area
+     Left vessel
+     Right vessel
+ 
+Once you have extracted outlines for those,
+press 'a' to use the probabilistic atlas
+to label those structures.
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_AutoLabelUnlabeled(0,0); // 1=thisSliceNotAll, 1=askFirst
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+url="html/segmentation/2.1.CerebralExteriors.html">
+Done.
+</showtext>
+
+</segmentorscript>

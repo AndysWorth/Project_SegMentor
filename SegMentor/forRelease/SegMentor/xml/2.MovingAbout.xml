@@ -1,0 +1,232 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      Main *********************************************************************
+-->
+<showtext goon="no" doonload="yes" 
+          url="html/2.MovingAbout.html" >
+@b2. Moving About
+ 
+Here you will learn how to load outlines
+and to move about the scan to examine 
+how the scan has been labeled.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Press 'a' to continue...
+</showtext>
+
+<showtext goon="yes" doonload="yes" 
+          url="html/2.MovingAbout.html" >
+@b2. Moving About
+ 
+Outlines and contours are now being 
+loaded.
+ 
+Outlines will show up in green and 
+the red lines you will see are contours.
+ 
+Outlines are the final result and
+contours are temporary lines that
+can be created and edited in various
+ways. 
+ 
+@C1Please wait...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_HideShowOutlines("Sagittal",1);
+  SMI_HideShowOutlines("Axial",1);
+ 
+  // load outlines if none are loaded
+  SMI_GetNumOutlines(numOtls);
+  if ( numOtls < 1 ) {
+    Print("Loading Outlines...");
+    SMI_HideShowOutlines("Sagittal",1);
+    SMI_HideShowOutlines("Axial",1);
+    SMI_LoadAllOtlFiles();
+  } 
+  else {
+    Print("Not Loading Outlines.");
+  }
+  SMI_LoadContour();
+} 
+]]></interpretC>
+
+<showtext goon="no" 
+          url="html/2.MovingAbout.html" >
+@b2. Moving About
+ 
+Outlines and contours are now being 
+loaded.
+ 
+Outlines will show up in green and 
+the red lines you will see are contours.
+ 
+Outlines are the final result and
+contours are temporary lines that
+can be created and edited in various
+ways. 
+ 
+ 
+Press the 'a' key to go on...
+</showtext>
+
+<showtext goon="no" url="html/2.MovingAbout.html#2.1_Loading_Outlines" >
+@b2.1 Loading Outlines
+ 
+This script already loaded outlines but
+pressing the "load otl" button does this
+for the current slices and shift-
+clicking that button loads all slices.
+ 
+Contours have been loaded as well. 
+They can be loaded using the "File"
+menu in the main NVM window. 
+ 
+ 
+ 
+Press the "Help" button to the left or
+press the 'a' key to go on...
+</showtext>
+
+<showtext goon="no" url="html/2.MovingAbout.html#2.2_Mouse-over_Outlines" >
+@b2.2 Mouse-over Outlines
+
+Labels are displayed in green at the top
+of the main NVM window as you move the
+mouse over outlines.
+ 
+Holding the mouse over a contour will
+indicate that it is a contour by telling
+its color.
+ 
+The name of landmarks are shown by
+pointing the mouse at them.
+ 
+ 
+Press the 'a' key to go on...
+</showtext>
+
+<showtext goon="no" url="html/2.MovingAbout.html#2.3_Change_Slices" >
+@b2.3  Change Slices
+ 
+Click on the slice scroll bar or arrow
+at the bottom of a slice image to 
+change the slice.  This moves the
+red "projection lines" in the other views.
+ 
+You can also use the arrow keys on the
+keyboard to change slices.
+ 
+ 
+ 
+ 
+ 
+Press the 'a' key to go on...
+</showtext>
+
+<showtext goon="no" url="html/2.MovingAbout.html#2.4_Arrow_Tool" >
+@b2.4 Arrow Tool
+ 
+When the Arrow Tool is selected, you can
+double-click in one view to jump all
+views to that 3D location.  Control-
+shift-click does the same thing.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Press the 'a' key to go on...
+</showtext>
+
+<showtext goon="no" url="html/2.MovingAbout.html#2.5_ShowHide" >
+@b2.5 Show/Hide
+ 
+Try these keys:
+ 
+  R - show/hide outlines
+  r - show/hide contours
+  T - show hide outlines in color
+  S - show/hide outline left-right colors
+ 
+ 
+ 
+ 
+ 
+ 
+Press the 'a' key to go on...
+</showtext>
+
+<showtext goon="no" url="html/2.MovingAbout.html#2.6_Brightness_Contrast" >
+@b2.6  Brightness, Contrast
+@b   and Transparency
+ 
+Using the Arrow Tool, drag the middle
+mouse to set the brightness and
+contrast.  
+ 
+Adjust transparency of outlines
+by holding down shift when dragging.
+Holding down the option key will adjust
+contour transparency.
+ 
+ 
+ 
+Press the 'a' key to go on...
+</showtext>
+
+<showtext goon="no" url="html/2.MovingAbout.html#2.7_Zoom_Tool" >
+@b2.7  Zoom Tool
+ 
+Click on the Zoom Tool (the magnifying
+glass) and then try these clicks:
+ 
+     zoom in - left button
+    zoom out - right button
+  move slice - middle button
+ 
+ 
+ 
+ 
+ 
+ 
+Press the 'a' key to go on...
+</showtext>
+
+<showtext goon="no" url="html/2.MovingAbout.html#2.8_Landmarks" >
+@b2.8 Landmarks
+ 
+Click on the Landmark Tool (the 3D
+cross-hairs) and then select, for
+instance, the "AC_POINT" landmark to
+jump to it in all views.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Press the 'a' key to go on...
+</showtext>
+
+<showtext goon="yes" label="TheEnd">
+That's all she wrote.
+</showtext>
+
+</segmentorscript>

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<showtext goon="no" doonload="yes" url="html/preprocessing/biascorrection.html">
+This part will guide you through 
+bias correction.
+ 
+Hit the Enter key (with the main window selected
+and the mouse over an image) to begin...
+</showtext>
+
+</segmentorscript>

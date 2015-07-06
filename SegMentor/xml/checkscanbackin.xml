@@ -1,0 +1,123 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  // make sure window is showing so they can read
+  SMI_ShowHideWindow("SEGMENTOR","SHOW");
+  // check if this scan is marked as checked out locally
+  ischecked = SMI_GetCheckButtonValue(0,0);
+  Print("Return value from SMI_GetCheckButtonValue was ",ischecked);
+  if (ischecked == 1) {
+    // check if this is the very user that has the scan checked out
+    ret = SMI_CheckMatchTaskDoneFileInfo(0,0);
+    Print("Return value from SMI_CheckMatchTaskDoneFileInfo was ",ret);
+    if (ret == 0) { // then it was a match
+      SMI_GoTo("Main");
+      } // if there is a match
+    // else checked but no match, fall through
+    } // if ischecked
+  else { // not checked
+    SMI_GoTo("NotCheckedOut");
+    } // else not checked
+  }
+]]></interpretC>
+
+<!-- 
+      SomeOtherCheckedItOut ****************************************************
+-->
+<interpretC goon="yes" label="SomeOtherCheckedItOut" >
+<![CDATA[ int main(void) {
+  SMI_ShowTaskDoneFileInfo(0,0);
+  } 
+]]></interpretC>
+
+<showtext goon="no" >
+Ruh Roh!  
+ 
+@l@C1  % 
+ 
+has checked out this scan.  You'll have to get
+them to check it in before you can work.
+ 
+Press 'a' to quite NVM.
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_GoTo("TheEnd");
+  } 
+]]></interpretC>
+
+<!-- 
+      NotCheckedOut ************************************************************
+-->
+<showtext goon="no" label="NotCheckedOut" >
+Hmmm, this scan is not checked out. 
+
+How could that be?
+</showtext>
+
+<!-- 
+      Main *********************************************************************
+-->
+<showtext goon="yes" label="Main">
+Now checking the scan back in.
+ 
+The check button for '0. Check Scan Out' will be
+un-checked, and this whole scan will be sync'd
+with the cvs server.
+ 
+@C1Please wait...
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_WaitForRedraw();
+  // SMI_SetCheckButtonValue(task-1, subtask-1, value, dontask,donttouchfiles);
+  SMI_SetCheckButtonValue(0,0,0,1,0); // don't ask user, do touch files
+  //SMI_GetPIDSCNStr(pidscnstr);
+  //Print("SegMentor says pidscnstr is ",pidscnstr);
+  //ret = SMI_RunHelperApp("sync.py","-v .",0); // cmd args background?
+  //if (ret == 0) { // then sync of the whole scan was OK
+  ret = system("./bin/sync.py -v .");
+  Print("Return value from sync was ",ret);
+  if (ret == 0) { // then sync of the whole scan was OK
+    SMI_GoTo("NoSyncErrors");
+    } // if sync OK
+  else { // sync error
+    SMI_GoTo("YesSyncError");
+    } // else sync error
+  } 
+]]></interpretC>
+
+<showtext goon="no" label="NoSyncErrors">
+Now checking the scan back in.
+ 
+The check button for '0. Check Scan Out' will be
+un-checked, and this whole scan will be sync'd
+with the cvs server.
+ 
+Please wait.
+
+@C2DONE! (no errors detected)
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_GoTo("TheEnd");
+  } 
+]]></interpretC>
+
+<showtext goon="no" label="YesSyncError" >
+There was an error during the sync.
+ 
+I am so very sad.  :-(
+</showtext>
+
+<showtext goon="no" label="TheEnd">
+That's all she wrote.
+</showtext>
+
+</segmentorscript>

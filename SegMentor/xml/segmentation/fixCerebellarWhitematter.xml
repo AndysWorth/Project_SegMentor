@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      Start ********************************************************************
+-->
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","SHOW","12 140 446 260");
+  SMI_ShowHideWindow("SMTASKLIST","SHOW","12 425 0 0");
+  SMI_ShowHideWindow("LABELS","HIDE","12 779 0 0");
+  SMI_ShowHideWindow("AUTOCONTOUR","HIDE","12 978 0 0");
+  SMI_ShowHideWindow("NOTATIONSWINDOW","HIDE","129 140 0 0");
+  SMI_ShowHideWindow("SANITYWINDOW","HIDE","120 425 0 0");
+  SMI_ShowHideWindow("LANDMARKS","HIDE","331 779 0 0");
+  SMI_ShowHideWindow("HISTO","HIDE","330 779 0 0");
+  //SMI_ShowHideWindow("NVMPROBATLAS","HIDE","0 0 366 170");
+  }
+]]></interpretC>
+
+<showtext goon="yes" doonload="yes" label="GotAutoContour"
+url="html/segmentation/cerebellarWM.html">
+FIX Cerebellum White Matter
+ 
+Loads pieces of outline files:
+ tv fv bs csf lce rce
+ 
+The outlines are now loading...
+ 
+@C1Please wait...
+</showtext>
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+
+  SMI_SetSegmenterPrefix("saved/tv");
+  SMI_LoadAllOtlFiles();
+  SMI_SetSegmenterPrefix("saved/fv");
+  SMI_LoadAllOtlFiles(1); // 1 means merge
+  SMI_SetSegmenterPrefix("saved/bs");
+  SMI_LoadAllOtlFiles(1); // 1 means merge
+  SMI_SetSegmenterPrefix("saved/csf");
+  SMI_LoadAllOtlFiles(1); // 1 means merge
+  SMI_SetSegmenterPrefix("saved/lce");
+  SMI_LoadAllOtlFiles(1); // 1 means merge
+  SMI_SetSegmenterPrefix("saved/rce");
+  SMI_LoadAllOtlFiles(1); // 1 means merge
+  SMI_SetSegmenterPrefix("glm");
+  } 
+]]></interpretC>
+
+<showtext goon="yes" doonload="yes" label="GotAutoContour"
+url="html/segmentation/cerebellarWM.html">
+FIX Cerebellum White Matter
+ 
+Loads pieces of outline files:
+ tv fv bs csf lce rce
+ 
+The outlines are now loading... DONE
+ 
+Now save glm outlines if you dare!
+</showtext>
+
+</segmentorscript>

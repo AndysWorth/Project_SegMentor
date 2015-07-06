@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      Main To Do Tasks *********************************************************
+-->
+<task label="1. Basic Segmentation" url="html/segmentation/index.html">
+
+  <choice>
+    <condition_text>Seg Mode</condition_text>
+    <filename>xml/segmentation/SegMode.xml</filename>
+  </choice>
+
+  <choice> 
+    <condition_text>2.02. Midline Structures</condition_text>
+    <filename>xml/segmentation/2.02.midlinestructures.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>2.03. Exteriors</condition_text>
+    <filename>xml/segmentation/2.03.exteriors.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>2.04. Lateral Ventricals</condition_text>
+    <filename>xml/segmentation/2.04.lateralventricals.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>2.05. Basal Ganglia</condition_text>
+    <filename>xml/segmentation/2.05.basalganglia.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>2.06. Ventral DC</condition_text>
+    <filename>xml/segmentation/2.06.ventraldc.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>2.07. Thalamus Proper</condition_text>
+    <filename>xml/segmentation/2.07.thalamus.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>2.09. Amygdala Hippocampus</condition_text>
+    <filename>xml/segmentation/2.09.amygdalahippocampus.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>2.10. Cerebral White Matter</condition_text>
+    <filename>xml/segmentation/2.10.CerebralWhitematter.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>2.11. Cerebellar White Matter</condition_text>
+    <filename>xml/segmentation/2.11.CerebellarWhitematter.xml</filename>
+  </choice> 
+
+
+</task>
+
+<!-- 
+      Start ********************************************************************
+-->
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","SHOW");
+  SMI_ShowHideWindow("SMTASKLIST","SHOW");
+  }
+]]></interpretC>
+
+<showtext goon="no" doonload="yes" url="index.html">
+This SegMentor script is your guide for 
+neuroanatomical labeling of the basic structures.
+ 
+Press 'a' or the Enter key (with the main window
+selected and the mouse over an image) to begin...
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_GoTo("TheEnd");
+  } 
+]]></interpretC>
+
+<!-- 
+      The End ******************************************************************
+-->
+<showtext goon="yes" label="TheEnd">
+That's all she wrote.
+</showtext>
+
+</segmentorscript>

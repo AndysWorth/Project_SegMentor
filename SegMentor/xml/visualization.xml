@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      Main To Do Tasks *********************************************************
+-->
+<task label="Visualization" url="html/visualization/index.html" >
+
+  <choice>
+    <condition_text>Sulci cgs 3D</condition_text>
+    <filename>xml/visualization/Sulci_cgs3D.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>Sulci cgs 3D Screen Capture</condition_text>
+    <filename>xml/visualization/Sulci_cgs3DScreenCap.xml</filename>
+  </choice>
+
+</task>
+
+<!-- 
+      Start ********************************************************************
+-->
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","SHOW");
+  SMI_ShowHideWindow("SMTASKLIST","SHOW");
+  }
+]]></interpretC>
+
+<showtext goon="no" doonload="yes" url="html/visualization/index.html" >
+This SegMentor script is your guide for 
+visualization. 
+ 
+Select one of the buttons in the To Do List.
+</showtext>
+
+</segmentorscript>

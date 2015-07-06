@@ -1,0 +1,155 @@
+<?xml version="1.0"?>
+
+<!-- 
+
+Copy the examples below to get what you want.
+
+The things to change are:
+
+ name: The name of the window.  Each enry must have one but the 
+       last one sticks).  This can be whatever you like. 
+ loadinto: The first two digits are the window number and the
+       second two are the button number within that window.
+       For example: 2001 is the first window and 01 is the first
+       button in that window.  
+       Window numbers must be 20..29
+       Button number can be 1..(whatever fits in the window)
+ subname: The text that shows up in the button.  The first example
+       below is the longest possible name.
+ color: R G and B values copied from (for instance) the 
+       parcLabels.xml file.
+
+Within the 'interpretC' part, you ALSO MUST edit the quoted text
+in SMI_ChooseLabel().  As stated in the comment in the first
+example below, this quoted text must exactly match most of the 
+text from the label file (e.g. parcLabels.xml).  In particular, 
+make sure the spaces match.  The only difference is that instead
+of putting in "Right" or "Left", put in "R-L" for labels that
+appear on the left or right.  For midline structures, just the
+name is needed.
+ 
+-->
+
+<segmentorscript>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","HIDE");
+  } 
+]]></interpretC>
+
+
+
+<subscript name="Occipital Labels" loadinto="2701">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2701"
+ subname="SOG"
+ color="255 192 203"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L SOG   superior occipital gyrus");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'SOG   superior occipital gyrus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Occipital Labels" loadinto="2702">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2702"
+ subname="MOG"
+ color="51 50 135"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L MOG   middle occipital gyrus");
+  SMI_SetStatusMessage("chose label 'MOG   middle occipital gyrus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Occipital Labels" loadinto="2703">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2703"
+ subname="IOG"
+ color="152 251 152"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L IOG   inferior occipital gyrus");
+  SMI_SetStatusMessage("chose label 'IOG   inferior occipital gyrus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Occipital Labels" loadinto="2704">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2704"
+ subname="OFuG"
+ color="0 255 255"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L OFuG  occipital fusiform gyrus");
+  SMI_SetStatusMessage("chose label 'OFuG  occipital fusiform gyrus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Occipital Labels" loadinto="2705">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2705"
+ subname="LiG"
+ color="0 100 0"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L LiG   lingual gyrus");
+  SMI_SetStatusMessage("chose label 'LiG   lingual gyrus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Medial Labels" loadinto="2706">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2706"
+ subname="Cun"
+ color="250 128 114"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L Cun   cuneus");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'Cun   cuneus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Occipital Labels" loadinto="2707">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2707"
+ subname="Calc"
+ color="100 149 237"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L Calc  calcarine cortex");
+  SMI_SetStatusMessage("chose label 'Calc  calcarine cortex'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Occipital Labels" loadinto="2708">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2708"
+ subname="OCP"
+ color="255 255 0"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L OCP   occipital pole");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'OCP   occipital pole'");
+  } 
+]]></interpretC>
+</subscript>
+
+<showtext goon="no" doonload="yes" url="html/qualityassurance/index.html">
+This SegMentor script only makes windows
+with buttons.  That's all.
+</showtext>
+
+</segmentorscript>

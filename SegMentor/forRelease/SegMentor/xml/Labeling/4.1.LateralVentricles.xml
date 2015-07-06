@@ -1,0 +1,871 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+     Main *********************************************************************
+-->
+<showtext goon="no" doonload="yes" 
+         url="html/4.Labeling/4.1.LateralVentricles.html" >
+@b4.1. Lateral Ventricles
+ 
+This will demonstrate how to create and
+label an outline around the lateral
+ventricles.
+ 
+Click on the Help button for a detailed
+description and then...
+ 
+ 
+ 
+ 
+ 
+ 
+Press 'a' to continue...
+</showtext>
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","SHOW","12 140 390 259");
+  SMI_ShowHideWindow("SMTASKLIST","HIDE","12 425 0 0");
+  SMI_ShowHideWindow("HISTO","HIDE","12 425 0 0");
+  }
+]]></interpretC>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_SetTool("ZOOMTOOL");
+  SMI_SetCurrentSlice("Coronal",173);
+  SMI_RemoveAllOtls(173);
+  SMI_ClearTheContour("Coronal","DELCONTKEY",173);
+  //SMI_SetCenter("Coronal",224,253,0);
+  //SMI_SetZooms("Coronal","1.250000","1.250000",1);
+  //SMI_SetCenter("Coronal",225,231,0);
+  //SMI_SetZooms("Coronal","1.500000","1.500000",1);
+  SMI_SetZooms("Coronal","2.000000","2.000000",1);
+  SMI_SetEmbeddedOpacityScale("Coronal","Outline","1.0");
+  SMI_HideShowOtlColors("Coronal",0);
+  SMI_HideShowContour("Coronal",1);
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+         url="html/4.Labeling/4.1.LateralVentricles.html" >
+@b4.1. Lateral Ventricles
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Press 'a' to draw histogram box...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_SetTool("DRAWTOOL");
+  SMI_TurnOnToThisClick("Coronal",172,129,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,129,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,129,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",170,129,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",169,129,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",168,129,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",167,130,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",167,130,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",166,130,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",166,130,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",165,130,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",165,131,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",164,131,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",164,131,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",163,131,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",162,131,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",162,131,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",161,131,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",161,131,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",161,131,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",160,131,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",160,131,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",160,132,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",160,132,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",161,133,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",161,133,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",161,134,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",161,134,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",162,134,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",162,135,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",162,135,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",162,136,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",162,136,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",162,137,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",162,138,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",162,138,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",163,138,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",163,139,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",163,140,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",163,140,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",163,141,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",164,141,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",164,142,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",164,143,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",164,143,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",164,144,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",165,144,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",165,145,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",165,145,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",165,146,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",166,146,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",166,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",166,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",166,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",166,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",166,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",167,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",167,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",168,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",169,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",169,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",170,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",170,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",172,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",172,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",173,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",173,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",174,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",174,146,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",175,146,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",175,146,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",175,146,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",175,146,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",175,145,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",176,145,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",176,145,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",177,145,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",177,145,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",177,144,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",177,144,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",177,143,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",177,143,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",177,142,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",177,141,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",177,140,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",176,139,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",176,138,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",176,137,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",175,136,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",175,135,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",175,134,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",175,134,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",175,133,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",174,133,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",174,132,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",174,132,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",174,131,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",174,131,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",174,130,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",173,130,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",173,130,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",173,130,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",173,130,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",172,129,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",172,129,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",172,129,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",172,128,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,128,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,127,122,"CLICKDRAG");
+  SMI_DoneDrawing("Coronal");
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+         url="html/4.Labeling/4.1.LateralVentricles.html" >
+@b4.1. Lateral Ventricles
+ 
+Draw histogram box (done)
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Press 'a' to extract that box...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_SetTool("ARROWTOOL");
+  SMI_ExtractEdgeGivenPoint(169,136,122,"EXTRACTALLKEY");
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+         url="html/4.Labeling/4.1.LateralVentricles.html" >
+@b4.1. Lateral Ventricles
+ 
+Draw histogram box (done)
+Extract            (done)
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Press 'a' to take histogram...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_SetTool("HISTOTOOL");
+  SMI_HistoOverOutlineGivenPoint(169,136,122,1);
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+         url="html/4.Labeling/4.1.LateralVentricles.html" >
+@b4.1. Lateral Ventricles
+ 
+Draw histogram box (done)
+Extract            (done)
+Take histogram     (done)
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Press 'a' to clear that outline box...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_SetTool("ARROWTOOL");
+  SMI_RemoveLastOtl(122);
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+         url="html/4.Labeling/4.1.LateralVentricles.html" >
+@b4.1. Lateral Ventricles
+ 
+Draw histogram box (done)
+Extract            (done)
+Take histogram     (done)
+Clear outline box  (done)
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Press 'a' to do mid-peak...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_HistoMidPeak(16,98);
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+         url="html/4.Labeling/4.1.LateralVentricles.html" >
+@b4.1. Lateral Ventricles
+ 
+Draw histogram box (done)
+Extract            (done)
+Take histogram     (done)
+Clear outline box  (done)
+Mid-peak           (done)
+ 
+ 
+ 
+ 
+ 
+ 
+Press 'a' to erase part of contour...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_SetTool("ERASETOOL");
+  SMI_EraseContour("Coronal",158,131,122);
+  SMI_EraseContour("Coronal",159,131,122);
+  SMI_EraseContour("Coronal",159,132,122);
+  SMI_EraseContour("Coronal",160,132,122);
+  SMI_EraseContour("Coronal",161,132,122);
+  SMI_EraseContour("Coronal",161,132,122);
+  SMI_EraseContour("Coronal",161,132,122);
+  SMI_EraseContour("Coronal",162,132,122);
+  SMI_EraseContour("Coronal",162,132,122);
+  SMI_EraseContour("Coronal",163,132,122);
+  SMI_EraseContour("Coronal",163,132,122);
+  SMI_EraseContour("Coronal",163,132,122);
+  SMI_EraseContour("Coronal",164,132,122);
+  SMI_EraseContour("Coronal",164,132,122);
+  SMI_DoneErasing("Coronal");
+  SMI_ChangeEraserSize("PLUSSONE");
+  SMI_ChangeEraserSize("PLUSSONE");
+  SMI_ChangeEraserSize("PLUSSONE");
+  SMI_EraseContour("Coronal",161,131,122);
+  SMI_EraseContour("Coronal",162,131,122);
+  SMI_EraseContour("Coronal",163,131,122);
+  SMI_EraseContour("Coronal",164,131,122);
+  SMI_EraseContour("Coronal",164,131,122);
+  SMI_EraseContour("Coronal",165,131,122);
+  SMI_EraseContour("Coronal",165,131,122);
+  SMI_EraseContour("Coronal",165,131,122);
+  SMI_EraseContour("Coronal",165,130,122);
+  SMI_EraseContour("Coronal",166,130,122);
+  SMI_EraseContour("Coronal",166,130,122);
+  SMI_EraseContour("Coronal",167,130,122);
+  SMI_EraseContour("Coronal",167,130,122);
+  SMI_EraseContour("Coronal",167,130,122);
+  SMI_EraseContour("Coronal",168,130,122);
+  SMI_EraseContour("Coronal",169,130,122);
+  SMI_EraseContour("Coronal",169,130,122);
+  SMI_EraseContour("Coronal",170,130,122);
+  SMI_EraseContour("Coronal",170,130,122);
+  SMI_EraseContour("Coronal",170,130,122);
+  SMI_EraseContour("Coronal",171,130,122);
+  SMI_EraseContour("Coronal",171,130,122);
+  SMI_EraseContour("Coronal",171,130,122);
+  SMI_EraseContour("Coronal",172,130,122);
+  SMI_EraseContour("Coronal",172,130,122);
+  SMI_EraseContour("Coronal",172,130,122);
+  SMI_EraseContour("Coronal",172,131,122);
+  SMI_EraseContour("Coronal",172,131,122);
+  SMI_EraseContour("Coronal",171,131,122);
+  SMI_EraseContour("Coronal",171,131,122);
+  SMI_EraseContour("Coronal",170,131,122);
+  SMI_EraseContour("Coronal",168,131,122);
+  SMI_EraseContour("Coronal",167,131,122);
+  SMI_EraseContour("Coronal",167,131,122);
+  SMI_EraseContour("Coronal",166,131,122);
+  SMI_EraseContour("Coronal",166,132,122);
+  SMI_EraseContour("Coronal",166,132,122);
+  SMI_EraseContour("Coronal",166,132,122);
+  SMI_EraseContour("Coronal",166,132,122);
+  SMI_EraseContour("Coronal",165,132,122);
+  SMI_EraseContour("Coronal",165,132,122);
+  SMI_EraseContour("Coronal",165,133,122);
+  SMI_EraseContour("Coronal",164,133,122);
+  SMI_EraseContour("Coronal",164,133,122);
+  SMI_EraseContour("Coronal",163,133,122);
+  SMI_EraseContour("Coronal",163,133,122);
+  SMI_EraseContour("Coronal",163,134,122);
+  SMI_EraseContour("Coronal",163,134,122);
+  SMI_EraseContour("Coronal",162,135,122);
+  SMI_EraseContour("Coronal",162,135,122);
+  SMI_EraseContour("Coronal",162,136,122);
+  SMI_DoneErasing("Coronal");
+  SMI_EraseContour("Coronal",168,152,122);
+  SMI_EraseContour("Coronal",168,151,122);
+  SMI_EraseContour("Coronal",168,151,122);
+  SMI_EraseContour("Coronal",168,151,122);
+  SMI_EraseContour("Coronal",168,150,122);
+  SMI_EraseContour("Coronal",168,150,122);
+  SMI_EraseContour("Coronal",168,150,122);
+  SMI_EraseContour("Coronal",168,149,122);
+  SMI_EraseContour("Coronal",168,149,122);
+  SMI_EraseContour("Coronal",167,149,122);
+  SMI_EraseContour("Coronal",167,148,122);
+  SMI_EraseContour("Coronal",167,148,122);
+  SMI_EraseContour("Coronal",166,148,122);
+  SMI_EraseContour("Coronal",166,147,122);
+  SMI_EraseContour("Coronal",166,147,122);
+  SMI_EraseContour("Coronal",166,147,122);
+  SMI_EraseContour("Coronal",166,146,122);
+  SMI_EraseContour("Coronal",166,146,122);
+  SMI_EraseContour("Coronal",166,145,122);
+  SMI_EraseContour("Coronal",166,146,122);
+  SMI_EraseContour("Coronal",166,146,122);
+  SMI_EraseContour("Coronal",167,147,122);
+  SMI_EraseContour("Coronal",167,147,122);
+  SMI_EraseContour("Coronal",169,147,122);
+  SMI_EraseContour("Coronal",169,148,122);
+  SMI_EraseContour("Coronal",170,148,122);
+  SMI_EraseContour("Coronal",170,148,122);
+  SMI_EraseContour("Coronal",171,148,122);
+  SMI_EraseContour("Coronal",171,148,122);
+  SMI_EraseContour("Coronal",171,148,122);
+  SMI_EraseContour("Coronal",172,148,122);
+  SMI_EraseContour("Coronal",172,148,122);
+  SMI_EraseContour("Coronal",172,148,122);
+  SMI_EraseContour("Coronal",173,148,122);
+  SMI_EraseContour("Coronal",173,147,122);
+  SMI_EraseContour("Coronal",173,147,122);
+  SMI_EraseContour("Coronal",174,147,122);
+  SMI_EraseContour("Coronal",174,146,122);
+  SMI_EraseContour("Coronal",174,145,122);
+  SMI_EraseContour("Coronal",175,145,122);
+  SMI_EraseContour("Coronal",175,144,122);
+  SMI_EraseContour("Coronal",175,144,122);
+  SMI_EraseContour("Coronal",175,144,122);
+  SMI_EraseContour("Coronal",176,144,122);
+  SMI_EraseContour("Coronal",176,143,122);
+  SMI_EraseContour("Coronal",176,143,122);
+  SMI_EraseContour("Coronal",176,143,122);
+  SMI_EraseContour("Coronal",177,143,122);
+  SMI_EraseContour("Coronal",177,142,122);
+  SMI_EraseContour("Coronal",177,142,122);
+  SMI_EraseContour("Coronal",177,141,122);
+  SMI_EraseContour("Coronal",177,141,122);
+  SMI_EraseContour("Coronal",177,140,122);
+  SMI_DoneErasing("Coronal");
+  SMI_SetTool("ARROWTOOL");
+  SMI_SetTool("ERASETOOL");
+  SMI_EraseContour("Coronal",196,136,122);
+  SMI_EraseContour("Coronal",196,135,122);
+  SMI_EraseContour("Coronal",195,135,122);
+  SMI_EraseContour("Coronal",195,135,122);
+  SMI_EraseContour("Coronal",195,135,122);
+  SMI_EraseContour("Coronal",195,134,122);
+  SMI_EraseContour("Coronal",194,134,122);
+  SMI_EraseContour("Coronal",194,134,122);
+  SMI_EraseContour("Coronal",194,134,122);
+  SMI_EraseContour("Coronal",193,133,122);
+  SMI_EraseContour("Coronal",193,133,122);
+  SMI_EraseContour("Coronal",192,133,122);
+  SMI_EraseContour("Coronal",192,134,122);
+  SMI_EraseContour("Coronal",191,134,122);
+  SMI_EraseContour("Coronal",191,135,122);
+  SMI_EraseContour("Coronal",191,135,122);
+  SMI_EraseContour("Coronal",191,135,122);
+  SMI_EraseContour("Coronal",190,135,122);
+  SMI_EraseContour("Coronal",190,136,122);
+  SMI_EraseContour("Coronal",190,136,122);
+  SMI_EraseContour("Coronal",189,136,122);
+  SMI_EraseContour("Coronal",189,137,122);
+  SMI_EraseContour("Coronal",189,136,122);
+  SMI_EraseContour("Coronal",189,136,122);
+  SMI_EraseContour("Coronal",189,135,122);
+  SMI_EraseContour("Coronal",189,135,122);
+  SMI_EraseContour("Coronal",189,134,122);
+  SMI_EraseContour("Coronal",189,133,122);
+  SMI_EraseContour("Coronal",190,133,122);
+  SMI_EraseContour("Coronal",190,133,122);
+  SMI_EraseContour("Coronal",190,132,122);
+  SMI_EraseContour("Coronal",190,132,122);
+  SMI_EraseContour("Coronal",190,133,122);
+  SMI_EraseContour("Coronal",190,133,122);
+  SMI_EraseContour("Coronal",189,133,122);
+  SMI_EraseContour("Coronal",189,134,122);
+  SMI_EraseContour("Coronal",189,134,122);
+  SMI_EraseContour("Coronal",189,134,122);
+  SMI_EraseContour("Coronal",189,135,122);
+  SMI_EraseContour("Coronal",189,136,122);
+  SMI_EraseContour("Coronal",123,137,122);
+  SMI_EraseContour("Coronal",124,137,122);
+  SMI_EraseContour("Coronal",124,137,122);
+  SMI_EraseContour("Coronal",124,137,122);
+  SMI_EraseContour("Coronal",125,137,122);
+  SMI_EraseContour("Coronal",125,136,122);
+  SMI_EraseContour("Coronal",126,136,122);
+  SMI_EraseContour("Coronal",126,136,122);
+  SMI_EraseContour("Coronal",126,136,122);
+  SMI_EraseContour("Coronal",126,135,122);
+  SMI_EraseContour("Coronal",126,135,122);
+  SMI_EraseContour("Coronal",126,135,122);
+  SMI_EraseContour("Coronal",126,134,122);
+  SMI_EraseContour("Coronal",126,134,122);
+  SMI_EraseContour("Coronal",126,133,122);
+  SMI_EraseContour("Coronal",126,133,122);
+  SMI_EraseContour("Coronal",126,133,122);
+  SMI_EraseContour("Coronal",126,134,122);
+  SMI_EraseContour("Coronal",126,134,122);
+  SMI_EraseContour("Coronal",127,134,122);
+  SMI_EraseContour("Coronal",127,135,122);
+  SMI_EraseContour("Coronal",127,135,122);
+  SMI_EraseContour("Coronal",128,135,122);
+  SMI_EraseContour("Coronal",128,136,122);
+  SMI_EraseContour("Coronal",128,136,122);
+  SMI_EraseContour("Coronal",129,136,122);
+  SMI_EraseContour("Coronal",129,137,122);
+  SMI_EraseContour("Coronal",129,137,122);
+  SMI_EraseContour("Coronal",129,137,122);
+  SMI_DoneErasing("Coronal");
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+         url="html/4.Labeling/4.1.LateralVentricles.html" >
+@b4.1. Lateral Ventricles
+ 
+Draw histogram box (done)
+Extract            (done)
+Take histogram     (done)
+Clear outline box  (done)
+Mid-peak           (done)
+Erase contour      (done)
+ 
+ 
+ 
+ 
+ 
+Press 'a' to save part of contour...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_ExtractEdgeGivenPoint(173,149,122,"EXTRACTALLKEY");
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+         url="html/4.Labeling/4.1.LateralVentricles.html" >
+@b4.1. Lateral Ventricles
+ 
+Draw histogram box (done)
+Extract            (done)
+Take histogram     (done)
+Clear outline box  (done)
+Mid-peak           (done)
+Erase contour      (done)
+Save part          (done)
+ 
+ 
+ 
+ 
+Press 'a' to remove rest of contour...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_ClearTheContour("Coronal","DELCONTKEY",173);
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+         url="html/4.Labeling/4.1.LateralVentricles.html" >
+@b4.1. Lateral Ventricles
+ 
+Draw histogram box (done)
+Extract            (done)
+Take histogram     (done)
+Clear outline box  (done)
+Mid-peak           (done)
+Erase contour      (done)
+Save part          (done)
+Remove rest        (done)
+ 
+ 
+ 
+Press 'a' to draw 2nd box...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_SetTool("DRAWTOOL");  
+  SMI_TurnOnToThisClick("Coronal",192,137,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",191,137,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",191,137,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",190,137,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",190,137,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",189,137,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",188,137,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",187,137,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",186,137,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",185,137,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",185,137,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",184,137,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",184,137,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",183,138,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",182,138,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",181,138,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",180,138,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",180,138,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",179,138,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",179,138,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",178,138,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",178,138,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",177,139,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",177,139,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",176,139,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",176,139,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",175,139,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",174,140,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",173,140,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",173,140,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",172,140,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",172,140,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,140,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,140,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,141,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,141,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,142,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,142,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,143,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,143,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,144,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,145,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,146,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,149,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,149,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,150,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,150,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,151,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,151,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",171,151,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",172,151,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",172,151,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",173,151,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",174,150,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",174,150,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",175,150,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",176,149,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",177,149,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",177,149,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",178,149,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",178,149,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",179,149,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",179,149,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",180,149,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",180,149,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",181,149,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",181,149,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",182,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",182,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",183,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",183,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",184,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",184,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",185,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",185,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",185,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",185,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",186,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",187,148,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",187,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",187,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",188,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",188,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",188,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",189,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",189,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",189,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",190,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",190,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",190,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",191,147,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",191,146,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",191,146,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",191,146,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",192,146,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",192,145,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",193,145,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",193,145,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",193,145,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",193,144,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",193,144,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",193,143,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",193,143,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",193,143,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",193,142,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",193,142,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",193,141,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",193,141,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",193,140,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",192,140,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",192,140,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",192,140,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",192,139,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",192,139,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",192,139,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",192,138,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",191,138,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",191,138,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",191,137,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",191,137,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",191,137,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",191,136,122,"CLICKDRAG");
+  SMI_TurnOnToThisClick("Coronal",191,136,122,"CLICKDRAG");
+  SMI_DoneDrawing("Coronal");
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+         url="html/4.Labeling/4.1.LateralVentricles.html" >
+@b4.1. Lateral Ventricles
+ 
+Draw histogram box (done)
+Extract            (done)
+Take histogram     (done)
+Clear outline box  (done)
+Mid-peak           (done)
+Erase contour      (done)
+Save part          (done)
+Remove rest        (done)
+Draw 2nd box       (done)
+ 
+ 
+Press 'a' to take histogram
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_SetTool("HISTOTOOL");
+  SMI_ExtractEdgeGivenPoint(180,144,122,"EXTRACTALLKEY");
+  SMI_HistoOverOutlineGivenPoint(177,141,122,1);
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+         url="html/4.Labeling/4.1.LateralVentricles.html" >
+@b4.1. Lateral Ventricles
+ 
+...
+Extract            (done)
+Take histogram     (done)
+Clear outline box  (done)
+Mid-peak           (done)
+Erase contour      (done)
+Save part          (done)
+Remove rest        (done)
+Draw 2nd box       (done)
+Take histogram     (done)
+ 
+Press 'a' to clear that outline box...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_SetTool("ARROWTOOL");
+  SMI_RemoveLastOtl(122);
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+         url="html/4.Labeling/4.1.LateralVentricles.html" >
+@b4.1. Lateral Ventricles
+ 
+...
+Take histogram     (done)
+Clear outline box  (done)
+Mid-peak           (done)
+Erase contour      (done)
+Save part          (done)
+Remove rest        (done)
+Draw 2nd box       (done)
+Take histogram     (done)
+Clear outline box  (done)
+ 
+Press 'a' to do mid-peak and extract 
+ventricles...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_HistoMidPeak(17,68);
+  SMI_ExtractEdgeGivenPoint(147,170,122,"EXTRACTALLKEY");
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+         url="html/4.Labeling/4.1.LateralVentricles.html" >
+@b4.1. Lateral Ventricles
+ 
+...
+Mid-peak           (done)
+Erase contour      (done)
+Save part          (done)
+Remove rest        (done)
+Draw 2nd box       (done)
+Take histogram     (done)
+Clear outline box  (done)
+Mid-peak           (done)
+Extract ventricles (done)
+ 
+Press 'a' to clear the contour and 
+extract each ventricle...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_ClearTheContour("Coronal","DELCONTKEY",173);
+  SMI_RemoveLastOtl(122);
+  SMI_RemoveLastOtl(122); // yes, twice!
+  SMI_ExtractEdgeGivenPoint(147,147,122,"EXTRACTALLKEY");
+  SMI_ExtractEdgeGivenPoint(168,148,122,"EXTRACTALLKEY");
+  SMI_ClearTheContour("Coronal","DELCONTKEY",173);
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+         url="html/4.Labeling/4.1.LateralVentricles.html" >
+@b4.1. Lateral Ventricles
+ 
+...
+Save part          (done)
+Remove rest        (done)
+Draw 2nd box       (done)
+Take histogram     (done)
+Clear outline box  (done)
+Mid-peak           (done)
+Extract ventricles (done)
+Clear contour      (done)
+Extract ventricles (done)
+ 
+Press 'a' to label right and left 
+ventricles...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("HISTO","HIDE","12 425 0 0");
+  SMI_ShowHideWindow("LABELS","SHOW","12 425 0 0");
+  SMI_SetTool("LABELTOOL");
+  SMI_ChooseLabel("R-L Lateral Ventricle");
+  SMI_SetOutlineLabel(150,150,122);
+  SMI_SetOutlineLabel(170,148,122);
+  SMI_HideShowOtlColors("Coronal",1);
+  SMI_SetTool("ARROWTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+         url="html/4.Labeling/4.1.LateralVentricles.html" >
+@b4.1. Lateral Ventricles
+ 
+Done!
+ 
+Click on the Help button to review the
+steps or...
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Press 'a' to go back...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SMTASKLIST","SHOW","12 425 0 0");
+  SMI_ShowHideWindow("LABELS","HIDE","12 425 0 0");
+  } 
+]]></interpretC>
+
+</segmentorscript>

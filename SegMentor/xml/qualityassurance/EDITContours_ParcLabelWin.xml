@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+
+<!-- 
+
+Copy the examples below to get what you want.
+
+The things to change are:
+
+ name: The name of the window.  Each enry must have one but the 
+       last one sticks).  This can be whatever you like. 
+ loadinto: The first two digits are the window number and the
+       second two are the button number within that window.
+       For example: 2001 is the first window and 01 is the first
+       button in that window.  
+       Window numbers must be 20..29
+       Button number can be 1..(whatever fits in the window)
+ subname: The text that shows up in the button.  The first example
+       below is the longest possible name.
+ color: R G and B values copied from (for instance) the 
+       parcLabels.xml file.
+
+Within the 'interpretC' part, you ALSO MUST edit the quoted text
+in SMI_ChooseLabel().  As stated in the comment in the first
+example below, this quoted text must exactly match most of the 
+text from the label file (e.g. parcLabels.xml).  In particular, 
+make sure the spaces match.  The only difference is that instead
+of putting in "Right" or "Left", put in "R-L" for labels that
+appear on the left or right.  For midline structures, just the
+name is needed.
+ 
+-->
+
+<segmentorscript>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","HIDE");
+  } 
+]]></interpretC>
+
+
+<subscript name="Occipital Labels" loadinto="2801">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2801"
+ subname="YELLOW"
+ color="255 255 000"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_SetCurContour("EDITS_YELLOW");
+  SMI_SetStatusMessage("set sulcus line to 'EDITS_YELLOW'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Occipital Labels" loadinto="2802">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2802"
+ subname="CYAN"
+ color="000 255 255"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_SetCurContour("EDITS_CYAN");
+  SMI_SetStatusMessage("set sulcus line to 'EDITS_CYAN'");
+  } 
+]]></interpretC>
+</subscript>
+
+
+<showtext goon="no" doonload="yes" url="html/qualityassurance/index.html">
+This SegMentor script only makes windows
+with buttons.  That's all.
+</showtext>
+
+</segmentorscript>

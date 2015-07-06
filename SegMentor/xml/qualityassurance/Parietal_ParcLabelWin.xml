@@ -1,0 +1,140 @@
+<?xml version="1.0"?>
+
+<!-- 
+
+Copy the examples below to get what you want.
+
+The things to change are:
+
+ name: The name of the window.  Each enry must have one but the 
+       last one sticks).  This can be whatever you like. 
+ loadinto: The first two digits are the window number and the
+       second two are the button number within that window.
+       For example: 2001 is the first window and 01 is the first
+       button in that window.  
+       Window numbers must be 20..29
+       Button number can be 1..(whaever fits in the window)
+ subname: The text that shows up in the button.  The first example
+       below is the longest possible name.
+ color: R G and B values copied from (for instance) the 
+       parcLabels.xml file.
+
+Within the 'interpretC' part, you ALSO MUST edit the quoted text
+in SMI_ChooseLabel().  As stated in the comment in the first
+example below, this quoted text must exactly match most of the 
+text from the label file (e.g. parcLabels.xml).  In particular, 
+make sure the spaces match.  The only difference is that instead
+of putting in "Right" or "Left", put in "R-L" for labels that
+appear on the left or right.  For midline structures, just the
+name is needed.
+ 
+-->
+
+<segmentorscript>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","HIDE");
+  } 
+]]></interpretC>
+
+
+
+<subscript name="Parietal Labels" loadinto="2601">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2601"
+ subname="PoG"
+ color="0 255 127"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L PoG   postcentral gyrus");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'PoG   postcentral gyrus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Parietal Labels" loadinto="2602">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2602"
+ subname="PO"
+ color="210 180 140"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L PO    parietal operculum");
+  SMI_SetStatusMessage("chose label 'PO    parietal operculum'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Parietal Labels" loadinto="2603">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2603"
+ subname="SMG"
+ color="255 165 0"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L SMG   supramarginal gyrus");
+  SMI_SetStatusMessage("chose label 'SMG   supramarginal gyrus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Parietal Labels" loadinto="2604">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2604"
+ subname="MPoG"
+ color="122 135 50"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L MPoG  postcentral gyrus medial segment");
+  SMI_SetStatusMessage("chose label 'MPoG  postcentral gyrus medial segment'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Parietal Labels" loadinto="2605">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2605"
+ subname="SPL"
+ color="245 222 179"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L SPL   superior parietal lobule");
+  SMI_SetStatusMessage("chose label 'SPL   superior parietal lobule'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Parietal Labels" loadinto="2606">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2606"
+ subname="AnG"
+ color="205 91 69"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L AnG   angular gyrus");
+  SMI_SetStatusMessage("chose label 'AnG   angular gyrus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Parietal Labels" loadinto="2607">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2607"
+ subname="PCu"
+ color="39 64 139"
+ position="0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L PCu   precuneus");
+  SMI_SetStatusMessage("chose label 'PCu   precuneus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<showtext goon="no" doonload="yes" url="html/qualityassurance/index.html">
+This SegMentor script only makes windows
+with buttons.  That's all.
+</showtext>
+
+</segmentorscript>

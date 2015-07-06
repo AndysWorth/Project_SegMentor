@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetScriptMessage("Parcellation Mode",0,5);
+  } 
+]]></interpretC>
+
+<!-- 
+      Start ********************************************************************
+-->
+
+<showtext goon="yes" 
+url="html/parcellation/index.html">
+This SegMentor script sets up NVM to do
+parcellation.
+ 
+It loads outlines and contours, creates 
+buttons and ctrl-menu items, and sets up
+the display of color-filled transparent
+labels.  
+
+Outlines are loading...
+
+@C1Please Wait.
+</showtext>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_HideShowOutlines("Sagittal",0);
+  //SMI_HideShowExtractableContour("Sagittal",0);
+  SMI_CopyNotInterpolate("Sagittal",1);
+  SMI_HideShowOutlines("Axial",0);
+  //SMI_HideShowExtractableContour("Axial",0);
+  SMI_CopyNotInterpolate("Axial",1);
+  //
+  // show color-filled labels:
+  SMI_HideShowOtlColors("Coronal",1);
+  SMI_HideShowOtlColors("Sagittal",1);
+  SMI_HideShowOtlColors("Axial",1);
+  // make outline colors transparent:
+  SMI_SetEmbeddedOpacityScale("Coronal","Outline","0.2");
+  SMI_SetEmbeddedOpacityScale("Sagittal","Outline","0.1");
+  SMI_SetEmbeddedOpacityScale("Axial","Outline","0.1");
+  } 
+]]></interpretC>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  //From WM surface Demo startup files
+  //load all Otl files and contours
+  //SMI_ShowHideWindow("SEGMENTOR","HIDE");
+  SMI_LoadAllOtlFiles();
+  SMI_SetStatusMessage("Loading contour... ");
+  SMI_LoadContour();
+  SMI_SetStatusMessage("Done loading contour.");
+  SMI_HideShowContour("Sagittal",0);
+  SMI_HideShowContour("Axial",0);
+  } 
+]]></interpretC>
+
+<showtext goon="no" doonload="yes" 
+url="html/parcellation/index.html">
+This SegMentor script sets up NVM to do
+parcellation.
+ 
+It loads outlines and contours, creates 
+buttons and ctrl-menu items, and sets up
+the display of color-filled transparent
+labels.  That's all.
+ 
+Ready!
+</showtext>
+
+</segmentorscript>

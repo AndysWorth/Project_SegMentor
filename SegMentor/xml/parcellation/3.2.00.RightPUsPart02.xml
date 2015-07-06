@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<showtext goon="no" doonload="yes" >
+Right Parcellation Part 02
+ 
+Hit the 'a' to continue...  
+</showtext>
+
+<task label="Right Parcellation Part 02" url="html/parcellation/index.html">
+
+  <choice>
+  <condition_text>3.2.11 Right GRe</condition_text>
+  <filename>xml/parcellation/3.2.11.RightGRe.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.12 Right MFC</condition_text>
+  <filename>xml/parcellation/3.2.12.RightMFC.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.13 Right ACgG</condition_text>
+  <filename>xml/parcellation/3.2.13.RightACgG.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.14 Right MSFG</condition_text>
+  <filename>xml/parcellation/3.2.14.RightMSFG.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.15 Right MCgG</condition_text>
+  <filename>xml/parcellation/3.2.15.RightMCgG.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.16 Right PCgG</condition_text>
+  <filename>xml/parcellation/3.2.16.RightPCgG.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.17 Right Cun</condition_text>
+  <filename>xml/parcellation/3.2.17.RightCun.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.18 Right PCu</condition_text>
+  <filename>xml/parcellation/3.2.18.RightPCu.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.19 Right PrG</condition_text>
+  <filename>xml/parcellation/3.2.19.RightPrG.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.20 Right PoG</condition_text>
+  <filename>xml/parcellation/3.2.20.RightPoG.xml</filename>
+  </choice>
+
+</task></segmentorscript>

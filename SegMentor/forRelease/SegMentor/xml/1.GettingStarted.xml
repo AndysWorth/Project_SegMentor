@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      Main *********************************************************************
+-->
+<showtext goon="no" doonload="yes" url="html/1.GettingStarted.html" >
+@b1. Getting Started
+ 
+This SegMentor script will give you a
+guided tour of NVM.
+ 
+At any time, you can use the features of
+NVM or you can press the 'a' key for
+'advance' to go on to the next step.
+ 
+You can also press the "Help" button on
+the left in this SegMentor window to
+bring up a web page that describes this
+step of the script.
+ 
+Please press 'a' to advance...
+</showtext>
+
+<showtext goon="no" doonload="yes" url="html/1.GettingStarted.html" >
+@b1. Getting Started
+ 
+You have advanced to the next part of
+this script!
+ 
+If you have not already done it,
+pressing the Help button now will
+provide an overview of what you are
+seeing.
+ 
+ 
+ 
+Press 'a' to mark the "Getting Started"
+task as done and go to the next task in
+the To Do List...
+</showtext>
+
+<showtext goon="yes" label="TheEnd">
+That's all she wrote.
+</showtext>
+
+</segmentorscript>

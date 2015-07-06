@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetScriptMessage("Seg Mode",1,3);
+  } 
+]]></interpretC>
+
+<!-- 
+      Number Buttons setup *****************************************************
+-->
+<subscript name="1: Save All Otls" loadinto="1">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SaveAllOtlFiles(0);
+   } 
+]]></interpretC>
+</subscript>
+
+<subscript name="2: Save Contour" loadinto="2">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetStatusMessage("Saving contour... ");
+  SMI_SaveContour();
+  SMI_SetStatusMessage("Done saving contour.");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="9: Extract WM" loadinto="9">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetStatusMessage("Starting WM extract... ");
+  SMI_ExtractAndLabelWM();
+  SMI_SetStatusMessage("Done with WM extract.");
+  } 
+]]></interpretC>
+</subscript>
+
+<!-- 
+      Start ********************************************************************
+-->
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_SetStatusMessage("Loading contour... ");
+  SMI_LoadContour();
+  SMI_SetStatusMessage("Done loading contour.");
+  } 
+]]></interpretC>
+
+<showtext goon="no" doonload="yes"
+url="html/segmentation/2.1.CerebralExteriors.html">
+Seg Mode
+ 
+</showtext>
+
+</segmentorscript>

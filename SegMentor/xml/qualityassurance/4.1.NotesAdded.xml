@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      Start ********************************************************************
+-->
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","SHOW");
+  SMI_ShowHideWindow("NOTATIONSWINDOW","SHOW");
+  }
+]]></interpretC>
+
+<showtext goon="no" doonload="yes" url="html/qualityassurance/index.html">
+This is a placeholder.
+ 
+Basically, once notations have been
+added to this scan and there are no
+more to be added, check this item
+off in the To Do list.
+That's it.
+</showtext>
+
+</segmentorscript>
+

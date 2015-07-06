@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<showtext goon="yes" doonload="yes">
+This won't be seen because the UI is not showing.
+This SegMentor script will load all
+outlines and run a test of AutoLabeling.
+ 
+You don't need to do anything, so
+just relax...
+</showtext>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_LoadAllOtlFiles();
+  SMI_InitAutoLabel("50.0");
+  SMI_AutoLabelUnlabeled(0,0); // 1=thisSliceNotAll, 1=askFirst
+  SMI_ThatsAllSheWrote();
+  } 
+]]></interpretC>
+
+</segmentorscript>

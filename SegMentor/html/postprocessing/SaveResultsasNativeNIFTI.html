@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html;
+      charset=ISO-8859-1">
+    <title>Preprocessing: Positional Normalization: Locate AC</title>
+  </head>
+  <body>
+    <h2><a href="./index.html">Postprocessing</a>: Save Results as
+      native size NIFTI<br>
+    </h2>
+    <p>This will write out the scan and outlines as two NIFTI formatted
+      .nii files:<br>
+    </p>
+    <blockquote>
+      <p><tt>/PID/SCN/NIFTI/</tt><tt><br>
+        </tt><tt>&nbsp;&nbsp;&nbsp; PID_SCN.nii&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp; - the MRI scan as a NIFTI file.</tt><tt><br>
+        </tt><tt>&nbsp;&nbsp;&nbsp; PID_SCN_SEG.nii&nbsp;&nbsp;&nbsp;
+          &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; - the
+          labeled volume as a NIFTI file.</tt><tt><br>
+        </tt><tt>&nbsp;&nbsp;&nbsp;
+          PID_SCN_SEG_LabelMap.xml&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; -
+          mapping from names to voxel values</tt><br>
+      </p>
+    </blockquote>
+    These files will be tar'd together and the result will be put in the
+    main (top) project folder:<br>
+    <blockquote><tt>Result/</tt><tt><br>
+      </tt><tt>&nbsp;&nbsp;&nbsp; PID_SCN.tgz</tt><br>
+    </blockquote>
+    And then the .nii and LabelMap files will be deleted.<br>
+    <blockquote>
+      <p> </p>
+    </blockquote>
+    <hr>
+    <p><font size="-2">&nbsp; &copy; 2005-2012 Neuromorphometrics, Inc.
+        All rights reserved.</font></p>
+  </body>
+</html>

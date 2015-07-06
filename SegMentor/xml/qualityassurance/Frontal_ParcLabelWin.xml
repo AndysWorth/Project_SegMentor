@@ -1,0 +1,185 @@
+<?xml version="1.0"?>
+
+<!-- 
+
+Copy the examples below to get what you want.
+
+The things to change are:
+
+ name: The name of the window.  Each enry must have one but the 
+       last one sticks).  This can be whatever you like. 
+ loadinto: The first two digits are the window number and the
+       second two are the button number within that window.
+       For example: 2001 is the first window and 01 is the first
+       button in that window.  
+       Window numbers must be 20..29
+       Button number can be 1..(whaever fits in the window)
+ subname: The text that shows up in the button.  The first example
+       below is the longest possible name.
+ color: R G and B values copied from (for instance) the 
+       parcLabels.xml file.
+
+Within the 'interpretC' part, you ALSO MUST edit the quoted text
+in SMI_ChooseLabel().  As stated in the comment in the first
+example below, this quoted text must exactly match most of the 
+text from the label file (e.g. parcLabels.xml).  In particular, 
+make sure the spaces match.  The only difference is that instead
+of putting in "Right" or "Left", put in "R-L" for labels that
+appear on the left or right.  For midline structures, just the
+name is needed.
+ 
+-->
+
+<segmentorscript>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","HIDE");
+  } 
+]]></interpretC>
+
+
+
+<subscript name="Frontal Labels" loadinto="2201">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2201"
+ subname="FRP"
+ color="0 238 0">
+<![CDATA[ int main(void) {
+  // This is what actually sets the label, it MUST match exactly
+  //  with what is in the parcLabels.xml file:
+  SMI_ChooseLabel("R-L FRP   frontal pole");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'R-L FRP   frontal pole'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Frontal Labels" loadinto="2202">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2202"
+ subname="SFG"
+ color="255 218 185">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L SFG   superior frontal gyrus");
+  SMI_SetStatusMessage("chose label 'SFG   superior frontal gyrus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Frontal Labels" loadinto="2203">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2203"
+ subname="MSFG"
+ color="218 112 214">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L MSFG  superior frontal gyrus medial segment");
+  SMI_SetStatusMessage("chose label 'MSFG  superior frontal gyrus medial segment'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Frontal Labels" loadinto="2204">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2204"
+ subname="MFC"
+ color="160 32 240">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L MFC   medial frontal cortex");
+  SMI_SetStatusMessage("chose label 'MFC   medial frontal cortex'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Frontal Labels" loadinto="2205">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2205"
+ subname="MFG"
+ color="0 206 209">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L MFG   middle frontal gyrus");
+  SMI_SetStatusMessage("chose label 'MFG   middle frontal gyrus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Frontal Labels" loadinto="2206">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2206"
+ subname="TrIFG"
+ color="127 255 212">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L TrIFG triangular part of the inferior frontal gyrus");
+  SMI_SetStatusMessage("chose label 'TrIFG triangular part of the inferior frontal gyrus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Frontal Labels" loadinto="2207">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2207"
+ subname="OpIFG"
+ color="100 50 100">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L OpIFG opercular part of the inferior frontal gyrus");
+  SMI_SetStatusMessage("chose label 'OpIFG opercular part of the inferior frontal gyrus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Frontal Labels" loadinto="2208">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2208"
+ subname="OrIFG"
+ color="178 34 34">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L OrIFG orbital part of the inferior frontal gyrus");
+  SMI_SetStatusMessage("chose label 'OrIFG orbital part of the inferior frontal gyrus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Frontal Labels" loadinto="2209">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2209"
+ subname="PrG"
+ color="238 0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L PrG   precentral gyrus");
+  SMI_SetStatusMessage("chose label 'PrG   precentral gyrus'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Medial Labels" loadinto="2210">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2210"
+ subname="SMC"
+ color="238 130 238">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L SMC   supplementary motor cortex");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'SMC   supplementary motor cortex'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="Medial Labels" loadinto="2211">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2211"
+ subname="MPrG"
+ color="135 50 74">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L MPrG  precentral gyrus medial segment");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'MPrG  precentral gyrus medial segment'");
+  } 
+]]></interpretC>
+</subscript>
+
+<showtext goon="no" doonload="yes" url="html/qualityassurance/index.html">
+This SegMentor script only makes windows
+with buttons.  That's all.
+</showtext>
+
+</segmentorscript>

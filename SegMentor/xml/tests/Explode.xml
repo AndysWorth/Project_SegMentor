@@ -1,0 +1,135 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","HIDE");
+  SMI_LoadAllOtlFiles();
+  } 
+]]></interpretC>
+
+<subscript name="1: Right PUs" loadinto="1">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+  //  Setting 3D view and window position:
+  //SMI_3DSetInitialPosition(); // always required
+  //SMI_3DSetClippingRange("313.621","730.954");
+  //SMI_3DSetDistance(497.849);
+  //SMI_3DSetFocalPoint("78.3125","74.95","97.325");
+  //SMI_3DSetPosition("78.3125","74.95","595.174");
+  //SMI_3DSetThickness("417.333");
+  //SMI_3DSetViewUp("0.0","-1.0","0.0");
+  //SMI_3DSetWindowLocAndSize(23,122,666,563);
+  //  Coronal Slice:
+  //SMI_TurnOn3D(1,1,"0 1.0 118 128 138 0 000 000 000 ");
+  //  Right Parcellation Units:
+  //SMI_TurnOn3D(4,3,"0 1.0 118 128 138 0 000 000 000 ");
+  //  Left Parcellation Units:
+  //SMI_TurnOn3D(4,4,"0 1.0 118 128 138 0 000 000 000 ");
+  //  All Parcellation Units:
+  //SMI_TurnOn3D(4,5,"0 1.0 118 128 138 0 000 000 000 ");
+  //  Right Parcellation Units on GM:
+  //SMI_TurnOn3D(4,6,"0 1.0 108 110 148 0 000 000 000 ");
+  //  Right Parcellation Units on GM:
+  //SMI_TurnOn3D(4,7,"0 1.0 108 110 148 0 000 000 000 ");
+  //  Right Parcellation Units on WM:
+  //SMI_TurnOn3D(5,3,"0 1.0 108 110 148 0 000 000 000 ");
+  //  Left Parcellation Units on WM:
+  //SMI_TurnOn3D(5,4,"0 1.0 108 110 148 0 000 000 000 ");
+  //  Right Labeled Regions:
+  //SMI_TurnOn3D(6,1,"0 1.0 118 128 138 0 000 000 000 ");
+  //  Left Labeled Regions:
+  //SMI_TurnOn3D(6,2,"0 1.0 118 128 138 0 000 000 000 ");
+  //  All Labeled Regions:
+  //SMI_TurnOn3D(6,3,"0 1.0 118 128 138 0 000 000 000 ");
+  //  Right Subcortical Regions
+  //SMI_TurnOn3D(7,1,"0 1.0 118 128 138 0 000 000 000 ");
+  //  Left Subcortical Regions
+  //SMI_TurnOn3D(7,2,"0 1.0 118 128 138 0 000 000 000 ");
+  //  All Subcortical Regions
+  //SMI_TurnOn3D(7,3,"0 1.0 118 128 138 0 000 000 000 ");
+  //  Right PUs as surface
+  SMI_TurnOn3D(9,1,"0 1.0 118 124 138 0 000 000 000 ");
+  //  Left PUs as surface
+  //SMI_TurnOn3D(9,2,"0 1.0 118 124 138 0 000 000 000 ");
+  //
+  // this one string can only be 150 characters in total length!
+  //SMI_Add3DROISurface("Left_Caudate 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Right_Caudate 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Left_Amygdala 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Right_Amygdala 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Left_Accumbens_Area 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Right_Accumbens_Area 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Left_Hippocampus 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Right_Hippocampus 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Left_Pallidum 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Right_Pallidum 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Left_Putamen 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Right_Putamen 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Left_Thalamus_Proper 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Right_Thalamus_Proper 0 1.0 118 128 138 0 000 000 000 ");
+  SMI_Show3DROISurface();
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="2: Left PUs" loadinto="2">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+  //  Coronal Slice:
+  //SMI_TurnOn3D(1,1,"0 1.0 118 128 138 0 000 000 000 ");
+  //  Right Parcellation Units:
+  //SMI_TurnOn3D(4,3,"0 1.0 118 128 138 0 000 000 000 ");
+  //  Left Parcellation Units:
+  //SMI_TurnOn3D(4,4,"0 1.0 118 128 138 0 000 000 000 ");
+  //  All Parcellation Units:
+  //SMI_TurnOn3D(4,5,"0 1.0 118 128 138 0 000 000 000 ");
+  //  Right Parcellation Units on GM:
+  //SMI_TurnOn3D(4,6,"0 1.0 108 110 148 0 000 000 000 ");
+  //  Right Parcellation Units on GM:
+  //SMI_TurnOn3D(4,7,"0 1.0 108 110 148 0 000 000 000 ");
+  //  Right Parcellation Units on WM:
+  //SMI_TurnOn3D(5,3,"0 1.0 108 110 148 0 000 000 000 ");
+  //  Left Parcellation Units on WM:
+  //SMI_TurnOn3D(5,4,"0 1.0 108 110 148 0 000 000 000 ");
+  //  Right Labeled Regions:
+  //SMI_TurnOn3D(6,1,"0 1.0 118 128 138 0 000 000 000 ");
+  //  Left Labeled Regions:
+  //SMI_TurnOn3D(6,2,"0 1.0 118 128 138 0 000 000 000 ");
+  //  All Labeled Regions:
+  //SMI_TurnOn3D(6,3,"0 1.0 118 128 138 0 000 000 000 ");
+  //  Right Subcortical Regions
+  //SMI_TurnOn3D(7,1,"0 1.0 118 128 138 0 000 000 000 ");
+  //  Left Subcortical Regions
+  //SMI_TurnOn3D(7,2,"0 1.0 118 128 138 0 000 000 000 ");
+  //  All Subcortical Regions
+  //SMI_TurnOn3D(7,3,"0 1.0 118 128 138 0 000 000 000 ");
+  //  Right PUs as surface
+  //SMI_TurnOn3D(9,1,"0 1.0 118 124 138 0 000 000 000 ");
+  //  Left PUs as surface
+  SMI_TurnOn3D(9,2,"0 1.0 118 124 138 0 000 000 000 ");
+  //
+  // this one string can only be 150 characters in total length!
+  //SMI_Add3DROISurface("Left_Caudate 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Right_Caudate 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Left_Amygdala 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Right_Amygdala 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Left_Accumbens_Area 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Right_Accumbens_Area 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Left_Hippocampus 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Right_Hippocampus 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Left_Pallidum 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Right_Pallidum 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Left_Putamen 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Right_Putamen 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Left_Thalamus_Proper 0 1.0 118 128 138 0 000 000 000 ");
+  //SMI_Add3DROISurface("Right_Thalamus_Proper 0 1.0 118 128 138 0 000 000 000 ");
+  SMI_Show3DROISurface();
+  } 
+]]></interpretC>
+</subscript>
+
+</segmentorscript>

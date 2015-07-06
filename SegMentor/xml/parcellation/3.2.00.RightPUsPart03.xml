@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<showtext goon="no" doonload="yes" >
+Right Parcellation Part 03
+ 
+Hit the 'a' to continue...  
+</showtext>
+
+<task label="Right Parcellation Part 03" url="html/parcellation/index.html">
+
+  <choice>
+  <condition_text>3.2.21 Right SMC</condition_text>
+  <filename>xml/parcellation/3.2.21.RightSMC.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.22 Right MPrG</condition_text>
+  <filename>xml/parcellation/3.2.22.RightMPrG.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.23 Right MPoG</condition_text>
+  <filename>xml/parcellation/3.2.23.RightMPoG.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.24 Right SFG</condition_text>
+  <filename>xml/parcellation/3.2.24.RightSFG.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.25 Right MFG</condition_text>
+  <filename>xml/parcellation/3.2.25.RightMFG.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.26 Right LOrG</condition_text>
+  <filename>xml/parcellation/3.2.26.RightLOrG.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.27 Right OpIFG</condition_text>
+  <filename>xml/parcellation/3.2.27.RightOpIFG.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.28 Right TrIFG</condition_text>
+  <filename>xml/parcellation/3.2.28.RightTrIFG.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.29 Right OrIFG</condition_text>
+  <filename>xml/parcellation/3.2.29.RightOrIFG.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.30 Right Ent</condition_text>
+  <filename>xml/parcellation/3.2.30.RightEnt.xml</filename>
+  </choice>
+
+</task></segmentorscript>

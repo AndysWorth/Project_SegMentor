@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      Main *********************************************************************
+-->
+<showtext goon="no" doonload="yes" 
+          url="html/6.More.html" >
+@b6. More
+ 
+Thank you for running this NVM demo!
+ 
+NVM can do a lot more.  Please 
+contact Neuromorphometrics with any
+questions or comments.
+
+We look forward to your feedback!
+</showtext>
+
+</segmentorscript>

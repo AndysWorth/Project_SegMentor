@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<showtext goon="no" doonload="yes" >
+Left Parcellation Part 01
+ 
+Hit the 'a' to continue...  
+</showtext>
+
+<task label="Left Parcellation Part 01" url="html/parcellation/index.html">
+
+  <choice>  <condition_text>3.1.01 Left PIns</condition_text>
+  <filename>xml/parcellation/3.1.01.LeftPIns.xml</filename>
+  </choice>
+
+  <choice>  <condition_text>3.1.02 Left AIns</condition_text>
+  <filename>xml/parcellation/3.1.02.LeftAIns.xml</filename>
+  </choice>
+
+  <choice>  <condition_text>3.1.03 Left TMP</condition_text>
+  <filename>xml/parcellation/3.1.03.LeftTMP.xml</filename>
+  </choice>
+
+  <choice>  <condition_text>3.1.04 Left MOrG</condition_text>
+  <filename>xml/parcellation/3.1.04.LeftMOrG.xml</filename>
+  </choice>
+
+  <choice>  <condition_text>3.1.05 Left FRP</condition_text>
+  <filename>xml/parcellation/3.1.05.LeftFRP.xml</filename>
+  </choice>
+
+  <choice>  <condition_text>3.1.06 Left SCA</condition_text>
+  <filename>xml/parcellation/3.1.06.LeftSCA.xml</filename>
+  </choice>
+
+  <choice>  <condition_text>3.1.07 Left Calc</condition_text>
+  <filename>xml/parcellation/3.1.07.LeftCalc.xml</filename>
+  </choice>
+
+  <choice>  <condition_text>3.1.08 Left OCP</condition_text>
+  <filename>xml/parcellation/3.1.08.LeftOCP.xml</filename>
+  </choice>
+
+  <choice>  <condition_text>3.1.09 Left AOrG</condition_text>
+  <filename>xml/parcellation/3.1.09.LeftAOrG.xml</filename>
+  </choice>
+
+  <choice>  <condition_text>3.1.10 Left POrG</condition_text>
+  <filename>xml/parcellation/3.1.10.LeftPOrG.xml</filename>
+  </choice>
+
+</task></segmentorscript>

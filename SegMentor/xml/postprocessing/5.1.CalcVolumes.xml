@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<showtext goon="no" doonload="yes" 
+          url="html/postprocessing/CalculateVolumes.html" >
+This SegMentor script will calculate
+and save the volumes for this scan,
+and connnectivity as well.
+ 
+NVM will quit and run the script in
+the background.
+  
+You don't need to do anything except
+press 'a' to get it started, so
+just relax...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  //
+  // buld strings for paths and result file
+  //
+  SMI_GetPIDStr(pidstr);                // PID
+  SMI_GetSCNStr(scnstr);                // SCN
+  strcat(pidpath,"-spreadsheetFileName Volumes/",pidstr); // .../PID
+  strcat(pidpath,pidpath,"_");                            // .../PID_
+  strcat(scnpath,pidpath,scnstr);                         // .../PID_SCN
+  strcat(arg0,scnpath,"_seg_Volumes.csv"); // .../PID_SCN_seg_Volumes.csv 
+  // -spreadsheetFileName Volumes/${PID}_${SCN}_seg_Volumes.csv 
+  strcat(arg1,arg0," -voxCountMethod 0 -noUI -v");
+  strcat(arg2,arg1," -loadScript xml/postprocessing/5.1.e1.CalcVolumes.xml");
+
+  // -spreadsheetFileName Volumes/1111_3_seg_Volumes.csv -voxCountMethod 0 
+  // -noUI -v -loadScript xml/postprocessing/5.1.e1.CalcVolumes.xml
+  // 1=last run 0=more to do, NVM runstring must be <150 characters
+  //SMI_ReRunNVM(0,arg2);
+  SMI_ThatsAllSheWrote();
+  } 
+]]></interpretC>
+    
+</segmentorscript>

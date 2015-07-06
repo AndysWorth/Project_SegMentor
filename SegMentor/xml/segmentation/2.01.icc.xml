@@ -1,0 +1,149 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      Start ********************************************************************
+-->
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  //
+  // buld strings for paths and result files
+  //
+  SMI_GetPIDStr(pidstr);                // PID
+  SMI_GetSCNStr(scnstr);                // SCN
+  SMI_GetSEGStr(segstr);                // SEG
+  strcat(pidpath,"Data/",pidstr);       // Data/PID
+  strcat(pidpath,pidpath,"/");          // Data/PID/
+  strcat(scnpath,pidpath,scnstr);       // Data/PID/SCN
+ 
+  SMI_SetSegmenterPrefix("icc");
+  SMI_SetTool("LABELTOOL");
+  SMI_SetTool("CONTOURTOOL");
+  SMI_ChooseLabel("R-L icc");
+  SMI_SetCurContour(0); // Red
+  SMI_SetAssignLabelButton(1);
+ 
+  // check if ICC AutoContour was finished
+  strcat(statfile,scnpath,"/status/Done_2.01.01.ICCAutoContours.txt");
+  strcat(cmd,"ls ",statfile);
+  res = system(cmd);
+  Print("Result ",res);
+  if (res == 0) {
+    SMI_GoTo("GotAutoContour");
+    }
+  } 
+]]></interpretC>
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("AUTOCONTOUR","SHOW");
+  SMI_AddAutoContour("ICC",0);
+  SMI_SetAutoContourColor("ICC:1234",1); // 1 is red
+  SMI_SelectAutoContour("ICC:1234"); // 1234 is ignored
+  } 
+]]></interpretC>
+
+<showtext goon="no" doonload="yes"
+url="html/segmentation/ICC/ICC.html">
+2.01.01 Intra-Cranial Cavity
+ 
+The Segmenter Prefix has been set to 'icc'.
+
+The first step is to set up AutoContours
+for the ICC: move to represenatative
+slices in the scan and use the Contour Tool
+to set and adjust the Red iso-intensity value
+for the Cerebral Exterior.
+ 
+Press 'Help' for more information.  Press 'a'
+when done to save the AutoContour file...
+</showtext>
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  SMI_SaveAutoContour();
+  // Save 'Done' file for this task
+  SMI_AppendTaskDoneFileInfo("2.01.01 Save ICC AutoContours", statfile,1);
+  SMI_GoTo("Label");
+  } 
+]]></interpretC>
+
+<showtext goon="no" label="GotAutoContour"
+url="html/segmentation/ICC/ICC.html">
+2.01.02 Intra-Cranial Cavity
+ 
+AutoContours have been saved.
+ 
+Draw exteriors in every other slice.
+Then press 'a' to interpolate.
+</showtext>
+
+<interpretC goon="yes" label="Label"
+>
+<![CDATA[ int main(void) {
+  SMI_LoadAutoContour();
+  SMI_ShowHideWindow("AUTOCONTOUR","SHOW");
+  SMI_SetAutoContourColor("ICC:1234",1); // 1 is red
+  SMI_SelectAutoContour("ICC:1234"); // 1234 is ignored
+  } 
+]]></interpretC>
+
+<showtext goon="yes" 
+url="html/segmentation/ICC/ICC.html">
+2.01.03 Intra-Cranial Cavity
+ 
+Now you can draw and extract the ICC
+in every other slice.  When done,
+Select 'Interpolse chosen label' in
+the Label Tool 'Label' menu.
+ 
+When you've got all ICCs done, press 'a'
+to go on to check left-right.
+</showtext>
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  //SMI_LoadAllOtlFiles();
+  SMI_HideShowOtlLRColors("Coronal",1);
+  SMI_HideShowOtlLRColors("Sagittal",1);
+  SMI_HideShowOtlLRColors("Axial",1);
+  SMI_SetCurrentSlice("Sagittal",1);
+  } 
+]]></interpretC>
+
+<showtext goon="yes" doonload="yes"
+url="html/segmentation/ICC/ICC_Left-Right.html">
+2.11. Intra-Cranial Cavity
+ 
+The Segmenter Prefix has been set to 'icc'
+and the outlines are loading now...
+ 
+Please wait.
+</showtext>
+
+<showtext goon="no" doonload="yes"
+url="html/segmentation/ICC/ICC.html">
+2.11. Intra-Cranial Cavity
+ 
+The Segmenter Prefix has been set to 'icc'
+and the outlines are loaded.
+ 
+When you've got all ICCs done, press 'a'
+to save all outlines and mark this step
+as done.
+</showtext>
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  SMI_SaveAllOtlFiles(0);
+  SMI_SetSegmenterPrefix("glm");
+  } 
+]]></interpretC>
+
+<showtext goon="yes" label="TheEnd" >
+That's all she wrote.
+</showtext>
+
+</segmentorscript>

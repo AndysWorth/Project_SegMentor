@@ -1,0 +1,224 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  // make sure window is showing so they can read
+  SMI_ShowHideWindow("SEGMENTOR","SHOW");
+  // check if this scan is marked as checked out locally
+  //ischecked = SMI_GetCheckButtonValue(0,0);
+  //Print("Return value from SMI_GetCheckButtonValue was ",ischecked);
+  //if (ischecked == 1) {
+    // check if this is the very user that has the scan checked out
+    //ret = SMI_CheckMatchTaskDoneFileInfo(0,0);
+    //Print("Return value from SMI_CheckMatchTaskDoneFileInfo was ",ret);
+    //if (ret != 0) { // then some other user checked out scan
+      //SMI_GoTo("SomeOtherCheckedItOut");
+      //} // if there is a match
+    //else { // same user checked out this scan, all OK, fall through
+      //SMI_GoTo("Main");
+      //}
+    //} // if ischecked
+  // else not checked, user must click button to go on
+  }
+]]></interpretC>
+
+<showtext goon="yes" doonload="yes" >
+0. Check Scan Out
+ 
+Now checking the scan out.
+ 
+Need to sync the status of this scan to
+see if it can be checked out....
+ 
+@C1Please wait...
+</showtext>
+ 
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  // sync the status directory to see if this scan is checked out
+  //SMI_GetPIDSCNStr(pidscnstr);
+  //Print("SegMentor says pidscnstr is ",pidscnstr);
+  //strcat(psdstr,pidscnstr," status");
+  //Print("SegMentor says psdstr is ",psdstr);
+  // SMI_RunHelperApp(cmd args background?)
+  //ret = SMI_RunHelperApp("sync.py --onlyupdate","-v .",0); 
+  //if (ret == 0) { // then sync was OK
+  ret = system("./bin/sync.py -v -o .");
+  Print("Return value from sync was ",ret);
+  if (ret == 0) { // then sync of the whole scan was OK
+    SMI_GoTo("ContinuedBelow"); // go on to check who checked scan out
+    } // if 
+  else { // sync error, fall through to say so
+    Print("ERROR: Problem sync'ing.  Return value was ",ret);
+    } // else sync error
+  }
+]]></interpretC>
+
+<!-- 
+      Sync Error ***************************************************************
+-->
+<showtext goon="no" label="SyncError" >
+Ruh Roh!  There was an error when trying to
+run sync.py.  Please email the Terminal
+output to Andy.
+ 
+Press 'a' to quite NVM.
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_ThatsAllSheWrote();
+  } 
+]]></interpretC>
+
+<!-- 
+      ContinuedBelow ***********************************************************
+-->
+<showtext goon="yes" label="ContinuedBelow" >
+The status directory has been sync'd with the
+server.  Now seeing if this scan is checked out...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_WaitForRedraw();
+  // sync just sync'd, set check boxes from what was found in files
+  SMI_SetDoneValuesFromFiles(0);
+  // check if this scan is marked as checked out on the server
+  ischecked = SMI_GetCheckButtonValue(0,0);
+  Print("Return value from SMI_GetCheckButtonValue was ",ischecked);
+  if (ischecked == 1) {
+    // check if this is the very user that has the scan checked out
+    ret = SMI_CheckMatchTaskDoneFileInfo(0,0);
+    Print("Return value from SMI_CheckMatchTaskDoneFileInfo was ",ret);
+    if (ret == 0) { // then current user already checked out scan
+      SMI_GoTo("Main");
+      } // if there is a match
+    // else checked but to a different user, fall through
+    } // if ischecked
+  else { // not checked, so check it out for them
+    SMI_GoTo("CheckOut");
+    }  // else not checked, so let the check it out
+  }
+]]></interpretC>
+
+<!-- 
+      SomeOtherCheckedItOut ****************************************************
+-->
+<interpretC goon="yes" label="SomeOtherCheckedItOut" >
+<![CDATA[ int main(void) {
+  SMI_ShowTaskDoneFileInfo(0,0);
+  // SMI_SetCheckButtonValue(task-1, subtask-1, value, dontask,donttouchfiles);
+  SMI_SetCheckButtonValue(0,0,0,1,1); 
+  } 
+]]></interpretC>
+
+<showtext goon="no" >
+Ruh Roh!  
+ 
+@l@C1  % 
+ 
+has checked out this scan.  You'll have to get
+them to check it in before you can work.
+ 
+Press 'a' to quite NVM.
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_ThatsAllSheWrote();
+  } 
+]]></interpretC>
+
+<!-- 
+      Check Out ****************************************************************
+-->
+<showtext goon="yes" label="CheckOut">
+Now checking the scan out.
+ 
+The check box in the To Do list above will
+be checked to mark this scan as checked
+out.  Then the scan will be sync'd with 
+the cvs server.
+ 
+That will enable the rest of the To Do
+List items.
+  
+@C1Please wait...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_WaitForRedraw();
+  // SMI_SetCheckButtonValue(task-1, subtask-1, value, dontask,donttouchfiles);
+  SMI_SetCheckButtonValue(0,0,1,1,0); 
+  //SMI_GetPIDSCNStr(pidscnstr);
+  //Print("SegMentor says pidscnstr is ",pidscnstr);
+  //strcat(psdstr,pidscnstr," status");
+  //Print("SegMentor says psdstr is ",psdstr);
+  //ret = SMI_RunHelperApp("sync.py","-v .",0); // cmd args background?
+  //if (ret == 0) { // then sync of whole scan was OK
+  ret = system("./bin/sync.py -v .");
+  Print("Return value from sync was ",ret);
+  if (ret == 0) { // then sync of the whole scan was OK
+    SMI_LoadNotes(); // reload any notes from server
+    SMI_GoTo("SyncOK");
+    } // if sync of status OK
+  else { // sync had problem
+    SMI_GoTo("SyncProblem");
+    } // else sync had problem
+  } 
+]]></interpretC>
+
+<showtext goon="no" label="SyncOK" >
+Now checking the scan out.
+ 
+The check box in the To Do list above will
+be checked to mark this scan as checked
+out.  Then the scan will be sync'd with 
+the cvs server.
+ 
+That will enable the rest of the To Do
+List items.
+  
+Please wait...  
+
+@C2Done!
+ 
+Press 'a' to continue...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_GoTo("Main");
+  } 
+]]></interpretC>
+
+<showtext goon="no" label="SyncProblem" >
+There was a Problem with sync'ing. 
+ 
+Please see the terminal output.
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_GoTo("TheEnd");
+  } 
+]]></interpretC>
+
+<!-- 
+       Main Script *************************************************************
+-->
+<showtext goon="no" label="Main" url="index.html" >
+The scan is checked out to you.
+ 
+Feel free to have your way with it.
+</showtext>
+
+<showtext goon="yes" label="TheEnd">
+That's all she wrote.
+</showtext>
+
+</segmentorscript>

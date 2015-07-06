@@ -1,0 +1,101 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html;
+      charset=windows-1252">
+    <title>ADNI30: Basic Seg: Exteriors from ICC</title>
+  </head>
+  <body>
+    <h2><a href="../../index.html">MRI Brain Labeling</a>: <a
+        href="index.html">Segmentation</a>: Exteriors from ICC<br>
+    </h2>
+    <p>Labeling the Exteriors in general is described in the <a
+        href="exteriors.html">here</a>.<br>
+    </p>
+    <hr size="2" width="100%"><br>
+    The following describes how to automatically extract and label
+    Cerebral Exteriors.
+    <h3>Prerequisite: </h3>
+    <p>The ICC, and the following regions must already be labeled:<br>
+    </p>
+    <blockquote>3rd, 4th Ventricle, Inf Lat Vent, vessel, CSF, Brain
+      Stem, <br>
+      Accumbens Area, Amygdala, Caudate, Hippocampus, Lateral Ventricle,
+      Pallidum, Putamen, Thalamus Proper, and Ventral DC.<br>
+    </blockquote>
+    <h3>Step 1: Set Exterior AutoContours<br>
+    </h3>
+    <blockquote>
+    </blockquote>
+    <p>The "Exterior" AutoContour values need to be set so iso-intensity
+      contours look right on all slices.&nbsp; See <a
+href="file:///Volumes/GammaVelorum/NMM/ACIT_Siemens_CIBM/ADNI30/SegMentor/html/segmentation/exteriors.html">this
+        description</a> for how.&nbsp; The script will select the
+      Contour Tool, open the AutoContour Window and add a contour called
+      "Exterior".&nbsp; It will initially have an intensity threshold of
+      0.&nbsp; You will need to set the threshold in representative
+      slices and then the intermediate slices will be interpolated
+      between these set values.&nbsp; When you change to any slice, the
+      Exterior AutoContour will be drawn in red.<br>
+    </p>
+    <p>First, go to a middle coronal slice and left-click near the
+      cerebral exterior to set an iso-intensity threshold, then
+      right-drag the mouse to adjust the value so it captures the
+      Cerebral Exterior.&nbsp; When you are happy with it, click "Set to
+      current intensity" in the AutoContour window.&nbsp; Then do the
+      same for anterior and posterior slices until the contour looks
+      right for the entire scan.<br>
+    </p>
+    <p>When done, press 'a' and the script will save the AutoContour
+      values.<br>
+    </p>
+    <h3>Step 2: "HiExt" AutoContours<br>
+    </h3>
+    <p><br>
+    </p>
+    Set the "HiExt" (high exterior) iso-intensity contour.&nbsp; This
+    threshold should be almost to the WM border.&nbsp; This threshold
+    will be used to draw "sulci": The threshold will be decreased until
+    it squishes out all intensities but it keeps the last pixel before
+    removing it so it gets a multi-threshold line that represents sulci.<br>
+    <br>
+    The script will load previously created outlines for ICC, all
+    ventricles, brain stem, and subcortical regions.<br>
+    <p>This step requires some initial set-up and then it can be done in
+      two ways: 1) slice-by-slice by pressing the "<b>1: Extract Ext</b>"
+      button which is the same as pressing the number "1" key, or 2) by
+      continuing with the script to do all slices at once.</p>
+    <br>
+    <h3>Slice-by-Slice Exterior Extraction</h3>
+    For each slice, assuming the prerequisites are done, pressing the "<b>1:
+
+
+
+      Extract Ext</b>" button will automatically extract Exteriors.<br>
+    <p>When you press the "<b>1: Extract Ext</b>" button, it should
+      ignore dark voxels (CSF) inside the ICC and then extract and label
+      the Exteriors.&nbsp; It does not actually use the contours that
+      you see so you cannot draw and erase contours.&nbsp; Instead, it
+      uses the intensity of the currently set contour to take a
+      threshold of the scan inside the ICC outlines.<br>
+    </p>
+    <h3>All Slice Script Exterior Extraction<br>
+    </h3>
+    <p>For this to work, you must first have already extracted and
+      labeled the ICC, all ventricles and brain stem, and then you must
+      set up the AutoContour called "Exterior" that has the proper
+      intensity to exclude CSF on all slices.&nbsp; The script will
+      start at the first slice that has ICC labeled and step through to
+      the last one.&nbsp; It will use the "Exterior" intensity to take a
+      threshold inside the ICC outline and will exclude CSF and then
+      extract and label the Exterior.<br>
+    </p>
+    <p>So, first set up the "Exterior" AutoContour and save it, then
+      press 'a' to continue with the script.&nbsp; If you don't have
+      that AutoContour set up, NVM will barf.&nbsp; How do you love it?<br>
+      <br>
+    </p>
+    <p><font size="-2">&nbsp; © 2005-2014 Neuromorphometrics, Inc. All
+        rights reserved.</font></p>
+  </body>
+</html>

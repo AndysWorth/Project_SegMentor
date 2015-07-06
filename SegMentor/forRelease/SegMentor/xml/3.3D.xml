@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      3D To Do Tasks **********************************************************
+-->
+<task label="NVM Demo" url="demo.html" >
+
+  <choice> 
+    <condition_text>3.1. Subcortical Structures</condition_text>
+    <filename>xml/3D/3.1.SubcorticalStructures.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>3.2. Cortical Parcellation on WM</condition_text>
+    <filename>xml/3D/3.2.CorticalParcellationonWM.xml</filename>
+  </choice> 
+
+</task>
+
+<!-- 
+      Main *********************************************************************
+-->
+<showtext goon="no" doonload="yes" url="html/3.3D.html" >
+@b3. 3D
+ 
+Press the "Help" button to the left or
+click on one of the 3D examples in the
+To Do List below.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Press 'a' to continue... 
+</showtext>
+
+<showtext goon="yes" label="TheEnd">
+That's all she wrote.
+</showtext>
+
+</segmentorscript>

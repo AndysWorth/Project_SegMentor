@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+<head>
+<title>Townsend Project 2005: Segmentation: Exteriors</title>
+
+<style>
+	p {color: Blue;font-size: 10pt;}
+	li {color: Blue;font-size: 10pt;}
+	h3 {color: Navy;}
+	.bg {background-color: #FFFFA0;}
+</style>
+
+</head>
+
+<body class="bg">
+
+
+<h2><a href="../../index.html">MRI Brain Labeling</a>:
+    <a href="index.html">Segmentation</a>:
+Exteriors</h2>
+
+<table cellpadding="5">
+	<tr>
+		<td colspan="2"><h3>Cerebral Exterior</h3></td>
+	</tr>
+	<tr>
+		<td colspan="2">
+	<a name="Part1">Part 1</a>
+<p><strong>General Description</strong></p>
+			<p>The cerebral exterior is the border between the subarachnoid CSF and neural tissue (e.g. the first layer of cortical neurons), and should correspond to the pia mater. Thus, the cerebral exterior separates brain from non-brain, cerebrum from cerebellum, and divides the brain in to its two hemispheres. Your outlines should not include anything that is not brain (e.g. dura mater, other meninges, etc.). For our purposes, optic chiasm is considered to be outside of the brain, and therefore excluded from exterior outlines. To determine what is and what isn't brain, it is useful to check the other two views (sagittal and axial). Once you've determined what is and isn't brain, use the draw tool to make the appropriate corrections on your exterior outline.</p>
+		</td> 
+
+		
+	</tr>
+	<tr>
+		<td colspan="2">
+<a name="Part2">Part 2</a>
+<p><strong>Segmentation Procedure</strong></p>
+		<p>The exterior is defined using the intensity contour method and manual drawing.</p>
+		<ol>
+			<li>Increase the brightness of the image (use middle mouse button) to see the actual extent of the cerebral hemispheres. If the white matter begins to bleed into the gray matter, you have gone too far.</li>
+			<li>Create a contour using the intensity contour function (press c) that is somewhat larger than the exteriors. Then, adjust the contour until it fits tightly around the hemispheres, making sure you don't exclude any gray matter from your outline. If when you generated your outline using the contour function you have a small contour inside the brain that represents a sulcus (e.g. the Sylvian fissure), you must connect this small contour with your exterior by tracing along the sulcus in the image.</li>
+			<li>Be sure to exclude things that are not brain such as meninges and blood vessels. </li>
+			<li>Return the brightness to normal intensity by decreasing the brightness (with middle mouse button). Complete your exterior outlines by manually drawing lines to complete the gaps remaining in your contour outline.</li>
+			<li>The exterior line will need to be tighter in some areas. Specifically, make exteriors tighter around the hippocampus and amygdala, so as not to include vessels in that area.</li>
+		</ol>
+		</td>
+		
+	</tr>
+	<tr>
+		<td>
+	<a name="Part3">Part 3</a>
+<p>The cerebral hemispheres are extracted independently, and their division, is most clear in slices where they are completely separate.</p></td>
+		<td><img src="images/cerebral exteriors1.JPG" alt="" width="281" height="286" border="0"></td>
+	</tr>
+	<tr>
+		<td><p>When corpus callosum is present, it is necessary to separate the hemispheres by manually drawing along the midline.</p></td>
+		<td><img src="images/cerebral exteriors2.JPG" alt="" width="268" height="290" border="0"></td>
+	</tr>
+	<tr>
+		<td><p>Anteriorly, when the temporal lobes are present but not connected to the frontal lobes, the temporal lobes are extracted separately from the frontal lobes. Thus, you will have four separate outlines that make up the cerebral exteriors.</p></td>
+		<td><img src="images/cerebral-exteriors3.JPG" width=279 height=295 border=0 alt="cerebral exterior 3"></td>
+	</tr>
+	<tr>
+		<td><p>At the fronto-temporal junction, if the contour encompasses the entire hemisphere but the white matter between the lobes is not continuous, it is necessary to separate the frontal and temporal areas. Each hemisphere and lobe should then be extracted independently.</p></td>
+		<td></td>
+	</tr>
+	
+	
+	</table>
+
+<p><font size="-2">&nbsp; &copy;
+2005-2013 Neuromorphometrics, Inc. All rights reserved.</font></p>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- saved from url=(0065)http://neuromorphometrics.org:8080/Seg/html/segmentation/ICC.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>ICC</title>
+</head>
+<body>
+
+<h2><a href="../../../index.html">MRI Brain Labeling</a>:
+    <a href="../index.html">Segmentation</a>:
+    <a href="index.html">Intra-Cranial Cavity</a>:
+Labeling the Intra-Cranial Cavity (ICC)</h2>
+
+<br>
+<p><strong>General Description:</strong></p>
+<p>The Intracranial Cavity includes the whole brain volume (all brainstem, infundibular
+  and pituitary, cerebellar, subcortical, and cerebral parenchyma) and total
+  intracranial CSF (all CSF in ventricular and subarachnoid spaces).</p>
+<h3>Procedure Overview:</h3>
+<p>Before beginning, brighten the scan to a degree where you can distinguish
+CSF from similarly colored bone or dura. </p>
+<p><img src="./ICC_files/ICC14.png" alt="distinguish CSF from bone and dura" width="303" height="242"></p>
+<p> When segmenting,
+  make frequent reference to other views to determine if an area is CSF or not. </p>
+<p><span style="font-weight: bold;">Excluded from ICC:</span> skull,
+  subcutaneous and orbital fat, mastoid and nasal sinuses, dural venous
+  sinuses, larger blood vessles beyond the surface of the brain, bony
+  protuberances (i.e., dorsum sellae), and cranial nerve roots, since
+  they extend beyond the surface of the brain.<br>
+  <br>
+For each slice, the general procedure
+  to outline the ICC is to load the automated ICC result from the 3D mask by
+  pressing '<span style="font-weight: bold;">m</span>', un-extracting it with
+  '<span style="font-weight: bold;">W</span>', then to draw '<span style="font-weight: bold;">d</span>'
+  and erase '<span style="font-weight: bold;">q</span>' to make any necessary
+corrections, and finally save the outline.</p>
+<h3>Detailed Procedure:</h3>
+<h4>Set Segmenter Prefix</h4>
+Click on the "Segmenter Prefix" (upper left corner of NVM) and type
+"icc" to set the prefix to be different from the normal one that you
+are using.<br>
+<h4>Mark
+  Obex</h4>
+<p>In the Sagittal view, locate the Obex on the Brainstem. Select the
+  'ignored contour' (e.g. the cyan color) and draw a horizontal line from this
+  point to the anterior most part on the brainstem. </p>
+<p><img src="./ICC_files/ICC05.png" alt="Obex" width="288" height="323"></p>
+<p>This line will appear as a cyan dot in the Coronal view and mark the inferior
+boundary of the brainstem.</p>
+<p>Save the contour file (in the <span style="font-weight: bold;">File</span> menu,
+  choose <span style="font-weight: bold;">Save</span>, then <span style="font-weight: bold;">Save
+  Contour</span>.&nbsp; It
+will be saved in the Data/{pid}/{scan}/otl directory: icc_contour.buchar and
+icc_contour.hdr.</p>
+<h4>Load Automated ICC Result Outlines</h4>
+The first time you press '<span style="font-weight: bold;">m</span>', a window
+will appear asking you to pick the 3D mask file from which to load outlines.&nbsp; You
+must navigate into the '<span style="font-weight: bold;">asp</span>' subdirectory,
+then into '<span style="font-weight: bold;">Model</span>', and click on the file
+with '<span style="font-weight: bold;">ICCf.buchar</span>' in its name.&nbsp; When
+you press '<span style="font-weight: bold;">OK</span>', it will load all outlines
+from this mask file.<br>
+<br>
+For some slices, the mask will look very good.&nbsp; For others, there
+will need to be many corrections.&nbsp; The anterior and posterior
+slices will probably need to be drawn manually.<br>
+<h4>Edit and Save the Outline</h4>
+<p>Turn the automatically generated outline into a contour by un-extracting it with '<span style="font-weight: bold;">W</span>'.&nbsp; Then
+  draw '<span style="font-weight: bold;">d</span>' and erase '<span style="font-weight: bold;">q</span>'
+  to make any necessary corrections, and finally save the outline.&nbsp;
+  The basic idea is to obtain an outline that includes all CSF and
+  excludes bone.&nbsp; Compact bone is very dark but the marrow inside
+the bone will be anywhere from gray to very bright.</p>
+<h4>Segmentation</h4>
+<p>In the anterior portion of the ICC, using either the outline provided by the
+  automation or a contour you generate, extract outlines that include all
+  visible Cortex as well as all surrounding CSF. Draw a line to divide the ICC
+  into left and right hemispheres and then extract each side separetely. </p>
+<p><img src="./ICC_files/ICC08.png" alt="extract cortex and CSF" width="295" height="289"></p>
+<p> Take care to exclude
+  all dura mater and sinuses.</p>
+<p>Moving posteriorly, take care to exclude the Superior Sagittal Sinus, as it
+  is often included by the automation.</p>
+<p><img src="./ICC_files/ICC09.png" alt="Exclude SSS" width="296" height="354"> <img src="./ICC_files/ICC10.png" alt="Exclude SSS" width="334" height="289"></p>
+<p>In the middle portion of the ICC, continue extracting all Cortex and CSF,
+  but be aware of and exclude all veins,<strong> </strong>cranial nerve roots,
+  and bony protuberances that appear, particularly as the brainstem appears.  </p>
+<p><img src="./ICC_files/ICC07.png" alt="exclusions" width="276" height="259"> <img src="./ICC_files/ICC09.png" alt="exclusions" width="296" height="354"></p>
+<p>Proceeding posteriorly, extract all Cerebellum and surrounding CSF. Take care
+to exclude the sinuses surrounding it. </p>
+<p><img src="./ICC_files/ICC11.png" alt="exclude sinuses" width="127" height="154"> <img src="./ICC_files/ICC12.png" alt="exclude sinuses" width="141" height="157"> <img src="./ICC_files/ICC13.png" alt="exclude sinuses" width="150" height="163"></p>
+
+<p><font size="-2">&nbsp; &copy;
+2005-2013 Neuromorphometrics, Inc. All rights reserved.</font></p>
+
+</body>
+</html>

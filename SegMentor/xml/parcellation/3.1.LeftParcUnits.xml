@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  SMI_GetPIDStr(pidstr);           // PID
+  SMI_GetSCNStr(scnstr);           // SCN
+  SMI_GetSEGStr(segstr);           // SEG
+  strcat(pidpath,"Data/",pidstr);  // Data/PID
+  strcat(pidpath,pidpath,"/");     // Data/PID/
+  strcat(scnpath,pidpath,scnstr);  // Data/PID/SCN
+  strcat(otlpath,scnpath,"/otl/"); // Data/PID/SCN/otl
+  strcat(fullpath,otlpath,"glm_contour_LeftPUs.bushort.gz");
+  SMI_LoadContour(fullpath);
+  }
+]]></interpretC>
+
+<showtext goon="no" doonload="yes" 
+url="html/parcellation/index.html">
+3.1.LeftParcUnits
+This SegMentor script is your guide for 
+labeling the Left Parcellation Units.
+ 
+Hit the 'a' key to begin...
+</showtext>
+
+<task label="Parcellation" url="html/parcellation/index.html">
+<choice>
+  <condition_text>3.1.00. Left PUs Part 01</condition_text>
+  <filename>xml/parcellation/3.1.00.LeftPUsPart01.xml</filename>
+</choice>
+
+<choice>
+  <condition_text>3.1.00. Left PUs Part 02</condition_text>
+  <filename>xml/parcellation/3.1.00.LeftPUsPart02.xml</filename>
+</choice>
+
+<choice>
+  <condition_text>3.1.00. Left PUs Part 03</condition_text>
+  <filename>xml/parcellation/3.1.00.LeftPUsPart03.xml</filename>
+</choice>
+
+<choice>
+  <condition_text>3.1.00. Left PUs Part 04</condition_text>
+  <filename>xml/parcellation/3.1.00.LeftPUsPart04.xml</filename>
+</choice>
+
+<choice>
+  <condition_text>3.1.00. Left PUs Part 05</condition_text>
+  <filename>xml/parcellation/3.1.00.LeftPUsPart05.xml</filename>
+</choice>
+
+<choice>
+  <condition_text>3.1.00. Extract Left PUs</condition_text>
+  <filename>xml/parcellation/3.1.e.Left.xml</filename>
+</choice>
+
+<choice>
+  <condition_text>3.1.00. Check Left PUs</condition_text>
+  <filename>xml/parcellation/3.1.CheckParcLines.xml</filename>
+</choice>
+
+</task>
+
+<showtext goon="yes" 
+url="html/parcellation/index.html">
+Done.
+</showtext>
+
+</segmentorscript>

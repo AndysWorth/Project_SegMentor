@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      Main To Do Tasks *********************************************************
+-->
+<task label="NVM Demo" url="demo.html" >
+
+  <choice> 
+    <condition_text>1. Getting Started</condition_text>
+    <filename>xml/1.GettingStarted.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>2. Moving About</condition_text>
+    <filename>xml/2.MovingAbout.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>3. 3D</condition_text>
+    <filename>xml/3.3D.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>4. Labeling</condition_text>
+    <filename>xml/4.Labeling.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>5. Probabilistic Atlas</condition_text>
+    <filename>xml/5.ProbAtlas.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>6. More</condition_text>
+    <filename>xml/6.More.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>Explode</condition_text>
+    <filename>xml/Explode.xml</filename>
+  </choice> 
+
+</task>
+
+<!-- 
+      Start ********************************************************************
+-->
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","SHOW","12 140 390 259");
+  SMI_ShowHideWindow("SMTASKLIST","SHOW","12 425 0 0");
+  SMI_ShowHideWindow("LABELS","HIDE","380 722 0 0");
+  SMI_ShowHideWindow("AUTOCONTOUR","HIDE","380 922 0 0");
+  SMI_ShowHideWindow("NOTATIONSWINDOW","HIDE","302 140 0 0");
+  SMI_ShowHideWindow("SANITYWINDOW","HIDE","12 722 0 0");
+  SMI_ShowHideWindow("LANDMARKS","HIDE","380 722 0 0");
+  }
+]]></interpretC>
+
+<!-- 
+      Main *********************************************************************
+-->
+<showtext goon="no" label="Main" url="demo.html" >
+Welcome to this demonstration of NVM!
+ 
+Press the "Help" button on the left or
+press the 'a' key to get started/continue
+where you left off... 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+</showtext>
+
+</segmentorscript>

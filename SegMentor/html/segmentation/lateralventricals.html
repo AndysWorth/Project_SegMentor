@@ -1,0 +1,92 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+<head>
+<title>Segmentation: Ventricles</title>
+
+<style>
+	p {color: Blue;font-size: 10pt;}
+	li {color: Blue;font-size: 10pt;}
+	h3 {color: Navy;}
+	.bg {background-color: #FFFFC8;}
+</style>
+
+</head>
+
+<body class="bg">
+
+<h2><a href="../../index.html">MRI Brain Labeling</a>:
+    <a href="index.html">Segmentation</a>:
+Ventricles</h2>
+
+<table cellpadding="5">
+	<tr>
+		<td colspan="2"><h3>Lateral Ventricles</h3></td>
+	</tr>
+	<tr>
+		<td colspan="2"><p><strong>General Description</strong></p>
+			<p>The lateral ventricles are bilateral C-shaped structures that extend through all four lobes of the brain. They are filled with cerebral spinal fluid (CSF), and for this reason appear black on the MRI scan. There are five different parts to each lateral ventricle: the anterior horn (in the frontal lobe), the body (in the frontal and parietal lobes), the posterior horn (extending in the occipital lobe), the inferior horn (in the temporal lobes), and the atrium (where the body, inferior horn, and posterior horn meet).
+			For the purposes of segmentation, we consider all parts except for the inferior horn as lateral ventricle. The inferior horn is labeled as &quot;inferior lateral ventricle&quot; and its method of extraction is described elsewhere.
+			</p>
+			<p>The lateral ventricles are bordered anteriorly by white matter. As you move posteriorly, the lateral wall of the ventricle is bordered by the caudate, and medially by white matter. Moving posteriorly, the lateral ventricles may appear as if they are connected along the midline. They are actually separated by the septum pellucidum. At this point the bottom wall of the lateral ventricle is bordered by thalamus. As you continue to move posteriorly towards the atrium, the thalamus no longer borders the ventricle; hippocampus becomes the medial border. Caudate still comprises the medial border of the ventricle, but it is difficult to visualize on the MRI scan. As you move past the atrium, the lateral ventricle is surrounded by white matter.</p>
+		</td> 
+
+		
+	</tr>
+	<tr>
+		<td colspan="2"><p><strong>Segmentation Procedure</strong></p>
+		<p>The histogram method is used to create outlines for the lateral ventricles. One histogram is needed to determine the CSF/white matter border, and another is used to define the CSF/gray matter border. A separate circle and histogram should be generated for each ventricle.</p>
+		</td>
+	</tr>
+	<tr>
+		<td><img src="images/lateral-ventricle1.JPG" alt="lateral-ventricle" width="307" height="291"></td>
+		<td><p><strong>Part I - Anterior portion of lateral ventricles</strong></p>
+		<ol>
+			<li>Draw a small circle that is half-way in the CSF from the center of the ventricle and and half-way in the white matter from the corpus callosum.</li>
+			<li>Extract the box ( press &quot;e&quot;)</li>
+			<li>Generate a histogram (press &quot;f&quot;)</li>
+			<li>Extract the lateral ventricle outline from the outside (press &quot;e&quot;)</li>
+			<li>Clean the stray pixels and extract from the inside of the ventricle by pressing &quot;I&quot;</li>
+		</ol>
+		</td>
+	</tr>
+	<tr>
+		<td><img src="images/histogram1.JPG" width=294 height=366 border=0 alt="histogram"></td>
+		<td><p><strong>Part II- Lateral ventricles with caudate present</strong></p>
+			<p>When the caudate is present two histograms are needed to define the two different borders of the ventricle.</p>
+			<ol>
+				<li>Draw the first circle and create a contour for the CSF/white matter border (see above). This contour line is not a good measure of the border between the caudate and the CSF, so a separate line will need to be created for that section.</li>
+				<li>Clip the two ends of the CSF/white matter line where the caudate lies. For the purposes of the lateral ventricles, we consider the thalamus white matter, meaning its border with the lateral ventricle is the same contour line as the CSF/white matter line.</li>
+				<li>Use the &quot;v&quot; function to &quot;save&quot; the line.</li>
+				<li>Create a line for the CSF/caudate border. Your histogram circle should be half-way in the caudate and half-way in the CSF.</li>
+			</ol>
+		</td>
+	</tr>
+	<tr>
+		<td><img src="images/lateral-ventricle2.JPG" width=279 height=249 border=0 alt="lateral ventricle 2"></td>
+		<td><img src="images/lateral-ventricle3.JPG" width=287 height=255 border=0 alt="lateral ventricle 3"></td>
+	</tr>
+	<tr>
+		<td><img src="images/lateral-ventricle4.JPG" width=276 height=242 border=0 alt="lateral ventricle 4"></td>
+		<td><img src="images/lateralventricle5.JPG" width=257 height=245 border=0 alt="lateral ventricle 5"></td>
+	</tr>
+	<tr>
+		<td><img src="images/lateral-ventricle6.JPG" width=260 height=252 border=0 alt="lateral ventricle 6"></td>
+		<td><ol start="5">
+			<li>You may need to manually connect your &quot;saved&quot; contour to the new contour. By convention, in cases in which the caudate is present, include the most inferior extent of the CSF/white matter border as the lateral ventricle border, even if that necessitates drawing a short line from it to the CSF/gray matter border.</li>
+			</ol>
+			<p><strong>Part III - Posterior portion of lateral ventricle</strong></p>
+			<p>Make sure the lateral ventricle is actually a ventricle, rather than a deep sulcus. To do this, look in other planes using the projection lines. There should be white matter between ventricle and the gray matter. Lateral ventricle can disappear for a few slices, and then re-appear.</p>
+		</td>
+	</tr>
+	
+	
+	</table>
+
+<p><font size="-2">&nbsp; &copy;
+2005-2013 Neuromorphometrics, Inc. All rights reserved.</font></p>
+
+</body>
+</html>
+
+
+

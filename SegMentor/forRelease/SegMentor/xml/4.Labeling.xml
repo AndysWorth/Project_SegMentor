@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      To Do Tasks **************************************************************
+-->
+<task label="NVM Demo" url="html/Labeling.html" >
+
+  <choice> 
+    <condition_text>4.1. Lateral Ventricles</condition_text>
+    <filename>xml/Labeling/4.1.LateralVentricles.xml</filename>
+  </choice> 
+
+</task>
+
+<!-- 
+      Main *********************************************************************
+-->
+<showtext goon="no" doonload="yes" url="html/4.Labeling.html" >
+@b4. Labeling
+ 
+Press the "Help" button to the left or
+click on one of the examples in the
+To Do List below.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Press 'a' to contiue...
+</showtext>
+
+<showtext goon="yes" label="TheEnd">
+That's all she wrote.
+</showtext>
+
+</segmentorscript>

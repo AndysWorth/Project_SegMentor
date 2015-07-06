@@ -1,0 +1,280 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetScriptMessage("Sulci Mode",0,5);
+  } 
+]]></interpretC>
+
+<!-- 
+      Number Buttons setup *****************************************************
+-->
+<subscript name="1: Save All Otls" loadinto="1">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SaveAllOtlFiles(0);
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="2: Save Contour" loadinto="2">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetStatusMessage("Saving contour... ");
+  SMI_SaveContour();
+  SMI_SetStatusMessage("Done saving contour.");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="3: Sulci Menu" loadinto="3">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SulcusMenu();
+   } 
+]]></interpretC>
+</subscript>
+
+<subscript name="4: EDITS_YELLOW" loadinto="4">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetCurContour("EDITS_YELLOW");
+  //SMI_SetStatusMessage("set sulcus line to 'EDITS_YELLOW'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="5: EDITS_CYAN" loadinto="5">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetCurContour("EDITS_CYAN");
+  //SMI_SetStatusMessage("set sulcus line to 'EDITS_CYAN'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="6: WM Parc LH" loadinto="6">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_Start3DROISurface("000 000 000 160 160 160 0");
+//SMI_TurnOn3D(5,4,"0 1.0 108 110 148 0 000 000 000 ");
+//SMI_Show3DROISurface();
+//  Setting 3D view and window position:
+  SMI_3DSetInitialPosition(); // always required
+  SMI_3DSetClippingRange("185.284","473.374"); 
+  SMI_3DSetFocalPoint("77.5","75.5","96.0");
+  SMI_3DSetPosition("68.5009","-236.745","87.4419");
+  SMI_3DSetViewUp("-1.0","0.0","0.0");
+  SMI_3DSetWindowLocAndSize(20,100,600,500); //window position+size
+  //  Left WM with labels
+  SMI_TurnOn3D(5,4,"0 1.0 108 110 148 0 000 000 000 ");
+  SMI_Show3DROISurface(); // this one must be here (last)
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="7: WM Parc RH" loadinto="7">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_Start3DROISurface("000 000 000 160 160 160 0");
+  //SMI_TurnOn3D(5,3,"0 1.0 108 110 148 0 000 000 000 ");
+//SMI_Show3DROISurface();
+  SMI_3DSetInitialPosition(); // always required
+  SMI_3DSetClippingRange("185.284","473.374");
+  SMI_3DSetFocalPoint("77.5","75.5","96.0");
+  SMI_3DSetPosition("68.5009","-236.745","87.4419");
+  SMI_3DSetViewUp("-1.0","0.0","0.0");
+  SMI_3DSetWindowLocAndSize(20,650,600,500); //window position+size
+  //  Right WM with labels
+  SMI_TurnOn3D(5,3,"0 1.0 108 110 148 0 000 000 000 ");
+  SMI_Show3DROISurface(); // this one must be here (last)
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="8: GM Parc LH" loadinto="8">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_Start3DROISurface("000 000 000 160 160 160 0");
+  SMI_3DSetInitialPosition(); // always required
+  SMI_3DSetClippingRange("185.284","473.374");
+  SMI_3DSetFocalPoint("77.5","75.5","96.0");
+  SMI_3DSetPosition("68.5009","-236.745","87.4419");
+  SMI_3DSetViewUp("-1.0","0.0","0.0");
+  SMI_3DSetWindowLocAndSize(1300,100,600,500); //window position+size
+  //  Left Parcellation Units on GM:
+  SMI_TurnOn3D(4,7,"0 1.0 123 128 138 0 000 000 000 ");
+  SMI_Show3DROISurface(); // this one must be here (last)
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="9: GM Parc RH" loadinto="9">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_Start3DROISurface("000 000 000 160 160 160 0");
+//SMI_Show3DROISurface();
+  SMI_3DSetInitialPosition(); // always required
+  SMI_3DSetClippingRange("185.284","473.374");
+  SMI_3DSetFocalPoint("77.5","75.5","96.0");
+  SMI_3DSetPosition("68.5009","-236.745","87.4419");
+  SMI_3DSetViewUp("-1.0","0.0","0.0");
+  SMI_3DSetWindowLocAndSize(1300,650,600,500); //window position+size
+  //  Right Parcellation Units on GM:
+  SMI_TurnOn3D(4,6,"0 1.0 123 128 138 0 000 000 000 ");
+  SMI_Show3DROISurface(); // this one must be here (last)
+  } 
+]]></interpretC>
+</subscript>
+
+
+
+
+<subscript name="central" loadinto="12">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetCurContour("central");
+  SMI_SetStatusMessage("set sulcus line to 'central'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="postcentral" loadinto="13">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetCurContour("postcentral");
+  SMI_SetStatusMessage("set sulcus line to 'postcentral'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="superior_frontal" loadinto="14">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetCurContour("superior_frontal");
+  SMI_SetStatusMessage("set sulcus line to 'superior_frontal'");
+  } 
+]]></interpretC>
+</subscript>
+
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_HideShowOutlines("Sagittal",0);
+  //SMI_HideShowExtractableContour("Sagittal",0);
+  SMI_CopyNotInterpolate("Sagittal",1);
+  SMI_HideShowOutlines("Axial",0);
+  //SMI_HideShowExtractableContour("Axial",0);
+  SMI_CopyNotInterpolate("Axial",1);
+  SMI_ShowHideWindow("SEGMENTOR","HIDE");
+  //
+  // show color-filled labels:
+  SMI_HideShowOtlColors("Coronal",1);
+  SMI_HideShowOtlColors("Sagittal",1);
+  SMI_HideShowOtlColors("Axial",1);
+  // make outline colors transparent:
+  SMI_SetEmbeddedOpacityScale("Coronal","Outline","0.2");
+  SMI_SetEmbeddedOpacityScale("Sagittal","Outline","0.1");
+  SMI_SetEmbeddedOpacityScale("Axial","Outline","0.1");
+  } 
+]]></interpretC>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  //From WM surface Demo startup files
+  //load all Otl files and contours
+  SMI_ShowHideWindow("SEGMENTOR","HIDE");
+  SMI_LoadAllOtlFiles();
+  SMI_SetStatusMessage("Loading contour... ");
+  SMI_LoadContour();
+  SMI_SetStatusMessage("Done loading contour.");
+  SMI_HideShowContour("Sagittal",0);
+  SMI_HideShowContour("Axial",0);
+  } 
+]]></interpretC>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+//Load LH WM surface with labels
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+  //  Setting 3D view and window position:
+  SMI_3DSetInitialPosition(); // always required
+  SMI_3DSetClippingRange("185.284","473.374");
+  SMI_3DSetFocalPoint("77.5","75.5","96.0");
+  SMI_3DSetPosition("68.5009","-236.745","87.4419");
+  SMI_3DSetViewUp("-1","0","0");
+  SMI_3DSetWindowLocAndSize(20,138,600,500); //window position+size
+  //  Left WM with labels
+  SMI_TurnOn3D(5,4,"0 1.0 108 110 148 0 000 000 000 ");
+  // comment following line to skip creation of this window at startup
+  // SMI_Show3DROISurface(); // this one must be here (last)
+  } 
+]]></interpretC>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+//Load RH WM surface with labels
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+  //  Setting 3D view and window position:
+  SMI_3DSetInitialPosition(); // always required
+  SMI_3DSetClippingRange("185.284","473.374");
+  SMI_3DSetFocalPoint("77.5","75.5","96.0");
+  SMI_3DSetPosition("68.5009","-236.745","87.4419");
+  SMI_3DSetViewUp("-1","0","0");
+  SMI_3DSetWindowLocAndSize(20,650,600,500); //window position+size
+  //  Right WM with labels
+  SMI_TurnOn3D(5,3,"0 1.0 108 110 148 0 000 000 000 ");
+  // comment following line to skip creation of this window at startup
+  // SMI_Show3DROISurface(); // this one must be here (last)
+  } 
+]]></interpretC>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+//Load LH Exterior surface with labels
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+  //  Setting 3D view and window position:
+  SMI_3DSetInitialPosition(); // always required
+  SMI_3DSetClippingRange("185.284","473.374");
+  SMI_3DSetFocalPoint("77.5","75.5","96.0");
+  SMI_3DSetPosition("68.5009","-236.745","87.4419");
+  SMI_3DSetViewUp("-1","0","0");
+  SMI_3DSetWindowLocAndSize(1300,116,600,500); //window position+size
+  //  Left Parcellation Units on GM:
+  SMI_TurnOn3D(4,7,"0 1.0 118 128 138 0 000 000 000 ");
+  // comment following line to skip creation of this window at startup
+  // SMI_Show3DROISurface(); // this one must be here (last)
+  } 
+]]></interpretC>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+//Load RH Exterior surface with labels
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+  //  Setting 3D view and window position:
+  SMI_3DSetInitialPosition(); // always required
+  SMI_3DSetClippingRange("185.284","473.374");
+  SMI_3DSetFocalPoint("77.5","75.5","96.0");
+  SMI_3DSetPosition("68.5009","-236.745","87.4419");
+  SMI_3DSetViewUp("-1","0","0");
+  SMI_3DSetWindowLocAndSize(1300,650,600,500); //window position+size
+  //  Right Parcellation Units on GM:
+  SMI_TurnOn3D(4,6,"0 1.0 118 128 138 0 000 000 000 ");
+  // comment following line to skip creation of this window at startup
+  //SMI_Show3DROISurface(); // this one must be here (last)
+  } 
+]]></interpretC>
+
+<showtext goon="no" doonload="yes" url="html/qualityassurance/index.html">
+This SegMentor script sets up NVM to do
+quality assurance. 
+ 
+It loads outlines and contours, creates 
+buttons and ctrl-menu items, and sets up
+the display of color-filled transparent
+labels.  That's all.
+</showtext>
+
+</segmentorscript>

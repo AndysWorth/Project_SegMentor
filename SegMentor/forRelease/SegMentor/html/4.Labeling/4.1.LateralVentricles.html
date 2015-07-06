@@ -1,0 +1,126 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <meta content="text/html; charset=windows-1252"
+      http-equiv="Content-Type">
+    <title>NVM Demo: 4.1. Lateral Ventricles</title>
+  </head>
+  <body>
+    <h1>NVM Demonstration</h1>
+    <table border="0" cellpadding="0" cellspacing="0" height="41"
+      width="100%">
+      <tbody>
+        <tr>
+          <td height="30" valign="top">
+            <p><big><big><b>4. Lateral Ventricles</b></big></big></p>
+          </td>
+          <td align="right" height="30" valign="top"> [<a
+              href="../../demo.html">Contents</a>]</td>
+        </tr>
+      </tbody>
+    </table>
+    <br>
+    To illustrate how the labels for this scan were produced, this
+    section demonstrates how to create outlines around the lateral
+    ventricles.&nbsp; The main NVM tool used is the iso-intensity
+    contour.&nbsp; This is like taking a threshold.&nbsp; However, one
+    single threshold is not enough to properly delineate the lateral
+    ventricles because they border both white and gray matter.&nbsp; <br>
+    <p>The first step is to determine the CSF-white matter intensity by
+      taking a histogram inside a region that has both
+      intensities.&nbsp; Using a histogram over a properly chosen region
+      produces a reproducible border.&nbsp; This is done by selecting
+      the Draw Tool and then creating a box across desired region as
+      shown here:<br>
+    </p>
+    <p align="center"><img alt=""
+        src="./4.1.LateralVentricles/image03.png" height="591"
+        width="546"></p>
+    <p>This box is extracted by placing the mouse within the box and
+      pressing 'e'.&nbsp; Keeping the mouse in the same place and
+      pressing 'f' fills the box and takes a histogram.<br>
+    </p>
+    <p align="center"><img alt=""
+        src="./4.1.LateralVentricles/image02.png" height="611"
+        width="855"></p>
+    <p>That extraction created an outline that is not needed so the box
+      is unextracted by pressing 'w', and then cleared by pressing 'x'.</p>
+    <p>The "mid-peak" intensity threshold for an iso-intensity contour
+      is chosen by dragging the middle mouse button inside the histogram
+      window from one peak to the other.&nbsp; When the mouse is
+      released, the contour appears everywhere in the image.&nbsp; But
+      while that contour is correct for the CSF-white matter part of the
+      ventricle border, it cuts through the inside of the caudate:<br>
+    </p>
+    <p align="center"><img alt=""
+        src="./4.1.LateralVentricles/image06.png" height="577"
+        width="836"></p>
+    <p>The solution is to erase part of the contour so the good part can
+      be saved for later while the rest is removed.&nbsp; This is done
+      by selecting the Erase Tool (by pressing 'q') and then erasing the
+      edges of the ventricles where the white matter meets the caudate:</p>
+    <p align="center"><img alt=""
+        src="./4.1.LateralVentricles/image07.png" height="588"
+        width="549"></p>
+    <p>The contour is saved by placing the mouse pointer below the
+      CSF-white matter line and extracting (by pressing 'e'). </p>
+    <p></p>
+    <p>The next step is to take a second histogram, but this time using
+      a box that includes CSF and the caudate:</p>
+    <p align="center"><img alt=""
+        src="./4.1.LateralVentricles/image00.png" height="570"
+        width="548"></p>
+    <p>After the same procedure described above (extracting, filling to
+      get a histogram, dragging peak to peak, etc.) the proper intensity
+      value is chosen and an iso-intensity contour is created.&nbsp; To
+      join the two contours, first the new one is extracted by placing
+      the mouse below the new contour and pressing 'e'.<br>
+    </p>
+    <p align="center"><img alt=""
+        src="./4.1.LateralVentricles/image09.png" height="604"
+        width="565"></p>
+    <p>Then, clearing the contours&nbsp; (by pressing 'x'), and
+      unextracting both outlines (by pressing 'w' twice) combines the
+      outlines into a single contour (no loner iso-intensity).<br>
+    </p>
+    <p align="center"><img alt=""
+        src="./4.1.LateralVentricles/image04.png" height="602"
+        width="556"></p>
+    <p>And the final outlines can then be extracted on each side by
+      placing the mouse inside each and pressing 'e'.<br>
+    </p>
+    <p align="center"><img alt=""
+        src="./4.1.LateralVentricles/image10.png" height="595"
+        width="561"></p>
+    <p>The last step is to assign a name to these outlines by select the
+      label for "Lateral Ventricle" using the Label Tool:<br>
+    </p>
+    <p align="center"><img alt=""
+        src="./4.1.LateralVentricles/image08.png" height="194"
+        width="298"></p>
+    <p>And then a click within each ventricle turns one outline into
+      "Left Caudate" and "Right Caudate".&nbsp; NVM knows which is which
+      because the "MID_SAGITTAL_POINT" landmark had been set previously.<br>
+    </p>
+    <p align="center"><img alt=""
+        src="./4.1.LateralVentricles/image05.png" height="638"
+        width="602"></p>
+    <p align="left">The outlines are then saved as a list of points for
+      this slice with the proper labels.</p>
+    <p align="left"><br>
+    </p>
+    <p align="left"><br>
+    </p>
+    <p align="left"><br>
+      <span style="color: rgb(0, 0, 0); font-family: Times; font-size:
+        small; font-style: normal; font-variant: normal; font-weight:
+        normal; letter-spacing: normal; line-height: normal; orphans:
+        auto; text-align: -webkit-left; text-indent: 0px;
+        text-transform: none; white-space: normal; widows: auto;
+        word-spacing: 0px; -webkit-text-stroke-width: 0px;
+        background-color: rgb(255, 255, 255); display: inline
+        !important; float: none;">Copyright © 2013 Neuromorphometrics,
+        Inc. All rights reserved.</span><br>
+    </p>
+  </body>
+</html>

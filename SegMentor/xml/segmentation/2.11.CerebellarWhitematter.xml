@@ -1,0 +1,275 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      Number Buttons ***********************************************************
+-->
+<subscript name="2: Cerebellar WM" loadinto="2">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetStatusMessage("Starting Cerebellum WM extract... ");
+  SMI_ExtractAndLabelWM("CEREBELLAR");
+  SMI_GetCurrentSlice("Coronal",curRealSli);
+  SMI_ClearTheContour("Coronal","DELCONTKEY",curRealSli);
+  SMI_SetStatusMessage("Done with WM extract.");
+  } 
+]]></interpretC>
+</subscript>
+
+<!-- 
+      Start ********************************************************************
+-->
+
+<interpretC goon="yes"  doonload="yes" >
+<![CDATA[ int main(void) {
+  //
+  // buld strings for paths and result files
+  //
+  SMI_GetPIDStr(pidstr);                // PID
+  SMI_GetSCNStr(scnstr);                // SCN
+  SMI_GetSEGStr(segstr);                // SEG
+  strcat(pidpath,"Data/",pidstr);       // Data/PID
+  strcat(pidpath,pidpath,"/");          // Data/PID/
+  strcat(scnpath,pidpath,scnstr);       // Data/PID/SCN
+ 
+  // check if Cerebellum WM outlines were generated
+  strcat(theOtls,scnpath,"/otl/cbwm_[0-9]*.xml");
+  strcat(cmd,"ls ",theOtls);
+  res = system(cmd);
+  Print("Result ",res);
+  if (res == 0) {
+    SMI_GoTo("FinalStep");
+    }
+  } 
+]]></interpretC>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_SetScriptMessage("Cerebellum White Matter Mode",1,3);
+  SMI_SetCurContour(0); // Red
+  SMI_SetTool("CONTOURTOOL");
+  SMI_ShowHideWindow("AUTOCONTOUR","SHOW");
+  SMI_AddAutoContour("CB-Gray-White",0);
+  SMI_SetAutoContourColor("Exterior:1234",0); // 0 is off
+  SMI_SetAutoContourColor("Gray-White:1234",0); // 0 is off
+  SMI_SetAutoContourColor("CB-Gray-White:1234",1); // 1 is red
+  SMI_SelectAutoContour("CB-Gray-White:1234"); // 1234 is ignored
+ 
+  // check if Cerebellum WM AutoContour was finished
+  strcat(statfile,scnpath,"/status/Done_2.11.01.CBWMAutoContours.txt");
+  strcat(cmd,"ls ",statfile);
+  res = system(cmd);
+  Print("Result ",res);
+  if (res == 0) {
+    SMI_GoTo("GotAutoContour");
+    }
+  } 
+]]></interpretC>
+
+<showtext goon="no" doonload="yes"
+url="html/segmentation/cerebellarWM.html">
+2.11 Cerebellum White Matter
+ 
+Using previously labeled Exterior,
+ventricles, etc., this script will find 
+and label the Cerebellum White Matter.
+ 
+The first step is to set up AutoContours for
+the Cerebbellar White Matter: move to
+represenatative slices in the scan and use
+the Contour Tool to set and adjust the Red
+iso-intensity value for the White Matter.
+ 
+Press 'a' when done to save AutoContours...
+</showtext>
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  SMI_SaveAutoContour();
+  // Save 'Done' file for this task
+  SMI_AppendTaskDoneFileInfo("2.11.01 Save CB-WM AutoContours", statfile,1);
+  } 
+]]></interpretC>
+
+<showtext goon="no"
+url="html/segmentation/cerebellarWM.html">
+2.11 Cerebellum White Matter
+ 
+@C2!Done saving AutoContours.
+ 
+Now check the scan back in (press 'Back') 
+and then quit NVM.
+</showtext>
+
+<showtext goon="yes" label="GotAutoContour"
+url="html/segmentation/cerebellarWM.html">
+2.11 Cerebellum White Matter
+ 
+Using previously labeled Exteriors,
+ventricles, etc., this script will find 
+and label the Cerebellum White Matter.
+ 
+The outlines are now loading...
+ 
+@C1Please wait...
+</showtext>
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  SMI_SetScriptMessage("Cerebellum White Matter Mode",1,3);
+  SMI_SetSegmenterPrefix("icc"); // load icc to set left-right
+  SMI_LoadAllOtlFiles();
+  SMI_SetSegmenterPrefix("glm");
+  SMI_LoadAllOtlFiles(1); // 1 means merge
+  SMI_WaitForRedraw();
+  SMI_SetTool("LABELTOOL");
+  SMI_ChooseLabel("R-L Cerebellum White Matter");
+  SMI_ShowHideWindow("AUTOCONTOUR","SHOW");
+  firstSli = SMI_GetFirstSliceNumWith(1,"Cerebellum Exterior");
+  Print("Return value from SMI_GetFirstSliceNumWith was ",firstSli);
+  lastSli = SMI_GetLastSliceNumWith(1,"Cerebellum Exterior");
+  Print("Return value from SMI_GetLastSliceNumWith was ",lastSli);
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+url="html/segmentation/cerebellarWM.html">
+2.11 Cerebellum White Matter
+ 
+The outlines have been loaded.
+ 
+Now you can do this slice-by-slice by
+pressing the "1" number button or the
+"2: Cerebellar WM" button above.  If you
+do that, save all outlines and quit.
+ 
+Or, you can press 'a' and each slice
+will be extracted by this script.
+</showtext>
+
+<showtext goon="yes" 
+url="html/segmentation/cerebellarWM.html">
+Alright, here I go.  This will take a while
+ 
+@C1Please wait...
+</showtext>
+
+<interpretC goon="yes" label="Loop" >
+<![CDATA[ int main(void) {
+  SMI_WaitForRedraw();
+  curSli = firstSli;
+  //curSli = 100;
+  //lastSli = 100;
+  while ( curSli <= lastSli ) {
+    SMI_SetCurrentSlice("Coronal",curSli);
+    //SMI_WaitForRedraw();
+    SMI_ExtractAndLabelWM("CEREBELLAR");
+    SMI_ClearTheContour("Coronal","DELCONTKEY",curSli);
+    curSli++;
+    } // while
+  SMI_SetAutoContourColor("CB-Gray-White:1234",0); // 0 is off
+  } 
+]]></interpretC>
+
+<showtext goon="yes" 
+url="html/segmentation/cerebellarWM.html">
+Done going through all slices.
+ 
+Now saving outlines with 'tmpcbwm' prefix.
+ 
+@C1Please wait...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_SetSegmenterPrefix("tmpcbwm");
+  SMI_SaveAllOtlFiles(0);
+  SMI_SetSegmenterPrefix("glm");
+  } 
+]]></interpretC>
+
+<showtext goon="yes" 
+url="html/segmentation/cerebellarWM.html">
+Done saving outlines with 'tmpcbwm' prefix.
+ 
+Now getting WM into 'cbwm_' prefix.
+ 
+@C1Please wait...
+</showtext>
+
+<interpretC goon="yes" label="theCmd" >
+<![CDATA[ int main(void) {
+  //
+  // buld strings for paths and result files
+  //
+  SMI_GetPIDStr(pidstr);              // PID
+  SMI_GetSCNStr(scnstr);              // SCN
+  SMI_GetSEGStr(segstr);              // SEG
+ 
+  strcat(pidpath,"cd Data/",pidstr);   // cd Data/PID
+  strcat(pidpath,pidpath,"/");         // cd Data/PID/
+  strcat(scnpath,pidpath,scnstr);      // cd Data/PID/SCN
+  strcat(otlpath,scnpath,"/otl/ ; "); // cd Data/PID/SCN/otl/ ;
+ 
+  strcat(cmd,otlpath,"extractLabelAllSlices -b 'Cerebellum White Matter' tmpcbwm cbwm_");
+  system(cmd);
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+url="html/segmentation/cerebellarWM.html">
+2.11 Cerebellum White Matter
+
+Done saving outlines with 'tmpcbwm' prefix.
+
+Done getting WM into 'cbwm_' prefix.
+
+@C2!Now Quit NVM.  
+ 
+When this script is re-run,
+it will go to the final step.
+</showtext>
+
+<showtext goon="yes" label="FinalStep"
+url="html/segmentation/cerebellarWM.html">
+2.11 Cerebellum White Matter (final step)
+
+Outlines are now loading.
+
+@C1Please wait...
+</showtext>
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("AUTOCONTOUR","HIDE");
+  SMI_SetSegmenterPrefix("glm");
+  SMI_LoadAllOtlFiles();
+  SMI_SetSegmenterPrefix("cbwm_");
+  SMI_LoadAllOtlFiles(1); // 1 means merge
+  SMI_SetSegmenterPrefix("glm"); // save as glm!
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+url="html/segmentation/cerebellarWM.html">
+2.11 Cerebellum White Matter (final step)
+
+Now you may do the final editing for
+Cerebellum White Matter.
+
+When you're finished, be sure to
+@C2SAVE ALL OUTLINE FILES.
+
+Press 'a' to turn off AutoContours and to
+certify that this step is Done.
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_SetAutoContourColor("CB-Gray-White:1234",0); // 0 is off
+  SMI_SaveAutoContour();
+  }
+]]></interpretC>
+
+</segmentorscript>

@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      Number Buttons ***********************************************************
+-->
+<subscript name="1: Fix WM" loadinto="1">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_FixWhiteMatter();
+  } 
+]]></interpretC>
+</subscript>
+
+<!-- 
+      Start ********************************************************************
+-->
+
+<showtext goon="yes" doonload="yes" >
+4.5 Fix Monkey!
+ 
+Now loading outlines and notes.
+ 
+@C1 Please wait...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_SetTool("ZOOMTOOL");
+  SMI_ShowHideWindow("LABELS","SHOW");
+  SMI_ShowHideWindow("NOTATIONSWINDOW","SHOW");
+  SMI_ShowHideWindow("SANITYWINDOW","HIDE");
+  SMI_HideShowOtlColors("Coronal",1);
+  SMI_HideShowOtlColors("Sagittal",1);
+  SMI_HideShowOtlColors("Axial",1);
+  SMI_LoadAllOtlFiles();
+
+  //
+  // build paths and load Notes file
+  //
+  SMI_GetPIDStr(pidstr);                // PID
+  SMI_GetSCNStr(scnstr);                // SCN
+  SMI_GetSEGStr(segstr);                // SEG
+  strcat(pidpath,"Data/",pidstr);       // Data/PID
+  strcat(pidpath,pidpath,"/");          // Data/PID/
+  strcat(scnpath,pidpath,scnstr);       // Data/PID/SCN
+  strcat(otlpath,scnpath,"/otl/");   // Data/PID/SCN/otl/
+  strcat(p1,otlpath,segstr);   // Data/PID/SCN/otl/glm
+  strcat(fname,p1,"_Notations.4.5.e1.xml");   // final Notes file name
+  SMI_LoadNotes(fname); // 0 = don't ask where to save
+
+  }
+]]></interpretC>
+
+<!-- 
+      Main *********************************************************************
+-->
+
+<showtext goon="no" >
+4.5  Fix Monkey
+ 
+When done, press 'a' to save all 
+outlines and Notations...
+</showtext>
+
+<showtext goon="yes" >
+4.4.1 Final Check and Fix of 
+Left-Right Problems.
+ 
+Now saving all outlines and 
+Notations...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  // fname was set above
+  SMI_SaveNotes(0,fname); // 0 = don't ask where to save
+  SMI_SaveAllOtlFiles(0);
+} 
+]]></interpretC>
+
+<showtext goon="yes" >
+That's all she wrote.
+ 
+You're done.  Press 'a' to
+certify....
+</showtext>
+
+</segmentorscript>

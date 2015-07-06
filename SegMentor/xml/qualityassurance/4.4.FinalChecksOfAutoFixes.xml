@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      To Do Tasks **************************************************************
+-->
+<task label="Final Checks of Automated Fixes" url="index.html">
+
+  <choice> 
+    <condition_text>4.4.1 Check Left / Right </condition_text>
+    <filename>xml/qualityassurance/4.4.1.CheckLeftRight.xml</filename>
+  </choice> 
+
+  <choice> 
+    <condition_text>4.4.2 Check Cerebral Exterior</condition_text>
+    <filename>xml/qualityassurance/4.4.2.CheckCerebralExterior.xml</filename>
+  </choice> 
+
+</task>
+
+<!-- 
+      Ctrl-right-click Pop Up Menu Items ***************************************
+-->
+<subscript name="Add Note" loadinto="11" >
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  SMI_AddNote(1,0,""); // 1 = save notes after adding, 0 = don't ask for name
+  } 
+]]></interpretC>
+</subscript>
+
+<!-- 
+      Start ********************************************************************
+-->
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SMTASKLIST","SHOW");
+  SMI_ShowHideWindow("SEGMENTOR","SHOW");
+  SMI_ShowHideWindow("LABELS","HIDE");
+  SMI_ShowHideWindow("AUTOCONTOUR","HIDE");
+  SMI_ShowHideWindow("NOTATIONSWINDOW","HIDE");
+  SMI_ShowHideWindow("SANITYWINDOW","HIDE");
+  SMI_ShowHideWindow("NOTATIONSWINDOW","HIDE");
+  SMI_ShowHideWindow("LANDMARKS","HIDE");
+
+  SMI_HideShowOtlColors("Coronal",1);
+  SMI_HideShowOtlColors("Sagittal",1);
+  SMI_HideShowOtlColors("Axial",1);
+
+  SMI_SetEmbeddedOpacityScale("Coronal","Outline","0.3");
+  SMI_SetEmbeddedOpacityScale("Sagittal","Outline","0.3");
+  SMI_SetEmbeddedOpacityScale("Axial","Outline","0.3");
+  }
+]]></interpretC>
+
+<!-- 
+      Main *********************************************************************
+-->
+<showtext goon="no" doonload="yes" url="index.html" >
+This SegMentor script is your 
+guide for running and checking any
+final automated methods for fixing
+up scans.
+ 
+Press 'a' to begin...
+</showtext>
+
+<showtext goon="yes" label="TheEnd">
+That's all she wrote.
+</showtext>
+
+</segmentorscript>

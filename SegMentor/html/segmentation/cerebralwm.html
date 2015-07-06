@@ -1,0 +1,67 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+  <head>
+
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+    <title>ADNI30: Basic Seg: WM Extraction</title>
+</head>
+<body>
+
+<h2><a href="../../index.html">MRI Brain Labeling</a>:
+    <a href="index.html">Segmentation</a>:
+Cerebral White Matter</h2>
+
+    <p>Labeling the Cerebral White Matter as described in the <a
+        href="CMA/CMA-CerebralWhiteMatter.html">CMA manual</a>.<br>
+    </p>
+    <hr size="2" width="100%">The following describes how to
+    automatically extract and label White Matter.<br>
+    <br>
+    This can be done in two ways: 1) slice-by-slice by pressing the "<b>1:
+      Extract WM</b>" button, or 2) by continuing with the script to do all
+    slices at once.<br>
+    <br>
+    <h3>Slice-by-Slice WM Extraction</h3>
+    For each slice, assuming the prerequesets are done, pressing the "<b>1:
+      Extract WM</b>" button will automatically extract White Matter.<br>
+    <br>
+    Prerequisites: <br>
+    <ul>
+      <li>Have already extracted and labeled Cerebral Exterior (and
+        other stuff),</li>
+      <li>Set an iso-intensity contour (either by clicking on an
+        AutoContour, or by clicking and dragging a contour so it looks
+        right)<br>
+      </li>
+    </ul>
+    <p>When you press the "<b>1: Extract WM</b>" button, it should find
+      all of the what matter that is inside the Cerebral Exterior and
+      then extract it and label it as WM. It does not actually use the
+      contours that you see so you cannot draw and erase contours.&nbsp;
+      Instead, it uses the intensity of the currently set contour to
+      take a threshold of the scan inside the Cerebral Exterior outline.<br>
+    </p>
+    <h3>All Slice Script WM Extraction<br>
+    </h3>
+    <p>For this to work, you must first have already extracted and
+      labeled Cerebral Exterior (and other stuff), and then you must set
+      up an AutoContour called "Gray-White" that has the proper
+      intensity for the gray-white border on all slices.&nbsp; The
+      script will start at the first slice that has Cerebral Exterior
+      labeled and step through to the last one.&nbsp; It will use the
+      "Gray-White" intensity to take a threshold inside the Cerebral
+      Exterior outline and will extract and label as Cerebral White
+      matter, all regions inside the Exterior that are above the
+      Gray-White threshold.<br>
+    </p>
+    <p>So, first set up the "Gray-White" AutoContour and save it, then
+      press 'a' to continue with the script.&nbsp; If you don't have
+      that AutoContour set up, NVM will barf.&nbsp; How do you love it?<br>
+      <br>
+    </p>
+
+<p><font size="-2">&nbsp; &copy;
+2005-2013 Neuromorphometrics, Inc. All rights reserved.</font></p>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<showtext goon="no" doonload="yes" >
+Right Parcellation Part 01
+ 
+Hit the 'a' to continue...  
+</showtext>
+
+<task label="Right Parcellation Part 01" url="html/parcellation/index.html">
+
+  <choice>
+  <condition_text>3.2.01 Right PIns</condition_text>
+  <filename>xml/parcellation/3.2.01.RightPIns.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.02 Right AIns</condition_text>
+  <filename>xml/parcellation/3.2.02.RightAIns.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.03 Right TMP</condition_text>
+  <filename>xml/parcellation/3.2.03.RightTMP.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.04 Right MOrG</condition_text>
+  <filename>xml/parcellation/3.2.04.RightMOrG.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.05 Right FRP</condition_text>
+  <filename>xml/parcellation/3.2.05.RightFRP.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.06 Right SCA</condition_text>
+  <filename>xml/parcellation/3.2.06.RightSCA.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.07 Right Calc</condition_text>
+  <filename>xml/parcellation/3.2.07.RightCalc.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.08 Right OCP</condition_text>
+  <filename>xml/parcellation/3.2.08.RightOCP.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.09 Right AOrG</condition_text>
+  <filename>xml/parcellation/3.2.09.RightAOrG.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.2.10 Right POrG</condition_text>
+  <filename>xml/parcellation/3.2.10.RightPOrG.xml</filename>
+  </choice>
+
+</task></segmentorscript>
