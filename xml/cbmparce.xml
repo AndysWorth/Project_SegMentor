@@ -2,6 +2,14 @@
 
 <segmentorscript>
 
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  // make sure window is showing so they can read
+  SMI_CopyNotInterpolate("Sagittal",1);
+  SMI_CopyNotInterpolate("Axial",1);
+  }
+]]></interpretC>
+
 <!-- 
       Number Buttons setup *****************************************************
 -->
