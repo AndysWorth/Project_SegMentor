@@ -41,6 +41,26 @@ and the mouse over an image) to begin...
     <filename>xml/cbmparce/CBMSulcLabelWin.xml</filename>
   </choice>
 
+  <choice>
+    <condition_text>3D CBM Right Exterior</condition_text>
+    <filename>xml/cbmparce/3DCBMRightExterior.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Left Exterior</condition_text>
+    <filename>xml/cbmparce/3DCBMLeftExterior.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Right White Matter</condition_text>
+    <filename>xml/cbmparce/3DCBMRightWhiteMatter.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Left White Matter</condition_text>
+    <filename>xml/cbmparce/3DCBMLeftWhiteMatter.xml</filename>
+  </choice>
+
 </task>
 
 </segmentorscript>
