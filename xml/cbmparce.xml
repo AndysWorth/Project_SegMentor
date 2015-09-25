@@ -76,6 +76,26 @@ and the mouse over an image) to begin...
     <filename>xml/cbmparce/3DCBMCerebellarVermalLobulesVIII-X.xml</filename>
   </choice>
 
+  <choice>
+    <condition_text>3D CBM Right PUs on GM</condition_text>
+    <filename>xml/cbmparce/3DCBMRightPUsOnGM.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Left PUs on GM</condition_text>
+    <filename>xml/cbmparce/3DCBMLeftPUsOnGM.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Right PUs on WM</condition_text>
+    <filename>xml/cbmparce/3DCBMRightPUsOnWM.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Left PUs on WM</condition_text>
+    <filename>xml/cbmparce/3DCBMLeftPUsOnWM.xml</filename>
+  </choice>
+
 </task>
 
 </segmentorscript>
