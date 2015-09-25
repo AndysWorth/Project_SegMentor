@@ -61,6 +61,21 @@ and the mouse over an image) to begin...
     <filename>xml/cbmparce/3DCBMLeftWhiteMatter.xml</filename>
   </choice>
 
+  <choice>
+    <condition_text>3D CBM Cerebellar Vermal Lobules I-V</condition_text>
+    <filename>xml/cbmparce/3DCBMCerebellarVermalLobulesI-V.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Cerebellar Vermal Lobules VI-VII</condition_text>
+    <filename>xml/cbmparce/3DCBMCerebellarVermalLobulesVI-VII.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Cerebellar Vermal Lobules VIII-X</condition_text>
+    <filename>xml/cbmparce/3DCBMCerebellarVermalLobulesVIII-X.xml</filename>
+  </choice>
+
 </task>
 
 </segmentorscript>
