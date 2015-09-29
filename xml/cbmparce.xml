@@ -13,6 +13,24 @@
 <!-- 
       Number Buttons setup *****************************************************
 -->
+<subscript name="1: Save All Otls" loadinto="1">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SaveAllOtlFiles(0);
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="2: Save Contour" loadinto="2">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetStatusMessage("Saving contour... ");
+  SMI_SaveContour();
+  SMI_SetStatusMessage("Done saving contour.");
+  } 
+]]></interpretC>
+</subscript>
+
 <!-- 
       Tasks *******************************************************************
 -->

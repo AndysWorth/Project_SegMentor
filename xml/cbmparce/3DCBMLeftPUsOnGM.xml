@@ -27,7 +27,7 @@ Now creating 3D surface, please wait...
   //             otl opac lo thr hi  use? colorRGB
   //                - --- ----------  -------------
   //  Left Cerebellum Parcellation Units on GM:
-  SMI_TurnOn3D(4,9,"0 1.0 108 110 148 0 000 000 000 ");
+  SMI_TurnOn3D(4,9,"0 1.0 108 128 148 0 000 000 000 ");
 
   SMI_Show3DROISurface();
   } 
