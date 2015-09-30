@@ -26,7 +26,8 @@ Now creating 3D surface, please wait...
 
   //                    ROI name              otl opac lo thr hi  use? colorRGB
   //                  ------------------------- - --- ----------  -------------
-  SMI_Add3DROISurface("Left_Cerebellum_Exterior 0 1.0 118 135 138 0 000 000 000 ");
+  // Left Cerebellum Exterior and left cbm parcellation units
+  SMI_TurnOn3D(3,2,"0 1.0 118 120 138 0 000 000 000 "); // Left cbm + PUs
 
   SMI_Show3DROISurface();
   } 
