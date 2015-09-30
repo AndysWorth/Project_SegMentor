@@ -179,12 +179,12 @@ name is needed.
 <subscript name="CBM Sulci Labels" loadinto="2312">
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2312"
- subname="cbmExtra1"
+ subname="cbmParavermal"
  color="169 200 169">
 <![CDATA[ int main(void) {
-  SMI_SetCurContourByName("cbmExtra1");
+  SMI_SetCurContourByName("cbmParavermal");
   // This is only for display:
-  SMI_SetStatusMessage("chose label 'cbmExtra1'");
+  SMI_SetStatusMessage("chose label 'cbmParavermal'");
   } 
 ]]></interpretC>
 </subscript>
