@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  // make sure window is showing so they can read
+  SMI_CopyNotInterpolate("Sagittal",1);
+  SMI_CopyNotInterpolate("Axial",1);
+  }
+]]></interpretC>
+
+<!-- 
+      Number Buttons setup *****************************************************
+-->
+<!-- 
+      Tasks *******************************************************************
+-->
+<showtext goon="no" doonload="yes" url="index.html">
+This SegMentor script is your guide for 
+Cerebellar Parcellation. 
+ 
+Hit the Enter key (with the main window selected
+and the mouse over an image) to begin...
+</showtext>
+
+<task label="CBM Parcellation" url="html/cbmparce/index.html">
+
+  <choice>
+    <condition_text>CBM Parc Label Window</condition_text>
+    <filename>xml/cbmparce/CBMParcLabelWin.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>CBM Vermal Label Window</condition_text>
+    <filename>xml/cbmparce/CBMVermLabelWin.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>CBM Sulci Label Window</condition_text>
+    <filename>xml/cbmparce/CBMSulcLabelWin.xml</filename>
+  </choice>
+
+</task>
+
+</segmentorscript>

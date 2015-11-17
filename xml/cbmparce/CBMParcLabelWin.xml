@@ -1,0 +1,166 @@
+<?xml version="1.0"?>
+
+<!-- 
+
+Copy the examples below to get what you want.
+
+The things to change are:
+
+ name: The name of the window.  Each enry must have one but the 
+       last one sticks).  This can be whatever you like. 
+ loadinto: The first two digits are the window number and the
+       second two are the button number within that window.
+       For example: 2001 is the first window and 01 is the first
+       button in that window.  
+       Window numbers must be 20..29
+       Button number can be 1..(whaever fits in the window)
+ subname: The text that shows up in the button.  The first example
+       below is the longest possible name.
+ color: R G and B values copied from (for instance) the 
+       parcLabels.xml file.
+
+Within the 'interpretC' part, you ALSO MUST edit the quoted text
+in SMI_ChooseLabel().  As stated in the comment in the first
+example below, this quoted text must exactly match most of the 
+text from the label file (e.g. parcLabels.xml).  In particular, 
+make sure the spaces match.  The only difference is that instead
+of putting in "Right" or "Left", put in "R-L" for labels that
+appear on the left or right.  For midline structures, just the
+name is needed.
+ 
+-->
+
+<segmentorscript>
+
+<subscript name="CBM Parc Labels" loadinto="2101">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2101"
+ subname="I_IV"
+ color="84 0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L I_IV");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'I_IV'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Parc Labels" loadinto="2102">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2102"
+ subname="V"
+ color="0 84 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L V");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'V'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Parc Labels" loadinto="2103">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2103"
+ subname="VI"
+ color="0 0 84">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L VI");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'VI'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Parc Labels" loadinto="2104">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2104"
+ subname="CrusI"
+ color="0 84 84">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L CrusI");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'CrusI'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Parc Labels" loadinto="2105">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2105"
+ subname="CrusII"
+ color="84 0 84">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L CrusII");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'CrusII'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Parc Labels" loadinto="2106">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2106"
+ subname="VIIb"
+ color="84 84 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L VIIb");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'VIIb'");
+  } 
+]]></interpretC>
+</subscript>
+
+
+<subscript name="CBM Parc Labels" loadinto="2107">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2107"
+ subname="VIIIa"
+ color="40 13 53">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L VIIIa");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'VIIIa'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Parc Labels" loadinto="2108">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2108"
+ subname="VIIIb"
+ color="84 67 67">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L VIIIb");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'VIIIb'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Parc Labels" loadinto="2109">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2109"
+ subname="IX"
+ color="84 50 16">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L IX");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'IX'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Parc Labels" loadinto="2110">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2110"
+ subname="X"
+ color="42 0 0">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L X");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'X'");
+  } 
+]]></interpretC>
+</subscript>
+
+</segmentorscript>
