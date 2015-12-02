@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+
+-->
+
+<showtext goon="yes" doonload="yes" url="index.html">
+Now creating 3D surface, please wait...
+</showtext>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  //                      Bckg RGB   NoClr RGB   twist mellon
+  //                     ----------- ----------- -
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+
+  //  Set 3D view and window position:
+  SMI_3DSetInitialPosition(); // always required
+  SMI_3DSetClippingRange("219.914", "445.848");
+  SMI_3DSetFocalPoint("41.9117", "70.1968", "94.9111");
+  SMI_3DSetPosition("-278.078", "74.5155", "122.057");
+  SMI_3DSetViewUp("0.0","-1.0","0.0");
+  SMI_3DSetWindowLocAndSize(27,279,724,605);
+
+  //                    ROI name              otl opac lo thr hi  use? colorRGB
+  //                  ------------------------- - --- ----------  -------------
+  // Right Cerebellum Exterior and Right cbm parcellation units
+  SMI_TurnOn3D(3,3,"0 1.0 118 120 138 0 000 000 000 "); // Right cbm + PUs
+
+  SMI_Show3DROISurface();
+  } 
+]]></interpretC>
+
+<showtext goon="no" url="index.html">
+Done creating 3D surface.
+</showtext>
+
+</segmentorscript>

@@ -13,6 +13,24 @@
 <!-- 
       Number Buttons setup *****************************************************
 -->
+<subscript name="1: Save All Otls" loadinto="1">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SaveAllOtlFiles(0);
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="2: Save Contour" loadinto="2">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetStatusMessage("Saving contour... ");
+  SMI_SaveContour();
+  SMI_SetStatusMessage("Done saving contour.");
+  } 
+]]></interpretC>
+</subscript>
+
 <!-- 
       Tasks *******************************************************************
 -->
@@ -39,6 +57,61 @@ and the mouse over an image) to begin...
   <choice>
     <condition_text>CBM Sulci Label Window</condition_text>
     <filename>xml/cbmparce/CBMSulcLabelWin.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Right Exterior</condition_text>
+    <filename>xml/cbmparce/3DCBMRightExterior.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Left Exterior</condition_text>
+    <filename>xml/cbmparce/3DCBMLeftExterior.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Right White Matter</condition_text>
+    <filename>xml/cbmparce/3DCBMRightWhiteMatter.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Left White Matter</condition_text>
+    <filename>xml/cbmparce/3DCBMLeftWhiteMatter.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Cerebellar Vermal Lobules I-V</condition_text>
+    <filename>xml/cbmparce/3DCBMCerebellarVermalLobulesI-V.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Cerebellar Vermal Lobules VI-VII</condition_text>
+    <filename>xml/cbmparce/3DCBMCerebellarVermalLobulesVI-VII.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Cerebellar Vermal Lobules VIII-X</condition_text>
+    <filename>xml/cbmparce/3DCBMCerebellarVermalLobulesVIII-X.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Right PUs on GM</condition_text>
+    <filename>xml/cbmparce/3DCBMRightPUsOnGM.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Left PUs on GM</condition_text>
+    <filename>xml/cbmparce/3DCBMLeftPUsOnGM.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Right PUs on WM</condition_text>
+    <filename>xml/cbmparce/3DCBMRightPUsOnWM.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Left PUs on WM</condition_text>
+    <filename>xml/cbmparce/3DCBMLeftPUsOnWM.xml</filename>
   </choice>
 
 </task>
