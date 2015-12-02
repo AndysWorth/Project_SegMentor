@@ -45,6 +45,12 @@ just relax...
   strcat(name,pidstr,"_");          // PID_
   strcat(name,name,scnstr);         // PID_SCN
   SMI_SaveScanAsNIFTI(name);
+
+  //
+  // Save 'Done' file for this task
+  //
+  strcat(statfile,scnpath,"/status/Done_doSaveScanAsNIFTIAndTar.txt");
+  SMI_AppendTaskDoneFileInfo("doSaveScanAsNIFTI", statfile,1);
  
   //
   // Make 'Results/PID/SCN/NIFTI/' directory and copy
