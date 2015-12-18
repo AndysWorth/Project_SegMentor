@@ -38,7 +38,9 @@ just relax...
   // rm Data/PID/SCN/NIFTI/1101_3_glm.nii
   strcat(cmd4,cmd3,"_");    // rm Data/PID/SCN/NIFTI/PID_SCN_
   strcat(cmd5,cmd4,segstr); // rm Data/PID/SCN/NIFTI/PID_SCN_SEG
-  strcat(cmd,cmd5,".nii");  // rm Data/PID/SCN/NIFTI/PID_SCN_SEG.nii
+  //strcat(cmd,cmd5,".nii");  // rm Data/PID/SCN/NIFTI/PID_SCN_SEG.nii
+  // be sure to delete any .img .hdr files too
+  strcat(cmd,cmd5,".*");  // rm Data/PID/SCN/NIFTI/PID_SCN_SEG.*
   system(cmd);
   if (errcode == 0) {
     Print("No error for ",cmd);
