@@ -24,9 +24,7 @@
 <subscript name="2: Save Contour" loadinto="2">
 <interpretC goon="yes" doonload="yes">
 <![CDATA[ int main(void) {
-  SMI_SetStatusMessage("Saving contour... ");
   SMI_SaveContour();
-  SMI_SetStatusMessage("Done saving contour.");
   } 
 ]]></interpretC>
 </subscript>
