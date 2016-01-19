@@ -161,7 +161,13 @@ outlines and Notations...
 That's all she wrote.
  
 You're done.  Press 'a' to
-certify....
+quit....
 </showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_ThatsAllSheWrote();
+} 
+]]></interpretC>
 
 </segmentorscript>
