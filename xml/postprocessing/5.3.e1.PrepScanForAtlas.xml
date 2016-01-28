@@ -38,9 +38,9 @@ just relax...
   // rm Data/PID/SCN/NIFTI/1101_3_glm.nii
   strcat(cmd4,cmd3,"_");    // rm Data/PID/SCN/NIFTI/PID_SCN_
   strcat(cmd5,cmd4,segstr); // rm Data/PID/SCN/NIFTI/PID_SCN_SEG
-  //strcat(cmd,cmd5,".nii");  // rm Data/PID/SCN/NIFTI/PID_SCN_SEG.nii
+  //strcat(cmd,cmd5,"_forAtlas.nii");  // rm Data/PID/SCN/NIFTI/PID_SCN_SEG.nii
   // be sure to delete any .img .hdr files too
-  strcat(cmd,cmd5,".*");  // rm Data/PID/SCN/NIFTI/PID_SCN_SEG.*
+  strcat(cmd,cmd5,".*");  // rm Data/PID/SCN/NIFTI/PID_SCN_SEG_forAtlas.*
   system(cmd);
   if (errcode == 0) {
     Print("No error for ",cmd);
@@ -54,6 +54,7 @@ just relax...
   // now load the outlines and save as NIFTI
   // 
   SMI_LoadAllOtlFiles();
+  SMI_SetFileNameExtra("_forAtlas");
   SMI_SaveOutlineAsNIFTI(3,0); // don't shrink, do leave outline vox, .img/.hdr
 
   // 
