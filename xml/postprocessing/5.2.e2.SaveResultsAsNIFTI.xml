@@ -39,6 +39,10 @@ just relax...
   strcat(f2,p1,".nii ");          // Data/PID/SCN/NIFTI/PID_SCN_SEG.nii
   strcat(f3,p1,"_LabelMap.xml ");// Data/PID/SCN/NIFTI/PID_SCN_SEG_LabelMap.xml
 
+  // make sure result is not already there because it won't be written if so
+  strcat(cmd,"rm ",f1);          // rm Data/PID/SCN/NIFTI/PID_SCN.nii
+  system(cmd);
+
   //
   // save mri scan at native size in NIFTI format
   //
