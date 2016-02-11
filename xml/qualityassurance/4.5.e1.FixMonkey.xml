@@ -47,6 +47,7 @@ results...
  
   SMI_LoadAllOtlFiles();
  
+  SMI_SetAspSubjectType("monkey");
   SMI_EstimateGWThreshUsingASP();
   // the above created a threshold, next save it as and AutoContour
   SMI_SaveAutoContour();

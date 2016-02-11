@@ -39,6 +39,10 @@ just relax...
   strcat(f2,p1,".nii ");          // Data/PID/SCN/NIFTI/PID_SCN_SEG.nii
   strcat(f3,p1,"_LabelMap.xml ");// Data/PID/SCN/NIFTI/PID_SCN_SEG_LabelMap.xml
 
+  // make sure result is not already there because it won't be written if so
+  strcat(cmd,"rm ",f1);          // rm Data/PID/SCN/NIFTI/PID_SCN.nii
+  system(cmd);
+
   //
   // save mri scan at native size in NIFTI format
   //
@@ -51,37 +55,6 @@ just relax...
   //
   strcat(statfile,scnpath,"/status/Done_doSaveScanAsNIFTIAndTar.txt");
   SMI_AppendTaskDoneFileInfo("doSaveScanAsNIFTI", statfile,1);
- 
-  //
-  // Make 'Results/PID/SCN/NIFTI/' directory and copy
-  //  each file into it.
-  //
-  strcat(resdir,"./Results/Data/",pidstr); // ./Results/Data/PID
-  strcat(resdir,resdir,"/");          // ./Results/Data/PID/
-  strcat(resdir,resdir,scnstr);       // ./Results/Data/PID/SCN
-  strcat(resdir,resdir,"/NIFTI");     // ./Results/Data/PID/SCN/NIFTI
-  strcat(cmd,"mkdir -p ",resdir);     // mkdir -p ./Results/Data/PID/SCN/NIFTI
-  Print("cmd: ",cmd);
-  res = system(cmd);
-  Print("result: ",res);
-
-  strcat(cmd,"cp ",f1); // cp Data/PID/SCN/NIFTI/PID_SCN.nii
-  strcat(cmd,cmd,resdir); // cp Data/.../PID_SCN.nii ./Results/.../NIFTI
-  Print("cmd: ",cmd);
-  res = system(cmd);
-  Print("result: ",res);
- 
-  strcat(cmd,"cp ",f2); // cp Data/PID/SCN/NIFTI/PID_SCN_SEG.nii
-  strcat(cmd,cmd,resdir); // cp .../PID_SCN_SEG.nii ./Results/.../NIFTI
-  Print("cmd: ",cmd);
-  res = system(cmd);
-  Print("result: ",res);
-
-  strcat(cmd,"cp ",f3); // cp Data/PID/SCN/NIFTI/PID_SCN_SEG_LabelMap.xml
-  strcat(cmd,cmd,resdir); // cp ..._SEG_LabelMap.xml ./Results/.../NIFTI
-  Print("cmd: ",cmd);
-  res = system(cmd);
-  Print("result: ",res);
   } 
 ]]></interpretC>
 

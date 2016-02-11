@@ -38,7 +38,8 @@ results...
  
   SMI_LoadAllOtlFiles();
  
-  SMI_CheckLabelWithAtlas(-1,0,0); // -1=any label, 0=all slices, 0=no ask
+  // -1=any label, 0=all slices, 0=no ask, 4=ignore outlines w <4 voxels
+  SMI_CheckLabelWithAtlas(-1,0,0,4); 
  
 }
 ]]></interpretC>
@@ -67,16 +68,12 @@ Notations...
   strcat(fname,p1,"_Notations.4.6.e1.xml");   // final Notes file name
 
   SMI_SaveNotes(0,fname); // 0 = don't ask where to save
-  SMI_SaveAllOtlFiles(0);
 } 
 ]]></interpretC>
 
 
 <interpretC goon="yes" doonload="yes" >
 <![CDATA[ int main(void) {
- 
-  SMI_SaveAllOtlFiles(0);
- 
   //
   // Save 'Done' file for this task
   //
