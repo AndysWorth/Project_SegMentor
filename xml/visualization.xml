@@ -8,6 +8,11 @@
 <task label="Visualization" url="html/visualization/index.html" >
 
   <choice>
+    <condition_text>Explode PUs</condition_text>
+    <filename>xml/visualization/Explode.xml</filename>
+  </choice>
+
+  <choice>
     <condition_text>Sulci cgs 3D</condition_text>
     <filename>xml/visualization/Sulci_cgs3D.xml</filename>
   </choice>
@@ -22,7 +27,7 @@
 <!-- 
       Start ********************************************************************
 -->
-<interpretC goon="yes" doonload="yes">
+<interpretC goon="no" >
 <![CDATA[ int main(void) {
   SMI_ShowHideWindow("SEGMENTOR","SHOW");
   SMI_ShowHideWindow("SMTASKLIST","SHOW");
