@@ -88,7 +88,13 @@ Notations...
   strcat(otlpath,scnpath,"/otl/");   // Data/PID/SCN/otl/
   strcat(p1,otlpath,segstr);   // Data/PID/SCN/otl/glm
   strcat(fname,p1,"_Notations.4.4.1.e1.xml");   // final Notes file name
-
+ 
+  //
+  // Save 'Done' file for this task
+  //
+  strcat(statfile,scnpath,"/status/Done_4.4.1.CheckLeftRight.txt");
+  SMI_AppendTaskDoneFileInfo("4.4.1. Check Left Right", statfile,1);
+ 
   SMI_SaveNotes(0,fname); // 0 = don't ask where to save
   SMI_SaveAllOtlFiles(0);
 } 
