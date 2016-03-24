@@ -76,7 +76,7 @@ url="html/segmentation/ICC/ICC.html">
  
 AutoContours have been saved.
  
-Draw exteriors in every other slice.
+Draw ICCs in every other slice.
 Then press 'a' to interpolate.
 </showtext>
 
