@@ -63,24 +63,6 @@ results...
 
 <interpretC goon="yes" doonload="yes" >
 <![CDATA[ int main(void) {
-  SMI_GetFirstSlice("Coronal",firstSlice);
-  Print("First slice ",firstSlice);
-  SMI_GetNumSlices("Coronal",realNumSlices);
-  Print("Number of Slices ",realNumSlices);
-  lastSlice = firstSlice + realNumSlices;
-  Print("Last slice ",lastSlice);
-  for ( ii=firstSlice; ii<lastSlice; ii++) {
-    SMI_SetCurrentSlice("Coronal",ii);
-    SMI_FixWhiteMatter();
-    Print("Done with slice ",ii);
-    }
-}
-]]></interpretC>
-
-<interpretC goon="yes" doonload="yes" >
-<![CDATA[ int main(void) {
- 
-  SMI_SaveAllOtlFiles(0);
  
   //
   // Save 'Done' file for this task
