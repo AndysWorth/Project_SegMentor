@@ -112,6 +112,11 @@ and the mouse over an image) to begin...
     <filename>xml/cbmparce/3DCBMLeftPUsOnWM.xml</filename>
   </choice>
 
+  <choice>
+    <condition_text>Show 3D CBM Surface</condition_text>
+    <filename>xml/cbmparce/MakeCBMSurface.xml</filename>
+  </choice>
+
 </task>
 
 </segmentorscript>
