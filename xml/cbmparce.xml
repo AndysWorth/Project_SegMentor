@@ -113,8 +113,23 @@ and the mouse over an image) to begin...
   </choice>
 
   <choice>
-    <condition_text>Show 3D CBM Surface</condition_text>
-    <filename>xml/cbmparce/MakeCBMSurface.xml</filename>
+    <condition_text>Estimate CBM Surface Thresh</condition_text>
+    <filename>xml/cbmparce/EstimateCBMSurfaceThresh.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>Show Left 3D CBM Surface</condition_text>
+    <filename>xml/cbmparce/MakeLefCBMSurface.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>Show Right 3D CBM Surface</condition_text>
+    <filename>xml/cbmparce/MakeRigCBMSurface.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>Show L-R 3D CBM Surface</condition_text>
+    <filename>xml/cbmparce/MakeLnRCBMSurface.xml</filename>
   </choice>
 
 </task>
