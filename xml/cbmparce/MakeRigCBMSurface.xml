@@ -46,6 +46,7 @@ create 3D cerebellum surface...
     SMI_SetCBMask("CBM_Thresh_AutoProc: ","R");
     Print("Done with slice ",ii);
     }
+  SMI_SetAutoContourColor("CBM Thresh AutoProc:1234",0); // 0 is off
 }
 ]]></interpretC>
 
@@ -55,8 +56,9 @@ create 3D cerebellum surface...
   // this one string can only be 150 characters in total length!
   //                    ROI name      otl opac lo thr hi  use? colorRGB
   //                  ----------------- - --- ----------  -------------
-  SMI_Add3DAutoContSurface("CBM_Thresh_AutoProc 0 1.0 118 128 138 1 220 248 164 ","L");
+  SMI_Add3DAutoContSurface("CBM_Thresh_AutoProc 0 1.0 108 128 148 1 220 248 164 ","L");
   SMI_Show3DROISurface();
+  SMI_ClearContourAllSlices("Coronal","DELCONTKEY");
 }
 ]]></interpretC>
 
