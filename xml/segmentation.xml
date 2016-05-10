@@ -12,6 +12,11 @@
     <filename>xml/segmentation/SegMode.xml</filename>
   </choice>
 
+  <choice>
+    <condition_text>2.01. Intra-Cranial Cavity</condition_text>
+    <filename>xml/segmentation/2.01.icc.xml</filename>
+  </choice>
+
   <choice> 
     <condition_text>2.02. Midline Structures</condition_text>
     <filename>xml/segmentation/2.02.midlinestructures.xml</filename>
