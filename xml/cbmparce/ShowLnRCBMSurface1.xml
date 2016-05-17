@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      Start ********************************************************************
+-->
+
+<showtext goon="yes" doonload="yes" >
+Show Cerebellum Magic Surface
+ 
+Using AutoContour CBM Thresh AutoProc to
+create 3D cerebellum surface...
+</showtext>
+
+<!-- 
+      Main *********************************************************************
+-->
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  SMI_LoadAllOtlFiles(2); // 2=don't load if already loaded
+ 
+  //                      Bckg RGB   NoClr RGB   twist mellon
+  //                     ----------- ----------- -
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+  //  Set 3D view and window position:
+  SMI_3DSetInitialPosition(); // always required
+  SMI_3DSetClippingRange("219.914", "445.848");
+  SMI_3DSetFocalPoint("41.9117", "70.1968", "94.9111");
+  SMI_3DSetPosition("-278.078", "74.5155", "122.057");
+  SMI_3DSetViewUp("0.0","-1.0","0.0");
+  SMI_3DSetWindowLocAndSize(27,279,724,605);
+ 
+  SMI_LoadThreeDMask("JT1_Thresh_B",12,2); // 12=SMIGG_MASK, 2=Both
+ 
+  // this one string can only be 150 characters in total length!
+  //                     ROI name otl opac lo thr hi use? colorRGB
+  //                     --------- - --- ----------  -------------
+  SMI_Add3DAutoContSurface("UNUSED 0 1.0 108 128 148 1 220 248 164 ");
+  SMI_Show3DROISurface();
+}
+]]></interpretC>
+
+<showtext goon="no" >
+That's all she wrote.
+</showtext>
+
+</segmentorscript>

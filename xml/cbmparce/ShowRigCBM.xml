@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  // make sure window is showing so they can read
+  SMI_CopyNotInterpolate("Sagittal",1);
+  SMI_CopyNotInterpolate("Axial",1);
+  }
+]]></interpretC>
+
+<!-- 
+      Number Buttons setup *****************************************************
+-->
+<subscript name="1: Save All Otls" loadinto="1">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SaveAllOtlFiles(0);
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="2: Save Contour" loadinto="2">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SaveContour();
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="3:Clr All Contours" loadinto="3">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_ClearContourAllSlices("Coronal","DELCONTKEY");
+  } 
+]]></interpretC>
+</subscript>
+
+<!-- 
+      Tasks *******************************************************************
+-->
+<showtext goon="no" doonload="yes" url="index.html">
+This SegMentor script is your guide for 
+Cerebellar Parcellation. 
+ 
+Hit the Enter key (with the main window selected
+and the mouse over an image) to begin...
+</showtext>
+
+<task label="CBM Parcellation" url="html/cbmparce/index.html">
+
+  <choice>
+    <condition_text>Show Right CBM JT1-</condition_text>
+    <filename>xml/cbmparce/ShowRigCBMSurface1m.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>Show Right CBM JT1</condition_text>
+    <filename>xml/cbmparce/ShowRigCBMSurface1.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>Show Right CBM JT1+</condition_text>
+    <filename>xml/cbmparce/ShowRigCBMSurface1p.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>Show Right CBM JT2-</condition_text>
+    <filename>xml/cbmparce/ShowRigCBMSurface2m.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>Show Right CBM JT2</condition_text>
+    <filename>xml/cbmparce/ShowRigCBMSurface2.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>Show Right CBM JT2+</condition_text>
+    <filename>xml/cbmparce/ShowRigCBMSurface2p.xml</filename>
+  </choice>
+
+</task>
+
+</segmentorscript>

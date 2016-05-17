@@ -29,6 +29,14 @@
 ]]></interpretC>
 </subscript>
 
+<subscript name="3: Clear All Contours" loadinto="3">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_ClearContourAllSlices("Coronal","DELCONTKEY");
+  } 
+]]></interpretC>
+</subscript>
+
 <!-- 
       Tasks *******************************************************************
 -->
@@ -113,23 +121,18 @@ and the mouse over an image) to begin...
   </choice>
 
   <choice>
-    <condition_text>Estimate CBM Surface Thresh</condition_text>
-    <filename>xml/cbmparce/EstimateCBMSurfaceThresh.xml</filename>
+    <condition_text>Show Left CBM Surfaces</condition_text>
+    <filename>xml/cbmparce/ShowLefCBM.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>Show Left 3D CBM Surface</condition_text>
-    <filename>xml/cbmparce/MakeLefCBMSurface.xml</filename>
+    <condition_text>Show Right CBM Surfaces</condition_text>
+    <filename>xml/cbmparce/ShowRigCBM.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>Show Right 3D CBM Surface</condition_text>
-    <filename>xml/cbmparce/MakeRigCBMSurface.xml</filename>
-  </choice>
-
-  <choice>
-    <condition_text>Show L-R 3D CBM Surface</condition_text>
-    <filename>xml/cbmparce/MakeLnRCBMSurface.xml</filename>
+    <condition_text>Show Left+Right CBM Surfaces</condition_text>
+    <filename>xml/cbmparce/ShowLnRCBM.xml</filename>
   </choice>
 
 </task>
