@@ -36,10 +36,11 @@ just relax...
 
 <interpretC goon="yes" label="theCmd" >
 <![CDATA[ int main(void) {
-  SMI_SetSegmenterPrefix("icc");
-  SMI_LoadAllOtlFiles();
   SMI_SetSegmenterPrefix("glm");
+  SMI_LoadAllOtlFiles();
+  SMI_SetSegmenterPrefix("icc");
   SMI_LoadAllOtlFiles(1); // 1 means merge
+  SMI_SetSegmenterPrefix("glm"); // make sure SEG is back to normal
   //SMI_UndoPosNorm();
   //SMI_SaveOutlineAsNIFTI(4,1); // 4=use view, 1=save as .nii
   SMI_SaveOutlineAsNIFTI(1,1); // 1=shrink by 2 & rm otl vox, 1=save as .nii
