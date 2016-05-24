@@ -36,7 +36,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2201"
  subname="Vermis I-IV"
- color="168 0 0">
+ color="198 120 107">
 <![CDATA[ int main(void) {
   SMI_ChooseLabel("Vermis I-IV");
   // This is only for display:
@@ -49,7 +49,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2202"
  subname="Vermis V"
- color="0 168 0">
+ color="115 206 110">
 <![CDATA[ int main(void) {
   SMI_ChooseLabel("Vermis V");
   // This is only for display:
@@ -62,7 +62,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2203"
  subname="Vermis VI"
- color="0 0 168">
+ color="120 139 219">
 <![CDATA[ int main(void) {
   SMI_ChooseLabel("Vermis VI");
   // This is only for display:
@@ -75,7 +75,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2204"
  subname="Vermis CrusI"
- color="0 168 168">
+ color="116 218 217">
 <![CDATA[ int main(void) {
   SMI_ChooseLabel("Vermis CrusI");
   // This is only for display:
@@ -88,7 +88,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2205"
  subname="Vermis CrusII"
- color="168 0 168">
+ color="214 137 214">
 <![CDATA[ int main(void) {
   SMI_ChooseLabel("Vermis CrusII");
   // This is only for display:
@@ -101,7 +101,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2206"
  subname="Vermis VIIb"
- color="168 168 0">
+ color="201 201 135">
 <![CDATA[ int main(void) {
   SMI_ChooseLabel("Vermis VIIb");
   // This is only for display:
@@ -115,7 +115,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2207"
  subname="Vermis VIIIa"
- color="80 26 107">
+ color="169 145 127">
 <![CDATA[ int main(void) {
   SMI_ChooseLabel("Vermis VIIIa");
   // This is only for display:
@@ -128,7 +128,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2208"
  subname="Vermis VIIIb"
- color="168 134 134">
+ color="136 181 133">
 <![CDATA[ int main(void) {
   SMI_ChooseLabel("Vermis VIIIb");
   // This is only for display:
@@ -141,7 +141,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2209"
  subname="Vermis IX"
- color="168 100 33">
+ color="158 131 212">
 <![CDATA[ int main(void) {
   SMI_ChooseLabel("Vermis IX");
   // This is only for display:
@@ -154,7 +154,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2210"
  subname="Vermis X"
- color="84 0 0">
+ color="111 124 157">
 <![CDATA[ int main(void) {
   SMI_ChooseLabel("Vermis X");
   // This is only for display:
