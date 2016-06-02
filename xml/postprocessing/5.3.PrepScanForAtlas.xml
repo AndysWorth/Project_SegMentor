@@ -315,30 +315,8 @@ name.
 Be sure to include the PID and SCN numbers 
 at the top in the image captured.
  
-When done, press 'a' to go on: NVM will 
-quit and save the scan and outlines as 
-NIFTI in preparation for the atlas.
-</showtext>
-
-<showtext goon="yes" doonload="yes">
-This won't be seen because NVM is quitting.
-This SegMentor script will re-run nvm
-with a script to save outlines as NIFTI.
-  
-You don't need to do anything, so
-just relax...
-</showtext>
-
-<interpretC goon="yes" doonload="yes">
-<![CDATA[ int main(void) {
-  // 1=last run 0=more to do, NVM runstring must be <150 characters
-  SMI_ReRunNVM(0,"-dontCrop -noUI -loadScript xml/postprocessing/5.3.e1.PrepScanForAtlas.xml");
-  SMI_ThatsAllSheWrote();
-  } 
-]]></interpretC>
-
-<showtext goon="no"  doonload="yes">
-@l@bAll done.
+When done, press 'a' to go on and mark 
+this task as done.
 </showtext>
 
 </segmentorscript>
