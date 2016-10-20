@@ -24,9 +24,12 @@ Now creating 3D surface, please wait...
   SMI_3DSetViewUp("0.0","-1.0","0.0");
   SMI_3DSetWindowLocAndSize(27,279,724,605);
 
-  //                    ROI name              otl opac lo thr hi  use? colorRGB
-  //                  ------------------------- - --- ----------  -------------
-  SMI_Add3DROISurface("Cerebellar_Vermal_Lobules_I-V 0 1.0 118 128 138 0 000 000 000 ");
+  //                    ROI name  otl opac lo thr hi  use? colorRGB
+  //                  ------------- - --- ----------  -------------
+  SMI_Add3DROISurface("Vermis_VIIIa 0 1.0 118 128 138 0 000 000 000 ");
+  SMI_Add3DROISurface("Vermis_VIIIb 0 1.0 118 128 138 0 000 000 000 ");
+  SMI_Add3DROISurface("Vermis_IX 0 1.0 118 128 138 0 000 000 000 ");
+  SMI_Add3DROISurface("Vermis_X 0 1.0 118 128 138 0 000 000 000 ");
 
   SMI_Show3DROISurface();
   } 

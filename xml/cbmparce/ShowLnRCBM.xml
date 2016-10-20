@@ -51,32 +51,32 @@ and the mouse over an image) to begin...
 <task label="CBM Parcellation" url="html/cbmparce/index.html">
 
   <choice>
-    <condition_text>Show Left and Right CBM JT1-</condition_text>
+    <condition_text>Show Left and Right CBM JT1- JT1aB</condition_text>
     <filename>xml/cbmparce/ShowLnRCBMSurface1m.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>Show Left and Right CBM JT1</condition_text>
+    <condition_text>Show Left and Right CBM JT1  JT1bB</condition_text>
     <filename>xml/cbmparce/ShowLnRCBMSurface1.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>Show Left and Right CBM JT1+</condition_text>
+    <condition_text>Show Left and Right CBM JT1+ JT1cB</condition_text>
     <filename>xml/cbmparce/ShowLnRCBMSurface1p.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>Show Left and Right CBM JT2-</condition_text>
+    <condition_text>Show Left and Right CBM JT2- JT2aB</condition_text>
     <filename>xml/cbmparce/ShowLnRCBMSurface2m.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>Show Left and Right CBM JT2</condition_text>
+    <condition_text>Show Left and Right CBM JT2  JT2bB</condition_text>
     <filename>xml/cbmparce/ShowLnRCBMSurface2.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>Show Left and Right CBM JT2+</condition_text>
+    <condition_text>Show Left and Right CBM JT2+ JT2cB</condition_text>
     <filename>xml/cbmparce/ShowLnRCBMSurface2p.xml</filename>
   </choice>
 

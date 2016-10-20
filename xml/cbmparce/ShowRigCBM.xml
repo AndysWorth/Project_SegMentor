@@ -51,32 +51,32 @@ and the mouse over an image) to begin...
 <task label="CBM Parcellation" url="html/cbmparce/index.html">
 
   <choice>
-    <condition_text>Show Right CBM JT1-</condition_text>
+    <condition_text>Show Right CBM JT1- JT1aR</condition_text>
     <filename>xml/cbmparce/ShowRigCBMSurface1m.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>Show Right CBM JT1</condition_text>
+    <condition_text>Show Right CBM JT1  JT1bR</condition_text>
     <filename>xml/cbmparce/ShowRigCBMSurface1.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>Show Right CBM JT1+</condition_text>
+    <condition_text>Show Right CBM JT1+ JT1cR</condition_text>
     <filename>xml/cbmparce/ShowRigCBMSurface1p.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>Show Right CBM JT2-</condition_text>
+    <condition_text>Show Right CBM JT2- JT2aR</condition_text>
     <filename>xml/cbmparce/ShowRigCBMSurface2m.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>Show Right CBM JT2</condition_text>
+    <condition_text>Show Right CBM JT2  JT2bR</condition_text>
     <filename>xml/cbmparce/ShowRigCBMSurface2.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>Show Right CBM JT2+</condition_text>
+    <condition_text>Show Right CBM JT2+ JT2cR</condition_text>
     <filename>xml/cbmparce/ShowRigCBMSurface2p.xml</filename>
   </choice>
 

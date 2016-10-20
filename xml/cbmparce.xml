@@ -86,18 +86,18 @@ and the mouse over an image) to begin...
   </choice>
 
   <choice>
-    <condition_text>3D CBM Cerebellar Vermal Lobules I-V</condition_text>
-    <filename>xml/cbmparce/3DCBMCerebellarVermalLobulesI-V.xml</filename>
+    <condition_text>3D CBM Vermal Lobules I-V</condition_text>
+    <filename>xml/cbmparce/3DCBMVermalLobulesI-V.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>3D CBM Cerebellar Vermal Lobules VI-VII</condition_text>
-    <filename>xml/cbmparce/3DCBMCerebellarVermalLobulesVI-VII.xml</filename>
+    <condition_text>3D CBM Vermal Lobules VI-VII</condition_text>
+    <filename>xml/cbmparce/3DCBMVermalLobulesVI-VII.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>3D CBM Cerebellar Vermal Lobules VIII-X</condition_text>
-    <filename>xml/cbmparce/3DCBMCerebellarVermalLobulesVIII-X.xml</filename>
+    <condition_text>3D CBM Vermal Lobules VIII-X</condition_text>
+    <filename>xml/cbmparce/3DCBMVermalLobulesVIII-X.xml</filename>
   </choice>
 
   <choice>
@@ -130,10 +130,12 @@ and the mouse over an image) to begin...
     <filename>xml/cbmparce/ShowRigCBM.xml</filename>
   </choice>
 
+<!-- 
   <choice>
     <condition_text>Show Left+Right CBM Surfaces</condition_text>
     <filename>xml/cbmparce/ShowLnRCBM.xml</filename>
   </choice>
+-->
 
 </task>
 

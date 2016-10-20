@@ -24,19 +24,17 @@ create 3D cerebellum surface...
   //                     ----------- ----------- -
   SMI_Start3DROISurface("000 000 000 000 000 000 0");
   //  Set 3D view and window position:
-  SMI_3DSetInitialPosition(); // always required
-  SMI_3DSetClippingRange("219.914", "445.848");
-  SMI_3DSetFocalPoint("41.9117", "70.1968", "94.9111");
-  SMI_3DSetPosition("-278.078", "74.5155", "122.057");
-  SMI_3DSetViewUp("0.0","-1.0","0.0");
-  SMI_3DSetWindowLocAndSize(27,279,724,605);
+  //SMI_3DSetInitialPosition(); // always required
+  //SMI_3DSetClippingRange("219.914", "445.848");
+  //SMI_3DSetFocalPoint("41.9117", "70.1968", "94.9111");
+  //SMI_3DSetPosition("-278.078", "74.5155", "122.057");
+  //SMI_3DSetViewUp("0.0","-1.0","0.0");
+  //SMI_3DSetWindowLocAndSize(27,279,724,605);
  
-  SMI_LoadThreeDMask("JT2-_Thresh_L",12,0); // 12=SMIGG_MASK, 0=Left
+  //SMI_LoadThreeDMask("JT2-_Thresh_L",12,0); // 12=SMIGG_MASK, 0=Left
  
-  // this one string can only be 150 characters in total length!
-  //                     ROI name otl opac lo thr hi use? colorRGB
-  //                     --------- - --- ----------  -------------
-  SMI_Add3DAutoContSurface("UNUSED 0 1.0 108 128 148 1 220 248 164 ");
+  SMI_ImportVRML("JT2aL.wrl");
+
   SMI_Show3DROISurface();
 }
 ]]></interpretC>
