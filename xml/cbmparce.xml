@@ -37,6 +37,141 @@
 ]]></interpretC>
 </subscript>
 
+<subscript name="4: Save L AC Surf" loadinto="4">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  // start 3D windowd to create data structures
+  //                      Bckg RGB   NoClr RGB   twist mellon
+  //                     ----------- ----------- -
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+ 
+  // Load outlines to find cerebellum slices
+  SMI_LoadAllOtlFiles(2); // 2=don't load if already loaded
+ 
+  // find cerebellum slices
+  firstSli = SMI_GetFirstSliceNumWith(1,"Cerebellum Exterior");
+  Print("Return value from SMI_GetFirstSliceNumWith was ",firstSli);
+  lastSli = SMI_GetLastSliceNumWith(1,"Cerebellum Exterior");
+  Print("Return value from SMI_GetLastSliceNumWith was ",lastSli);
+ 
+  SMI_ShowHideWindow("AUTOCONTOUR","SHOW");
+  //SMI_SetAutoContourColor("JT1- Thresh:1234",1); // 1 is red
+  // SMI_SelectAutoContour("JT1- Thresh:1234"); // 1234 is ignored
+  okay = SMI_GetCurAutoContourNames(ACfull,ACcolonNS,AConlyNS);
+  if (okay == 1) {
+    Print("Current AutoContour Full Name is ",ACfull);
+    Print("Current AutoContour Colon Name is ",ACcolonNS);
+    Print("Current AutoContour Colon Name is ",AConlyNS);
+ 
+    for ( ii=firstSli; ii<lastSli; ii++) {
+      SMI_SetCurrentSlice("Coronal",ii);
+      SMI_SetCBMask(ACcolonNS,"L");
+      Print("Done with slice ",ii);
+      }
+    SMI_SaveAutoContourMask(ACcolonNS,12,0); // 12=SMIGG_MASK, 0=Left
+    //SMI_SetAutoContourColor("JT1- Thresh:1234",0); // 1 is off
+ 
+    // this one string can only be 150 characters in total length!
+    //                     ROI name otl opac lo thr hi use? colorRGB
+    //                     --------- - --- ----------  -------------
+    SMI_Add3DAutoContSurface("UNUSED 0 1.0 108 128 148 1 220 248 164 ");
+    SMI_Show3DROISurface();
+    SMI_ExportVRML(AConlyNS);
+    }
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="5: Save R AC Surf" loadinto="5">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  // start 3D windowd to create data structures
+  //                      Bckg RGB   NoClr RGB   twist mellon
+  //                     ----------- ----------- -
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+ 
+  // Load outlines to find cerebellum slices
+  SMI_LoadAllOtlFiles(2); // 2=don't load if already loaded
+ 
+  // find cerebellum slices
+  firstSli = SMI_GetFirstSliceNumWith(1,"Cerebellum Exterior");
+  Print("Return value from SMI_GetFirstSliceNumWith was ",firstSli);
+  lastSli = SMI_GetLastSliceNumWith(1,"Cerebellum Exterior");
+  Print("Return value from SMI_GetLastSliceNumWith was ",lastSli);
+ 
+  SMI_ShowHideWindow("AUTOCONTOUR","SHOW");
+  //SMI_SetAutoContourColor("JT1- Thresh:1234",1); // 1 is red
+  // SMI_SelectAutoContour("JT1- Thresh:1234"); // 1234 is ignored
+  okay = SMI_GetCurAutoContourNames(ACfull,ACcolonNS,AConlyNS);
+  if (okay == 1) {
+    Print("Current AutoContour Full Name is ",ACfull);
+    Print("Current AutoContour Colon Name is ",ACcolonNS);
+    Print("Current AutoContour Colon Name is ",AConlyNS);
+ 
+    for ( ii=firstSli; ii<lastSli; ii++) {
+      SMI_SetCurrentSlice("Coronal",ii);
+      SMI_SetCBMask(ACcolonNS,"R");
+      Print("Done with slice ",ii);
+      }
+    SMI_SaveAutoContourMask(ACcolonNS,12,1); // 12=SMIGG_MASK, 1=Right
+    //SMI_SetAutoContourColor("JT1- Thresh:1234",0); // 1 is off
+ 
+    // this one string can only be 150 characters in total length!
+    //                     ROI name otl opac lo thr hi use? colorRGB
+    //                     --------- - --- ----------  -------------
+    SMI_Add3DAutoContSurface("UNUSED 0 1.0 108 128 148 1 220 248 164 ");
+    SMI_Show3DROISurface();
+    SMI_ExportVRML(AConlyNS);
+    }
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="6: Save B AC Surf" loadinto="6">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  // start 3D windowd to create data structures
+  //                      Bckg RGB   NoClr RGB   twist mellon
+  //                     ----------- ----------- -
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+ 
+  // Load outlines to find cerebellum slices
+  SMI_LoadAllOtlFiles(2); // 2=don't load if already loaded
+ 
+  // find cerebellum slices
+  firstSli = SMI_GetFirstSliceNumWith(1,"Cerebellum Exterior");
+  Print("Return value from SMI_GetFirstSliceNumWith was ",firstSli);
+  lastSli = SMI_GetLastSliceNumWith(1,"Cerebellum Exterior");
+  Print("Return value from SMI_GetLastSliceNumWith was ",lastSli);
+ 
+  SMI_ShowHideWindow("AUTOCONTOUR","SHOW");
+  //SMI_SetAutoContourColor("JT1- Thresh:1234",1); // 1 is red
+  // SMI_SelectAutoContour("JT1- Thresh:1234"); // 1234 is ignored
+  okay = SMI_GetCurAutoContourNames(ACfull,ACcolonNS,AConlyNS);
+  if (okay == 1) {
+    Print("Current AutoContour Full Name is ",ACfull);
+    Print("Current AutoContour Colon Name is ",ACcolonNS);
+    Print("Current AutoContour Colon Name is ",AConlyNS);
+ 
+    for ( ii=firstSli; ii<lastSli; ii++) {
+      SMI_SetCurrentSlice("Coronal",ii);
+      SMI_SetCBMask(ACcolonNS,"B");
+      Print("Done with slice ",ii);
+      }
+    SMI_SaveAutoContourMask(ACcolonNS,12,2); // 12=SMIGG_MASK, 2=Both
+    //SMI_SetAutoContourColor("JT1- Thresh:1234",0); // 1 is off
+ 
+    // this one string can only be 150 characters in total length!
+    //                     ROI name otl opac lo thr hi use? colorRGB
+    //                     --------- - --- ----------  -------------
+    SMI_Add3DAutoContSurface("UNUSED 0 1.0 108 128 148 1 220 248 164 ");
+    SMI_Show3DROISurface();
+    SMI_ExportVRML(AConlyNS);
+    }
+  } 
+]]></interpretC>
+</subscript>
+
 <!-- 
       Tasks *******************************************************************
 -->
