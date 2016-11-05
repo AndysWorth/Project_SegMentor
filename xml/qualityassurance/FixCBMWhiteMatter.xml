@@ -1,0 +1,96 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      Start ********************************************************************
+-->
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","SHOW");
+  SMI_ShowHideWindow("SMTASKLIST","HIDE");
+  SMI_ShowHideWindow("LABELS","HIDE");
+  SMI_ShowHideWindow("AUTOCONTOUR","HIDE");
+  SMI_ShowHideWindow("NOTATIONSWINDOW","HIDE");
+  SMI_ShowHideWindow("SANITYWINDOW","HIDE");
+  SMI_ShowHideWindow("LANDMARKS","HIDE");
+  }
+]]></interpretC>
+
+<showtext goon="yes" doonload="yes" >
+Fix Cerebellar WM
+ 
+This script is designed to be executed
+autonomously so you shouldn't be seeing
+this.
+ 
+You humans don't need to do anying
+but start this and then check the
+results...
+</showtext>
+
+<!-- 
+      Main *********************************************************************
+-->
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  //
+  // buld path to scan
+  //
+  SMI_GetPIDStr(pidstr);                // PID
+  SMI_GetSCNStr(scnstr);                // SCN
+  SMI_GetSEGStr(segstr);                // SEG
+  strcat(pidpath,"Data/",pidstr);       // Data/PID
+  strcat(pidpath,pidpath,"/");          // Data/PID/
+  strcat(scnpath,pidpath,scnstr);       // Data/PID/SCN
+ 
+  SMI_LoadAllOtlFiles();
+ 
+  // assume that SMI_EstimateCBMThresh was already called
+  // and created a threshold, which was saved as and AutoContour
+ 
+  // Plot results of FixWM
+  //strcat(otlpath,scnpath,"/asp/");   // Data/PID/SCN/asp/
+  //strcat(cmd,"cd ",otlpath);
+  //strcat(cmd,cmd,"; showLowEdgeMagHistoPeaks.py -v `ls -tr asp.debug.*.xml | tail -1` FixWM");
+  //ret = system(cmd);
+  //Print("Return value from system cmd was ",ret);
+}
+]]></interpretC>
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  // find cerebellum slices
+  firstSlice = SMI_GetFirstSliceNumWith(1,"Cerebellum Exterior");
+  Print("Return value from SMI_GetFirstSliceNumWith was ",firstSlice);
+  lastSlice = SMI_GetLastSliceNumWith(1,"Cerebellum Exterior");
+  Print("Return value from SMI_GetLastSliceNumWith was ",lastSlice);
+  for ( ii=firstSlice; ii<lastSlice; ii++) {
+    SMI_SetCurrentSlice("Coronal",ii);
+    SMI_FixWhiteMatter(0); // 1=cerebral, 0=cerebellar
+    Print("Done with slice ",ii);
+    }
+}
+]]></interpretC>
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+ 
+  SMI_SaveAllOtlFiles(0);
+ 
+  //
+  // Save 'Done' file for this task
+  //
+  strcat(statfile,scnpath,"/status/Done_FixCBMWhiteMatter.txt");
+  SMI_AppendTaskDoneFileInfo("Done_FixCBMWhiteMatter", statfile,1);
+ 
+  SMI_ThatsAllSheWrote();
+}
+]]></interpretC>
+
+<showtext goon="no" >
+That's all she wrote.
+</showtext>
+
+</segmentorscript>

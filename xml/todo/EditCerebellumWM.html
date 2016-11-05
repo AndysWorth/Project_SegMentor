@@ -1,0 +1,64 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>Edit Cerebellar White Matter</title>
+  </head>
+  <body>
+    <h1>Edit Cerebellar White Matter</h1>
+    <p>It looks like some of the cerebellar white matter needs to be
+      corrected in some scans.&nbsp; The problem was that some slices
+      were interpolated over too many slices so that there is a lot of
+      loss of detail in the white matter "fingers".&nbsp; Two examples
+      are shown below.<br>
+    </p>
+    <p>I have created a new set of outline files called, e.g. "<tt>cbmWM185.xml</tt>".&nbsp;
+      I have also put "<tt>todo</tt>" items in each scan that needs to
+      be checked to see if it needs corrections.&nbsp; Just run "<tt>./bin/doNextToDo.py</tt>"
+      and NVM will be run on the next one.&nbsp; Keep pressing 'a'
+      (advance) and the script will take care of setting the prefix and
+      loading the outlines.&nbsp; Then go through each slice and edit
+      the "New Cerebellar WM" outline as needed to remove extraneous
+      stuff that should not be called white matter or to add missing
+      white matter.<br>
+    </p>
+    <p>But wait, before launching into that, some of the scans probably
+      don't need to be re-done because they are okay already.&nbsp; So
+      use this command to run NVM on all scans one after another (when
+      you quit, it will run the next) and it will load the outlines
+      first thing:<br>
+    </p>
+    <blockquote><tt>./bin/List.py -r RunNVM -a '-l'<br>
+      </tt></blockquote>
+    <br>
+    <p> </p>
+    <hr size="2" width="100%">
+    <h2>Examples</h2>
+    <b>1008_3</b> Slices 185-189 (click for bigger):<br>
+    <div align="center"><a href="./EditCerebellumWM/1008_3_185-189.jpg"><img
+          alt="1008_3 Slices 185-189" title="1008_3 Slices 185-189"
+          src="./EditCerebellumWM/1008_3_185-189.jpg" width="779"
+          height="1161" border="0"></a><br>
+    </div>
+    <br>
+    Here it looks like multiple slices were interpolated and the WM
+    needs a lot of work.<br>
+    <br>
+    <br>
+    <b>1012_3</b> slices 166, 167 168, 169 (click for bigger):<br>
+    <div align="center"><a
+href="file:///Volumes/GammaVelorum/NMM/Sandbox/Cerebellum/SegMentor/xml/todo/EditCerebellumWM/1012_3_166-169.jpg"><img
+          alt="1012_3 Slices 166-169" title="1012_3 Slices 166-169"
+src="file:///Volumes/GammaVelorum/NMM/Sandbox/Cerebellum/SegMentor/xml/todo/EditCerebellumWM/1012_3_166-169.jpg"
+          width="879" height="280" border="0"></a><br>
+    </div>
+    <br>
+    It looks like every other slice was interploated and there is not a
+    whole lot of difference between the old and new WM.<br>
+    <br>
+    <br>
+    -- EOF --<br>
+    <p><br>
+    </p>
+  </body>
+</html>
