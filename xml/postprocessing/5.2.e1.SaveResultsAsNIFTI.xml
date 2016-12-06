@@ -36,9 +36,9 @@ just relax...
 
 <interpretC goon="yes" label="theCmd" >
 <![CDATA[ int main(void) {
-  SMI_SetSegmenterPrefix("icc");
-  SMI_LoadAllOtlFiles();
   SMI_SetSegmenterPrefix("glm");
+  SMI_LoadAllOtlFiles();
+  SMI_SetSegmenterPrefix("icc");
   SMI_LoadAllOtlFiles(1); // 1 means merge
   //SMI_UndoPosNorm();
   //SMI_SaveOutlineAsNIFTI(4,1); // 4=use view, 1=save as .nii
