@@ -8,10 +8,10 @@
 
 <interpretC goon="yes" doonload="yes">
 <![CDATA[ int main(void) {
-  SMI_ShowHideWindow("SEGMENTOR","SHOW");
+  SMI_ShowHideWindow("SEGMENTOR","SHOW","12 140 446 260");
   SMI_ShowHideWindow("SMTASKLIST","HIDE");
   SMI_ShowHideWindow("LABELS","HIDE");
-  SMI_ShowHideWindow("AUTOCONTOUR","HIDE");
+  SMI_ShowHideWindow("AUTOCONTOUR","SHOW","12 978 0 0");
   SMI_ShowHideWindow("NOTATIONSWINDOW","HIDE");
   SMI_ShowHideWindow("SANITYWINDOW","HIDE");
   SMI_ShowHideWindow("LANDMARKS","HIDE");
@@ -61,6 +61,7 @@ results...
 
 <interpretC goon="yes" doonload="yes" >
 <![CDATA[ int main(void) {
+  SMI_SetAutoContourColor("CBM_GW Thresh:1234",1); // 1 is red
   // find cerebellum slices
   firstSlice = SMI_GetFirstSliceNumWith(1,"Cerebellum Exterior");
   Print("Return value from SMI_GetFirstSliceNumWith was ",firstSlice);
