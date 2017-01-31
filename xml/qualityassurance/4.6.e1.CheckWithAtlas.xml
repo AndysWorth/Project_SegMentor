@@ -67,7 +67,7 @@ Notations...
   strcat(p1,otlpath,segstr);   // Data/PID/SCN/otl/glm
   strcat(fname,p1,"_Notations.4.6.e1.xml");   // final Notes file name
 
-  SMI_SaveNotes(0,fname); // 0 = don't ask where to save
+  SMI_SaveNotes(0,fname); // 0 = don't ask where to save (overwrites note file)
 } 
 ]]></interpretC>
 

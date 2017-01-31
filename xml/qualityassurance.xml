@@ -88,7 +88,7 @@ and the mouse over an image) to begin...
   </choice>
 
   <choice>
-    <condition_text>4.6. Check Labels With Atlas</condition_text>
+    <condition_text>4.6. Check With Atlas</condition_text>
     <filename>xml/qualityassurance/4.6.CheckWithAtlas.xml</filename>
   </choice>
 
