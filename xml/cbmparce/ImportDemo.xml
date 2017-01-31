@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      Start ********************************************************************
+-->
+
+<showtext goon="yes" doonload="yes" >
+Import VRML Demo
+ 
+...
+</showtext>
+
+<!-- 
+      Main *********************************************************************
+-->
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  SMI_LoadAllOtlFiles(2); // 2=don't load if already loaded
+ 
+  //                      Bckg RGB   NoClr RGB   twist mellon
+  //                     ----------- ----------- -
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+  //  Set 3D view and window position:
+  //SMI_3DSetInitialPosition(); // always required
+  //SMI_3DSetClippingRange("219.914", "445.848");
+  //SMI_3DSetFocalPoint("41.9117", "70.1968", "94.9111");
+  //SMI_3DSetPosition("-278.078", "74.5155", "122.057");
+  //SMI_3DSetViewUp("0.0","-1.0","0.0");
+  //SMI_3DSetWindowLocAndSize(27,279,724,605);
+
+  //SMI_LoadThreeDMask("JT1-_Thresh_L",12,0); // 12=SMIGG_MASK, 0=Left
+  SMI_ImportVRML("JT1aL.wrl");
+ 
+  SMI_Show3DROISurface();
+
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+  SMI_ImportVRML("JT1bL.wrl");
+  SMI_Show3DROISurface();
+
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+  SMI_ImportVRML("JT1cL.wrl");
+  SMI_Show3DROISurface();
+
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+  SMI_ImportVRML("JT2aL.wrl");
+  SMI_Show3DROISurface();
+
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+  SMI_ImportVRML("JT2bL.wrl");
+  SMI_Show3DROISurface();
+
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+  SMI_ImportVRML("JT2cL.wrl");
+  SMI_Show3DROISurface();
+}
+]]></interpretC>
+
+<showtext goon="no" >
+That's all she wrote.
+</showtext>
+
+</segmentorscript>

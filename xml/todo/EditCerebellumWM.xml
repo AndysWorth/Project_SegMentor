@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<showtext goon="no" doonload="yes" url="xml/todo/EditCerebellumWM.html">
+Edit Cerebellum White Matter
+ 
+The SegMentor prefix is cbmWM
+Outlines have been loaded
+ 
+Press the help button for more info
+ 
+@C2Ready!
+ 
+Press 'a' to when done.
+</showtext>
+
+<showtext goon="no" url="xml/todo/EditCerebellumWM.html">
+Edit Cerebellum White Matter
+ 
+Press 'a' onece more to mark as 
+done and then quit NVM.
+ 
+That's all she wrote!
+</showtext>
+
+</segmentorscript>

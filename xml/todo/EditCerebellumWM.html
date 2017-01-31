@@ -1,0 +1,89 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>Edit Cerebellar White Matter</title>
+  </head>
+  <body>
+    <h1>Edit Cerebellar White Matter</h1>
+    It looks like some, but not all of the 20 Phase II scans have some
+    trouble with cerebellar white matter — not enough of the WM
+    “fingers” were extracted.&nbsp; This is slowing down the project
+    because the WM surface does not show enough detail to be able to
+    draw sulci lines.&nbsp; The problem was that some slices were
+    interpolated over too many slices so the white matter “fingers” get
+    lost.&nbsp; Two examples are shown below.&nbsp; We had this trouble
+    back in the Hewitson project and had to do a lot of extra work to
+    correct it.&nbsp; I think the lesson there that we forgot is that
+    interpolating the WM shouldn’t be done.&nbsp; Interpolation is fine
+    for the ICC though.&nbsp; We’ll avoid this problem for the Phase III
+    scans by changing the procedure in the beginning.<br>
+    But before launching into fixing things, some of the scans probably
+    don't need to be re-done at all because they are okay.&nbsp; So use
+    the following command to quickly run NVM on all scans one after
+    another (when you quit, it will run the next) and it will load the
+    outlines first thing:<br>
+    <blockquote><tt>./bin/List.py -r RunNVM -a '-l'</tt><br>
+    </blockquote>
+    As NVM is running, you should make a list of which scans need to be
+    fixed and which don’t.&nbsp; It might be helpful to have two copies
+    of NVM running so you can see the old and new WM outlines at the
+    same time.&nbsp; Only the slices that were interpolated need to be
+    updated.&nbsp; <br>
+    To do the actual fixing, I have created a new set of outline files
+    called, e.g. "<tt><b>cbmWM</b>185.xml</tt>".&nbsp; I have also added
+    "<tt>todo</tt>" items to help quickly run NVM on the next scan
+    using:<br>
+    <blockquote><tt>./bin/doNextToDo.py -a '-seg cbmWM,-l’</tt><br>
+    </blockquote>
+    The last part of that command sets the SegMenter Prefix and then
+    loads all outline as NVM starts up.&nbsp; Once NVM is running, press
+    'a’ to get started.&nbsp; Then go through each slice and edit the
+    "New Cerebellar WM" outline as needed to remove extraneous stuff
+    that should not be called white matter or to add missing white
+    matter.&nbsp; When done with the whole scans, press ‘a’ a couple
+    times to mark it as done and then quit NVM.<br>
+    <br>
+    To go on to the next scan, just hit Up-Arrow and press return.&nbsp;
+    That is, keep running that doNextToDo command.&nbsp; It will step
+    through scans 1006 through 1025.&nbsp; If a scan does not need to be
+    fixed, just press ‘a’ until it is marked done.<br>
+    <br>
+    If you want to run two NVMs at once, just cut and paste those
+    commands into two separate Terminal windows.<br>
+    <br>
+    While running <tt>doNextToDo.py</tt> you can press the Help button
+    in the SegMentor window to bring up a web page showing this message,
+    in case that helps.<br>
+    <br>
+    <p> </p>
+    <hr size="2" width="100%">
+    <h2>Examples</h2>
+    <b>1008_3</b> Slices 185-189 (click for bigger):<br>
+    <div align="center"><a href="./EditCerebellumWM/1008_3_185-189.jpg"><img
+          alt="1008_3 Slices 185-189" title="1008_3 Slices 185-189"
+          src="./EditCerebellumWM/1008_3_185-189.jpg" width="779"
+          height="1161" border="0"></a><br>
+    </div>
+    <br>
+    Here it looks like multiple slices were interpolated and the WM
+    needs a lot of work.<br>
+    <br>
+    <br>
+    <b>1012_3</b> slices 166, 167 168, 169 (click for bigger):<br>
+    <div align="center"><a
+href="file:///Volumes/GammaVelorum/NMM/Sandbox/Cerebellum/SegMentor/xml/todo/EditCerebellumWM/1012_3_166-169.jpg"><img
+          alt="1012_3 Slices 166-169" title="1012_3 Slices 166-169"
+src="file:///Volumes/GammaVelorum/NMM/Sandbox/Cerebellum/SegMentor/xml/todo/EditCerebellumWM/1012_3_166-169.jpg"
+          width="879" height="280" border="0"></a><br>
+    </div>
+    <br>
+    It looks like every other slice was interploated and there is not a
+    whole lot of difference between the old and new WM.<br>
+    <br>
+    <br>
+    -- EOF --<br>
+    <p><br>
+    </p>
+  </body>
+</html>

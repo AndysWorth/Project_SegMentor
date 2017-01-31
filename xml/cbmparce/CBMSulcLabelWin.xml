@@ -36,7 +36,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2301"
  subname="cbmPrecentral"
- color="185 67 130">
+ color="233 36 146">
 <![CDATA[ int main(void) {
   SMI_SetCurContourByName("cbmPrecentral");
   // This is only for display:
@@ -49,7 +49,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2302"
  subname="cbmPreculminate"
- color="66 141 74">
+ color="0 156 75">
 <![CDATA[ int main(void) {
   SMI_SetCurContourByName("cbmPreculminate");
   // This is only for display:
@@ -62,7 +62,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2303"
  subname="cbmIntraculminate"
- color="109 57 119">
+ color="139 50 139">
 <![CDATA[ int main(void) {
   SMI_SetCurContourByName("cbmIntraculminate");
   // This is only for display:
@@ -75,7 +75,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2304"
  subname="cbmPrimary"
- color="118 94 82">
+ color="230 86 81">
 <![CDATA[ int main(void) {
   SMI_SetCurContourByName("cbmPrimary");
   // This is only for display:
@@ -88,7 +88,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2305"
  subname="cbmSuperior Posterior"
- color="55 167 217">
+ color="0 181 239">
 <![CDATA[ int main(void) {
   SMI_SetCurContourByName("cbmSuperior Posterior");
   // This is only for display:
@@ -101,7 +101,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2306"
  subname="cbmHorizontal"
- color="243 233 116">
+ color="247 235 107">
 <![CDATA[ int main(void) {
   SMI_SetCurContourByName("cbmHorizontal");
   // This is only for display:
@@ -115,7 +115,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2307"
  subname="cbmAnsoparamedian"
- color="46 55 125">
+ color="46 59 151">
 <![CDATA[ int main(void) {
   SMI_SetCurContourByName("cbmAnsoparamedian");
   // This is only for display:
@@ -128,7 +128,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2308"
  subname="cbmPrepyramidal-Prebiventer"
- color="74 155 77">
+ color="0 171 77">
 <![CDATA[ int main(void) {
   SMI_SetCurContourByName("cbmPrepyramidal-Prebiventer");
   // This is only for display:
@@ -141,7 +141,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2309"
  subname="cbmIntrabiventer"
- color="129 83 76">
+ color="157 83 79">
 <![CDATA[ int main(void) {
   SMI_SetCurContourByName("cbmIntrabiventer");
   // This is only for display:
@@ -154,7 +154,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2310"
  subname="cbmSecondary"
- color="44 48 118">
+ color="47 51 145">
 <![CDATA[ int main(void) {
   SMI_SetCurContourByName("cbmSecondary");
   // This is only for display:
@@ -167,7 +167,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2311"
  subname="cbmPosterolateral"
- color="121 123 58">
+ color="127 130 51">
 <![CDATA[ int main(void) {
   SMI_SetCurContourByName("cbmPosterolateral");
   // This is only for display:

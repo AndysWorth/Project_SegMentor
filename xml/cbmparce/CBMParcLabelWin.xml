@@ -35,12 +35,12 @@ name is needed.
 <subscript name="CBM Parc Labels" loadinto="2101">
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2101"
- subname="I_IV"
- color="84 0 0">
+ subname="I-IV"
+ color="151 0 0">
 <![CDATA[ int main(void) {
-  SMI_ChooseLabel("R-L I_IV");
+  SMI_ChooseLabel("R-L I-IV");
   // This is only for display:
-  SMI_SetStatusMessage("chose label 'I_IV'");
+  SMI_SetStatusMessage("chose label 'I-IV'");
   } 
 ]]></interpretC>
 </subscript>
@@ -49,7 +49,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2102"
  subname="V"
- color="0 84 0">
+ color="0 151 0">
 <![CDATA[ int main(void) {
   SMI_ChooseLabel("R-L V");
   // This is only for display:
@@ -62,7 +62,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2103"
  subname="VI"
- color="0 0 84">
+ color="0 0 181">
 <![CDATA[ int main(void) {
   SMI_ChooseLabel("R-L VI");
   // This is only for display:
@@ -75,7 +75,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2104"
  subname="CrusI"
- color="0 84 84">
+ color="0 151 151">
 <![CDATA[ int main(void) {
   SMI_ChooseLabel("R-L CrusI");
   // This is only for display:
@@ -88,7 +88,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2105"
  subname="CrusII"
- color="84 0 84">
+ color="151 0 151">
 <![CDATA[ int main(void) {
   SMI_ChooseLabel("R-L CrusII");
   // This is only for display:
@@ -101,7 +101,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2106"
  subname="VIIb"
- color="84 84 0">
+ color="151 151 0">
 <![CDATA[ int main(void) {
   SMI_ChooseLabel("R-L VIIb");
   // This is only for display:
@@ -115,7 +115,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2107"
  subname="VIIIa"
- color="40 13 53">
+ color="167 71 0">
 <![CDATA[ int main(void) {
   SMI_ChooseLabel("R-L VIIIa");
   // This is only for display:
@@ -128,7 +128,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2108"
  subname="VIIIb"
- color="84 67 67">
+ color="92 132 36">
 <![CDATA[ int main(void) {
   SMI_ChooseLabel("R-L VIIIb");
   // This is only for display:
@@ -141,7 +141,7 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2109"
  subname="IX"
- color="84 50 16">
+ color="24 128 75">
 <![CDATA[ int main(void) {
   SMI_ChooseLabel("R-L IX");
   // This is only for display:
@@ -154,11 +154,37 @@ name is needed.
 <!-- the loadinto below must be the same as loadinto above -->
 <interpretC goon="no" doonload="yes" loadinto="2110"
  subname="X"
- color="42 0 0">
+ color="21 76 134">
 <![CDATA[ int main(void) {
   SMI_ChooseLabel("R-L X");
   // This is only for display:
   SMI_SetStatusMessage("chose label 'X'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Parc Labels" loadinto="2111">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2111"
+ subname="Cbm Exterior"
+ color="255 145 64">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L Cerebellum Exterior");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'Cerebellum Exterior'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Parc Labels" loadinto="2112">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2112"
+ subname="Cbm White Matter"
+ color="220 248 164">
+<![CDATA[ int main(void) {
+  SMI_ChooseLabel("R-L Cerebellum White Matter");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'Cerebellum White Matter'");
   } 
 ]]></interpretC>
 </subscript>

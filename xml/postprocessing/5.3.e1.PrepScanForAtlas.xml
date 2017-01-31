@@ -59,8 +59,8 @@ just relax...
   // 
   // Save 'Done' file for this task
   // 
-  strcat(statfile,scnpath,"/status/Done_5.3.PrepareScanforAtlas.txt");
-  SMI_AppendTaskDoneFileInfo("5.3. Prepare Scan for Atlas",
+  strcat(statfile,scnpath,"/status/Done_5.3.e1.PrepScanForAtlas.txt");
+  SMI_AppendTaskDoneFileInfo("5.3.e1 Prep Scan for Atlas",
                              statfile,1);
 
   //
