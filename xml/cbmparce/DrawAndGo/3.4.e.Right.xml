@@ -11,7 +11,7 @@ Now loading outlines and Right PU contour...
 <interpretC goon="yes" doonload="yes" >
 <![CDATA[ int main(void) {
   SMI_ShowHideWindow("SEGMENTOR","SHOW","12 140 446 260"); 
-  SMI_ShowHideWindow("SMTASKLIST","HIDE","12 425 0 0"); 
+  SMI_ShowHideWindow("SMTASKLIST","SHOW","12 425 0 0"); 
   SMI_ShowHideWindow("LABELS","HIDE","12 779 0 0"); 
   SMI_SetCurContour(0); // Red
   SMI_LoadAllOtlFiles();
