@@ -50,11 +50,11 @@
   SMI_SetCurContour(0); // Red
   SMI_SetTool("CONTOURTOOL");
   SMI_ShowHideWindow("AUTOCONTOUR","SHOW");
-  SMI_AddAutoContour("CB-Gray-White",0);
+  //SMI_AddAutoContour("CB-Gray-White",0);
   SMI_SetAutoContourColor("Exterior:1234",0); // 0 is off
   SMI_SetAutoContourColor("Gray-White:1234",0); // 0 is off
-  SMI_SetAutoContourColor("CB-Gray-White:1234",1); // 1 is red
-  SMI_SelectAutoContour("CB-Gray-White:1234"); // 1234 is ignored
+  SMI_SetAutoContourColor("CBM_GW Thresh:1234",1); // 1 is red
+  SMI_SelectAutoContour("CBM_GW Thresh:1234"); // 1234 is ignored
  
   // check if Cerebellum WM AutoContour was finished
   strcat(statfile,scnpath,"/status/Done_2.11.01.CBWMAutoContours.txt");
@@ -140,12 +140,13 @@ url="html/segmentation/cerebellarWM.html">
 The outlines have been loaded.
  
 Now you can do this slice-by-slice by
-pressing the "1" number button or the
-"2: Cerebellar WM" button above.  If you
-do that, save all outlines and quit.
+pressing the "2: Cerebellar WM" button 
+above.  If you do that, save all outlines 
+and quit.
  
 Or, you can press 'a' and each slice
-will be extracted by this script.
+will be stepped through and extracted 
+by this script...
 </showtext>
 
 <showtext goon="yes" 
@@ -168,7 +169,7 @@ Alright, here I go.  This will take a while
     SMI_ClearTheContour("Coronal","DELCONTKEY",curSli);
     curSli++;
     } // while
-  SMI_SetAutoContourColor("CB-Gray-White:1234",0); // 0 is off
+  SMI_SetAutoContourColor("CBM_GW Thresh:1234",0); // 0 is off
   } 
 ]]></interpretC>
 
@@ -267,7 +268,7 @@ certify that this step is Done.
 
 <interpretC goon="yes" >
 <![CDATA[ int main(void) {
-  SMI_SetAutoContourColor("CB-Gray-White:1234",0); // 0 is off
+  SMI_SetAutoContourColor("CBM_GW Thresh:1234",0); // 0 is off
   SMI_SaveAutoContour();
   }
 ]]></interpretC>

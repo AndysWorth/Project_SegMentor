@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      Number Buttons setup *****************************************************
+-->
+
+<!-- 
+      Tasks *******************************************************************
+-->
+<showtext goon="no" doonload="yes" url="html/cbmparce/index.html">
+Labels for Cerebellar Parcellation. 
+ 
+</showtext>
+
+<task label="CBM 3D Windows" url="html/cbmparce/index.html">
+
+  <choice>
+    <condition_text>3D CBM Left Exterior</condition_text>
+    <filename>xml/cbmparce/3D/3DCBMLeftExterior.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Right White Matter</condition_text>
+    <filename>xml/cbmparce/3D/3DCBMRightWhiteMatter.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Left White Matter</condition_text>
+    <filename>xml/cbmparce/3D/3DCBMLeftWhiteMatter.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Vermal Lobules I-V</condition_text>
+    <filename>xml/cbmparce/3D/3DCBMVermalLobulesI-V.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Vermal Lobules VI-VII</condition_text>
+    <filename>xml/cbmparce/3D/3DCBMVermalLobulesVI-VII.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Vermal Lobules VIII-X</condition_text>
+    <filename>xml/cbmparce/3D/3DCBMVermalLobulesVIII-X.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Right PUs on GM</condition_text>
+    <filename>xml/cbmparce/3D/3DCBMRightPUsOnGM.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Left PUs on GM</condition_text>
+    <filename>xml/cbmparce/3D/3DCBMLeftPUsOnGM.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Right PUs on WM</condition_text>
+    <filename>xml/cbmparce/3D/3DCBMRightPUsOnWM.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3D CBM Left PUs on WM</condition_text>
+    <filename>xml/cbmparce/3D/3DCBMLeftPUsOnWM.xml</filename>
+  </choice>
+
+
+<!-- 
+  <choice>
+    <condition_text>Show Left+Right CBM Surfaces</condition_text>
+    <filename>xml/cbmparce/ShowLnRCBM.xml</filename>
+  </choice>
+-->
+
+</task>
+
+</segmentorscript>

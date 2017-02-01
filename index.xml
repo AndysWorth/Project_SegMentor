@@ -38,7 +38,7 @@
   </choice> 
 
   <choice> 
-    <condition_text>   Cerebellum Parcellation</condition_text>
+    <condition_text>3. Cerebellum Parcellation</condition_text>
     <filename>xml/cbmparce.xml</filename>
   </choice> 
 

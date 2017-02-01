@@ -187,83 +187,33 @@ and the mouse over an image) to begin...
 <task label="CBM Parcellation" url="html/cbmparce/index.html">
 
   <choice>
-    <condition_text>CBM Parc Label Window</condition_text>
-    <filename>xml/cbmparce/CBMParcLabelWin.xml</filename>
+    <condition_text>Label Windows</condition_text>
+    <filename>xml/cbmparce/LabelWindows/index.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>CBM Vermal Label Window</condition_text>
-    <filename>xml/cbmparce/CBMVermLabelWin.xml</filename>
+    <condition_text>3D Windows</condition_text>
+    <filename>xml/cbmparce/3D/index.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>CBM Sulci Label Window</condition_text>
-    <filename>xml/cbmparce/CBMSulcLabelWin.xml</filename>
+    <condition_text>Show Left "JT" CBM Surfaces</condition_text>
+    <filename>xml/cbmparce/JT/ShowLefCBM.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>3D CBM Right Exterior</condition_text>
-    <filename>xml/cbmparce/3DCBMRightExterior.xml</filename>
+    <condition_text>Show Right "JT" CBM Surfaces</condition_text>
+    <filename>xml/cbmparce/JT/ShowRigCBM.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>3D CBM Left Exterior</condition_text>
-    <filename>xml/cbmparce/3DCBMLeftExterior.xml</filename>
+    <condition_text>Show Both "JT" CBM Surfaces</condition_text>
+    <filename>xml/cbmparce/JT/ShowLnRCBM.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>3D CBM Right White Matter</condition_text>
-    <filename>xml/cbmparce/3DCBMRightWhiteMatter.xml</filename>
-  </choice>
-
-  <choice>
-    <condition_text>3D CBM Left White Matter</condition_text>
-    <filename>xml/cbmparce/3DCBMLeftWhiteMatter.xml</filename>
-  </choice>
-
-  <choice>
-    <condition_text>3D CBM Vermal Lobules I-V</condition_text>
-    <filename>xml/cbmparce/3DCBMVermalLobulesI-V.xml</filename>
-  </choice>
-
-  <choice>
-    <condition_text>3D CBM Vermal Lobules VI-VII</condition_text>
-    <filename>xml/cbmparce/3DCBMVermalLobulesVI-VII.xml</filename>
-  </choice>
-
-  <choice>
-    <condition_text>3D CBM Vermal Lobules VIII-X</condition_text>
-    <filename>xml/cbmparce/3DCBMVermalLobulesVIII-X.xml</filename>
-  </choice>
-
-  <choice>
-    <condition_text>3D CBM Right PUs on GM</condition_text>
-    <filename>xml/cbmparce/3DCBMRightPUsOnGM.xml</filename>
-  </choice>
-
-  <choice>
-    <condition_text>3D CBM Left PUs on GM</condition_text>
-    <filename>xml/cbmparce/3DCBMLeftPUsOnGM.xml</filename>
-  </choice>
-
-  <choice>
-    <condition_text>3D CBM Right PUs on WM</condition_text>
-    <filename>xml/cbmparce/3DCBMRightPUsOnWM.xml</filename>
-  </choice>
-
-  <choice>
-    <condition_text>3D CBM Left PUs on WM</condition_text>
-    <filename>xml/cbmparce/3DCBMLeftPUsOnWM.xml</filename>
-  </choice>
-
-  <choice>
-    <condition_text>Show Left CBM Surfaces</condition_text>
-    <filename>xml/cbmparce/ShowLefCBM.xml</filename>
-  </choice>
-
-  <choice>
-    <condition_text>Show Right CBM Surfaces</condition_text>
-    <filename>xml/cbmparce/ShowRigCBM.xml</filename>
+    <condition_text>Draw and Go Parc Lines</condition_text>
+    <filename>xml/cbmparce/DrawAndGo/index.xml</filename>
   </choice>
 
 <!-- 
