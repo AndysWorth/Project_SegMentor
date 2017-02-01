@@ -23,7 +23,7 @@ from xml.dom import minidom
 usage = "usage: %prog \n\nUses a list of parc unit abbrevs to create SegMentor script segments for processing them."
 parser = OptionParser(usage)
 
-parser.add_option("-v", action="store_true", dest="verbose", default=True,
+parser.add_option("-v", action="store_true", dest="verbose", default=False,
                   help="say what is going on, "
                   "[default: %default]")
 parser.add_option("-q", action="store_false", dest="verbose",
@@ -50,6 +50,7 @@ maxNumInAPart = 10
 #    rpName = "3.2.00.RightPUsPart" + strPartNum + ".xml"
 #
 # Finally, each of these parts is pointed to by "meta" task files:
+path = 'cbmparce/DrawAndGo'
 lPre = '3.3.'
 rPre = '3.4.'
 lMetaPartFileName = lPre+'LeftParcUnits'  # .xml is added later
@@ -77,14 +78,14 @@ labelList = [ ]
 labelNums = [ ]
 labelColors = [ ]
 
-fullName = '../../../Data/parcLabels.xml'
+fullName = '../../../../Labels/parcLabels.xml'
 if os.access(fullName,os.F_OK):
     print fullName, " exists"
     xmldoc = minidom.parse(fullName)
     labelListXML = xmldoc.getElementsByTagName("Label")
     for label in labelListXML:
         name = label.getElementsByTagName("Name")
-        #print name[0].firstChild.data
+        # print name[0].firstChild.data
         labelList.append(name[0].firstChild.data)
         uNumber = label.getElementsByTagName("Number")
         number = int(uNumber[0].firstChild.data)
@@ -98,6 +99,10 @@ if os.access(fullName,os.F_OK):
     print "maxLabelNum  ", maxLabelNum 
 else:
     print fullName, " does not exist"
+
+if options.verbose:
+  for ii, label in enumerate(labelList):
+    print '{}  {:11}  {}'.format(labelNums[ii],labelColors[ii],label)
 
 # --------------------------------------------------------------------
 # Set up for Initial Files
@@ -127,30 +132,17 @@ for lin in f:
   lNum  = splitLin[4]         # left PU # contour vox to follow before set seed 
   #lDir  = splitLin[2]         # left PU extraction direction: u d l r NOT USED
   #print "'%s' %s %s - %s %s" % (PU, rSeed, rDir, lSeed, lDir)
-  rPU = 'Right ' + PU + ' '
+  # rPU = 'Right ' + PU + ' '  why did I add this space/
+  rPU = 'Right ' + PU
   #print "'%s'" % rPU
 
-  # Find the PU in the label file to get the full name
-  ii = 0
-  found = False
-  for name in labelList:
-    isFound = name.find(rPU)
-    #print "name is ", name
-    #print "isFound is ", isFound
-    if isFound != -1:
-      found = True
-      #print "found %s" % rPU
-      print "'%s'" % name
-      theName = name[6:] # everything but "Right "
-      #print "index is ", ii
-      #print "label number is %d" % int(labelNums[ii])
-      #print "label color is %s" % labelColors[ii]
-      #print " "
-    ii += 1
+  index = labelList.index(rPU)
+  if options.verbose:
+    print '"'+labelList[index]+'" "'+\
+          str(labelNums[index])+'" "'+labelColors[index]+'"'
 
-  # if it is not present, change the PU name in the text file
-  if found == False:
-    print rPU, " NOT FOUND!"
+  # if it is not present, that will barf so change the PU name in the text file
+  theName = labelList[index][6:] # everything but "Right "
 
   # Get a 0 padded string for the number of this PU in the file
   strNumPU = str(numPU)
@@ -316,7 +308,7 @@ for lin in f:
     lpfile.write('</showtext>\n')
     lpfile.write('\n')
     l = "Left Parcellation Part " + strPartNum
-    lpfile.write('<task label="'+l+'" url="html/parcellation/index.html">\n')
+    lpfile.write('<task label="'+l+'" url="html/'+path+'/index.html">\n')
     lpfile.write('\n')
     rpfile.write('<?xml version="1.0"?>\n')
     rpfile.write('\n')
@@ -329,20 +321,20 @@ for lin in f:
     rpfile.write('</showtext>\n')
     rpfile.write('\n')
     l = "Right Parcellation Part " + strPartNum
-    rpfile.write('<task label="'+l+'" url="html/parcellation/index.html">\n')
+    rpfile.write('<task label="'+l+'" url="html/'+path+'/index.html">\n')
     rpfile.write('\n')
 
   # Add PU file to current Part files
   lpfile.write('  <choice>')
   s = lPre + strNumPU + " Left " + PU
   lpfile.write('  <condition_text>'+s+'</condition_text>\n')
-  lpfile.write('  <filename>xml/parcellation/'+lpuFileName+'</filename>\n')
+  lpfile.write('  <filename>xml/'+path+'/'+lpuFileName+'</filename>\n')
   lpfile.write('  </choice>\n')
   lpfile.write('\n')
   rpfile.write('  <choice>\n')
   s = rPre + strNumPU + " Right " + PU
   rpfile.write('  <condition_text>'+s+'</condition_text>\n')
-  rpfile.write('  <filename>xml/parcellation/'+rpuFileName+'</filename>\n')
+  rpfile.write('  <filename>xml/'+path+'/'+rpuFileName+'</filename>\n')
   rpfile.write('  </choice>\n')
   rpfile.write('\n')
 
@@ -386,7 +378,7 @@ lmf.write(']]></interpretC>\n')
 lmf.write('\n')
 
 lmf.write('<showtext goon="no" doonload="yes" \n')
-lmf.write('url="html/parcellation/index.html">\n')
+lmf.write('url="html/'+path+'/index.html">\n')
 lmf.write(lMetaPartFileName+'\n')
 lmf.write('This SegMentor script is your guide for \n')
 lmf.write('labeling the Left Parcellation Units.\n')
@@ -394,7 +386,7 @@ lmf.write(' \n')
 lmf.write("Hit the 'a' key to begin...\n")
 lmf.write('</showtext>\n')
 lmf.write('\n')
-lmf.write('<task label="Parcellation" url="html/parcellation/index.html">\n')
+lmf.write('<task label="Parcellation" url="html/'+path+'/index.html">\n')
 
 for nn in range (1, partNum+1):
   if nn < 10:
@@ -404,26 +396,26 @@ for nn in range (1, partNum+1):
   tFileName = lPre+'00.LeftPUsPart'+zN+'.xml'
   lmf.write('<choice>\n')
   lmf.write('  <condition_text>'+lPre+'00. Left PUs Part '+zN+'</condition_text>\n')
-  lmf.write('  <filename>xml/parcellation/'+tFileName+'</filename>\n')
+  lmf.write('  <filename>xml/'+path+'/'+tFileName+'</filename>\n')
   lmf.write('</choice>\n')
   lmf.write('\n')
 
 lmf.write('<choice>\n')
 lmf.write('  <condition_text>'+lPre+'00. Extract Left PUs</condition_text>\n')
-lmf.write('  <filename>xml/parcellation/'+lPre+'e.Left.xml</filename>\n')
+lmf.write('  <filename>xml/'+path+'/'+lPre+'e.Left.xml</filename>\n')
 lmf.write('</choice>\n')
 lmf.write('\n')
 
 lmf.write('<choice>\n')
 lmf.write('  <condition_text>'+lPre+'00. Check Left PUs</condition_text>\n')
-lmf.write('  <filename>xml/parcellation/'+lPre+'CheckParcLines.xml</filename>\n')
+lmf.write('  <filename>xml/'+path+'/'+lPre+'CheckParcLines.xml</filename>\n')
 lmf.write('</choice>\n')
 lmf.write('\n')
 
 lmf.write('</task>\n')
 lmf.write('\n')
 lmf.write('<showtext goon="yes" \n')
-lmf.write('url="html/parcellation/index.html">\n')
+lmf.write('url="html/'+path+'/index.html">\n')
 lmf.write('Done.\n')
 lmf.write('</showtext>\n')
 lmf.write('\n')
@@ -453,7 +445,7 @@ rmf.write(']]></interpretC>\n')
 rmf.write('\n')
 
 rmf.write('<showtext goon="no" doonload="yes" \n')
-rmf.write('url="html/parcellation/index.html">\n')
+rmf.write('url="html/'+path+'/index.html">\n')
 rmf.write(rMetaPartFileName+'\n')
 rmf.write('This SegMentor script is your guide for \n')
 rmf.write('labeling the Right Parcellation Units.\n')
@@ -461,7 +453,7 @@ rmf.write(' \n')
 rmf.write("Hit the 'a' key to begin...\n")
 rmf.write('</showtext>\n')
 rmf.write('\n')
-rmf.write('<task label="Parcellation" url="html/parcellation/index.html">\n')
+rmf.write('<task label="Parcellation" url="html/'+path+'/index.html">\n')
 
 for nn in range (1, partNum+1):
   if nn < 10:
@@ -471,26 +463,26 @@ for nn in range (1, partNum+1):
   tFileName = rPre+'00.RightPUsPart'+zN+'.xml'
   rmf.write('<choice>\n')
   rmf.write('  <condition_text>'+rPre+'00. Right PUs Part '+zN+'</condition_text>\n')
-  rmf.write('  <filename>xml/parcellation/'+tFileName+'</filename>\n')
+  rmf.write('  <filename>xml/'+path+'/'+tFileName+'</filename>\n')
   rmf.write('</choice>\n')
   rmf.write('\n')
 
 rmf.write('<choice>\n')
 rmf.write('  <condition_text>'+rPre+'00. Extract Right PUs</condition_text>\n')
-rmf.write('  <filename>xml/parcellation/'+rPre+'e.Right.xml</filename>\n')
+rmf.write('  <filename>xml/'+path+'/'+rPre+'e.Right.xml</filename>\n')
 rmf.write('</choice>\n')
 rmf.write('\n')
 
 rmf.write('<choice>\n')
 rmf.write('  <condition_text>'+rPre+'00. Check Right PUs</condition_text>\n')
-rmf.write('  <filename>xml/parcellation/'+rPre+'CheckParcLines.xml</filename>\n')
+rmf.write('  <filename>xml/'+path+'/'+rPre+'CheckParcLines.xml</filename>\n')
 rmf.write('</choice>\n')
 rmf.write('\n')
 
 rmf.write('</task>\n')
 rmf.write('\n')
 rmf.write('<showtext goon="yes" \n')
-rmf.write('url="html/parcellation/index.html">\n')
+rmf.write('url="html/'+path+'/index.html">\n')
 rmf.write('Done.\n')
 rmf.write('</showtext>\n')
 rmf.write('\n')
@@ -501,3 +493,4 @@ rmf.close()
 print "That's all she wrote."
 sys.exit()
 
+# vi:set autoindent ts=2 sw=2 expandtab : See Vim, :help 'modeline'

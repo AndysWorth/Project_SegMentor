@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<showtext goon="no" doonload="yes" >
+Right Parcellation Part 01
+ 
+Hit the 'a' to continue...  
+</showtext>
+
+<task label="Right Parcellation Part 01" url="html/cbmparce/DrawAndGo/index.html">
+
+  <choice>
+  <condition_text>3.4.01 Right X</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.4.01.RightX.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.4.02 Right CrusI</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.4.02.RightCrusI.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.4.03 Right I-IV</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.4.03.RightI-IV.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.4.04 Right V</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.4.04.RightV.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.4.05 Right VI</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.4.05.RightVI.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.4.06 Right IX</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.4.06.RightIX.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.4.07 Right CrusII</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.4.07.RightCrusII.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.4.08 Right VIIb</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.4.08.RightVIIb.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.4.09 Right VIIIa</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.4.09.RightVIIIa.xml</filename>
+  </choice>
+
+  <choice>
+  <condition_text>3.4.10 Right VIIIb</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.4.10.RightVIIIb.xml</filename>
+  </choice>
+
+</task>
+
+</segmentorscript>

@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<showtext goon="yes" doonload="yes" >
+Now loading outlines and Right PU contour...
+ 
+@C1Please wait...
+</showtext>
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","SHOW","12 140 446 260"); 
+  SMI_ShowHideWindow("SMTASKLIST","HIDE","12 425 0 0"); 
+  SMI_ShowHideWindow("LABELS","HIDE","12 779 0 0"); 
+  SMI_SetCurContour(0); // Red
+  SMI_LoadAllOtlFiles();
+  SMI_GetPIDStr(pidstr);           // PID
+  SMI_GetSCNStr(scnstr);           // SCN
+  SMI_GetSEGStr(segstr);           // SEG
+  strcat(pidpath,"Data/",pidstr);  // Data/PID
+  strcat(pidpath,pidpath,"/");     // Data/PID/
+  strcat(scnpath,pidpath,scnstr);  // Data/PID/SCN
+  strcat(otlpath,scnpath,"/otl/"); // Data/PID/SCN/otl
+  strcat(segpath,otlpath,segstr);  // Data/PID/SCN/otl/glm
+
+  strcat(fullpath,otlpath,"glm_contour_RightPUs.bushort.gz");
+  SMI_LoadContour(fullpath);
+  }
+]]></interpretC>
+
+<showtext goon="yes" >
+Done loading outlines and Right PU contour.
+ 
+Now running:
+ 
+ SMI_ExtractFromAllParcLines();
+ 
+@C1Please wait...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_WaitForRedraw();
+  SMI_ExtractFromAllParcLines(
+      "SegMentor/xml/parcellation/3.4.d.Right_PLtoPUMap.txt");
+  }
+]]></interpretC>
+
+<showtext goon="yes" >
+@C2 Done runnning.
+ 
+Notes have been left for un-labeled PUs.
+ 
+Press 'a' to save notes and all outlines.
+</showtext>
+
+<interpretC goon="yes" label="TheEnd" >
+<![CDATA[ int main(void) {
+  strcat(fullpath,otlpath,"glm_contour_RightPUs_E.bushort.gz");
+  SMI_SaveContour(fullpath);
+  strcat(notesname,segpath,"_Notations.3.4.e.xml");
+  SMI_SaveNotes(0,notesname); // 0 = don't ask where to save
+  SMI_SaveAllOtlFiles(0);
+ 
+  //
+  // Save 'Done' file for this task
+  //
+  strcat(statfile,scnpath,"/status/Done_3.4.e.Right.txt");
+  SMI_AppendTaskDoneFileInfo("3.4.e Right PUs", statfile,1);
+ 
+  //
+  // Just Quit
+  //
+  //SMI_ThatsAllSheWrote();
+  }
+]]></interpretC>
+
+</segmentorscript>
