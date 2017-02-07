@@ -14,7 +14,7 @@ Now loading outlines and Left PU contour...
   SMI_ShowHideWindow("SMTASKLIST","SHOW","12 425 0 0"); 
   SMI_ShowHideWindow("LABELS","HIDE","12 779 0 0"); 
   SMI_SetCurContour(0); // Red
-  SMI_LoadAllOtlFiles();
+  SMI_LoadAllOtlFiles(2); // 2=don't load if already loaded
   SMI_GetPIDStr(pidstr);           // PID
   SMI_GetSCNStr(scnstr);           // SCN
   SMI_GetSEGStr(segstr);           // SEG
@@ -43,7 +43,7 @@ Now running:
 <![CDATA[ int main(void) {
   SMI_WaitForRedraw();
   SMI_ExtractFromAllParcLines(
-      "SegMentor/xml/parcellation/3.3.d.Left_PLtoPUMap.txt");
+      "SegMentor/xml/cbmparce/DrawAndGo/3.3.d.Left_PLtoPUMap.txt");
   }
 ]]></interpretC>
 

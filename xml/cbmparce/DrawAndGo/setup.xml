@@ -52,7 +52,7 @@ Outlines are loading...
   //From WM surface Demo startup files
   //load all Otl files and contours
   //SMI_ShowHideWindow("SEGMENTOR","HIDE");
-  SMI_LoadAllOtlFiles();
+  SMI_LoadAllOtlFiles(2); // 2=don't load if already loaded
   SMI_SetStatusMessage("Loading contour... ");
   SMI_LoadContour();
   SMI_SetStatusMessage("Done loading contour.");
