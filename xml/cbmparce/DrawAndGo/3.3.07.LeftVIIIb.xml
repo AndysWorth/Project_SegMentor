@@ -24,7 +24,7 @@
  later as necessary.
 </showtext>
 
-<interpretC goon="yes" >
+<interpretC goon="yes" url="html/cbmparce/DrawAndGo/WhichPLstodrawtomarkPUs.html">
 <![CDATA[ int main(void) {
   SMI_GetPIDStr(pidstr);           // PID
   SMI_GetSCNStr(scnstr);           // SCN

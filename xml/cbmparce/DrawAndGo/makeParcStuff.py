@@ -192,7 +192,8 @@ for lin in f:
   lpuf.write('</showtext>\n')
   lpuf.write('\n')
 
-  lpuf.write('<interpretC goon="yes" >\n')
+  lpuf.write('<interpretC goon="yes" ')
+  lpuf.write('url="html/'+path+'/WhichPLstodrawtomarkPUs.html">\n')
   lpuf.write('<![CDATA[ int main(void) {\n')
   lpuf.write('  SMI_GetPIDStr(pidstr);           // PID\n')
   lpuf.write('  SMI_GetSCNStr(scnstr);           // SCN\n')
@@ -254,7 +255,8 @@ for lin in f:
   rpuf.write('</showtext>\n')
   rpuf.write('\n')
 
-  rpuf.write('<interpretC goon="yes" >\n')
+  rpuf.write('<interpretC goon="yes" ')
+  rpuf.write('url="html/'+path+'/WhichPLstodrawtomarkPUs.html">\n')
   rpuf.write('<![CDATA[ int main(void) {\n')
   rpuf.write('  SMI_GetPIDStr(pidstr);           // PID\n')
   rpuf.write('  SMI_GetSCNStr(scnstr);           // SCN\n')
