@@ -9,7 +9,7 @@
   }
 ]]></interpretC>
 
-<showtext goon="no">
+<showtext goon="no" url="html/cbmparce/DrawAndGo/WhichPLstodrawtomarkPUs.html">
  Draw contour lines on all slices for
  
 @C2Left VIIb.  

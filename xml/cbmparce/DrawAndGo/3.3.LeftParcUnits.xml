@@ -16,8 +16,7 @@
   }
 ]]></interpretC>
 
-<showtext goon="no" doonload="yes" 
-url="html/cbmparce/DrawAndGo/index.html">
+<showtext goon="no" doonload="yes" url="html/cbmparce/DrawAndGo/WhichPLstodrawtomarkPUs.html">
 3.3.LeftParcUnits
 This SegMentor script is your guide for 
 labeling the Left Parcellation Units.
