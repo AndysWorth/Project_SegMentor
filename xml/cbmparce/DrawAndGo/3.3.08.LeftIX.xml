@@ -2,7 +2,7 @@
 
 <segmentorscript>
 
-<interpretC goon="yes" doonload="yes" url="html/cbmparce/DrawAndGo/index.html">
+<interpretC goon="yes" doonload="yes" url="html/cbmparce/DrawAndGo/WhichPLstodrawtomarkPUs.html">
 <![CDATA[ int main(void) {
   SMI_SetCurContourByName("Left IX");
   SMI_SetTool("DRAWTOOL");
