@@ -2,9 +2,9 @@
 
 <segmentorscript>
 
-<interpretC goon="yes" doonload="yes" >
+<interpretC goon="yes" doonload="yes" url="html/cbmparce/DrawAndGo/index.html">
 <![CDATA[ int main(void) {
-  SMI_SetCurContourByName("Left IX");
+  SMI_SetCurContourByName("Right IX");
   SMI_SetTool("DRAWTOOL");
   }
 ]]></interpretC>
@@ -12,7 +12,7 @@
 <showtext goon="no">
  Draw contour lines on all slices for
  
-@C2Left IX.  
+@C2Right IX.  
  
 @C3Seed Below
  
@@ -33,7 +33,7 @@
   strcat(pidpath,pidpath,"/");     // Data/PID/
   strcat(scnpath,pidpath,scnstr);  // Data/PID/SCN
   strcat(otlpath,scnpath,"/otl/"); // Data/PID/SCN/otl
-  strcat(fullName,otlpath,"glm_contour_LeftPUs.bushort.gz");
+  strcat(fullName,otlpath,"glm_contour_RightPUs.bushort.gz");
   SMI_SaveContour(fullName);
   }
 ]]></interpretC>

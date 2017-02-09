@@ -26,28 +26,24 @@ Hit the 'a' to continue...
   <filename>xml/cbmparce/DrawAndGo/3.3.04.LeftCrusI.xml</filename>
   </choice>
 
-  <choice>  <condition_text>3.3.05 Left CrusII</condition_text>
-  <filename>xml/cbmparce/DrawAndGo/3.3.05.LeftCrusII.xml</filename>
+  <choice>  <condition_text>3.3.05 Left VIIb</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.3.05.LeftVIIb.xml</filename>
   </choice>
 
-  <choice>  <condition_text>3.3.06 Left VIIb</condition_text>
-  <filename>xml/cbmparce/DrawAndGo/3.3.06.LeftVIIb.xml</filename>
+  <choice>  <condition_text>3.3.06 Left VIIIa</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.3.06.LeftVIIIa.xml</filename>
   </choice>
 
-  <choice>  <condition_text>3.3.07 Left VIIIa</condition_text>
-  <filename>xml/cbmparce/DrawAndGo/3.3.07.LeftVIIIa.xml</filename>
+  <choice>  <condition_text>3.3.07 Left VIIIb</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.3.07.LeftVIIIb.xml</filename>
   </choice>
 
-  <choice>  <condition_text>3.3.08 Left VIIIb</condition_text>
-  <filename>xml/cbmparce/DrawAndGo/3.3.08.LeftVIIIb.xml</filename>
+  <choice>  <condition_text>3.3.08 Left IX</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.3.08.LeftIX.xml</filename>
   </choice>
 
-  <choice>  <condition_text>3.3.09 Left IX</condition_text>
-  <filename>xml/cbmparce/DrawAndGo/3.3.09.LeftIX.xml</filename>
-  </choice>
-
-  <choice>  <condition_text>3.3.10 Left X</condition_text>
-  <filename>xml/cbmparce/DrawAndGo/3.3.10.LeftX.xml</filename>
+  <choice>  <condition_text>3.3.09 Left X</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.3.09.LeftX.xml</filename>
   </choice>
 
 </task>

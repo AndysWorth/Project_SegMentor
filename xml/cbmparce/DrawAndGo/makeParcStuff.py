@@ -160,7 +160,8 @@ for lin in f:
   lpuf.write('<segmentorscript>\n')
   lpuf.write('\n')
 
-  lpuf.write('<interpretC goon="yes" doonload="yes" >\n')
+  lpuf.write('<interpretC goon="yes" doonload="yes" ')
+  lpuf.write('url="html/'+path+'/index.html">\n')
   lpuf.write('<![CDATA[ int main(void) {\n')
   lpuf.write('  SMI_SetCurContourByName("Left '+theName+'");\n')
   lpuf.write('  SMI_SetTool("DRAWTOOL");\n')
@@ -221,7 +222,8 @@ for lin in f:
   rpuf.write('<segmentorscript>\n')
   rpuf.write('\n')
 
-  rpuf.write('<interpretC goon="yes" doonload="yes" >\n')
+  rpuf.write('<interpretC goon="yes" doonload="yes" ')
+  rpuf.write('url="html/'+path+'/index.html">\n')
   rpuf.write('<![CDATA[ int main(void) {\n')
   rpuf.write('  SMI_SetCurContourByName("Right '+theName+'");\n')
   rpuf.write('  SMI_SetTool("DRAWTOOL");\n')

@@ -2,7 +2,7 @@
 
 <segmentorscript>
 
-<interpretC goon="yes" doonload="yes" >
+<interpretC goon="yes" doonload="yes" url="html/cbmparce/DrawAndGo/index.html">
 <![CDATA[ int main(void) {
   SMI_SetCurContourByName("Left V");
   SMI_SetTool("DRAWTOOL");
