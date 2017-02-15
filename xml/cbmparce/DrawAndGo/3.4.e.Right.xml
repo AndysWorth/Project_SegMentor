@@ -3,7 +3,8 @@
 <segmentorscript>
 
 <showtext goon="yes" doonload="yes" >
-Now loading outlines and Right PU contour...
+Now archiving outlines before 
+extracting PUs from PLs.
  
 @C1Please wait...
 </showtext>
@@ -22,8 +23,25 @@ Now loading outlines and Right PU contour...
   strcat(pidpath,pidpath,"/");     // Data/PID/
   strcat(scnpath,pidpath,scnstr);  // Data/PID/SCN
   strcat(otlpath,scnpath,"/otl/"); // Data/PID/SCN/otl
-  strcat(segpath,otlpath,segstr);  // Data/PID/SCN/otl/glm
+ 
+  strcat(args,otlpath," PrePUextractOtls ");
+  strcat(args,args,segstr);
+  strcat(cmd,"./bin/smi_MaybeRestoreOtlsFirst.py ",args);
+  res = system(cmd);
+  SMI_ArchiveOtls(otlpath,"PrePUextractOtls",segstr);
+  }
+]]></interpretC>
 
+<showtext goon="yes" doonload="yes" >
+Now loading outlines and Right PU contour...
+ 
+@C1Please wait...
+</showtext>
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  strcat(segpath,otlpath,segstr);  // Data/PID/SCN/otl/glm
+ 
   strcat(fullpath,otlpath,"glm_contour_RightPUs.bushort.gz");
   SMI_LoadContour(fullpath);
   SMI_ClearAllNotes(); // will write new Note file so remove any existing

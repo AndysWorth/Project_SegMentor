@@ -24,7 +24,7 @@ labeling the Left Parcellation Units.
 Hit the 'a' key to begin...
 </showtext>
 
-<task label="Parcellation" url="html/cbmparce/DrawAndGo/index.html">
+<task label="CBM Parcellation" url="html/cbmparce/DrawAndGo/index.html">
 <choice>
   <condition_text>3.3.00. Left PUs Part 01</condition_text>
   <filename>xml/cbmparce/DrawAndGo/3.3.00.LeftPUsPart01.xml</filename>

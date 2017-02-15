@@ -29,10 +29,10 @@ Outlines are loading...
 
 <interpretC goon="yes" doonload="yes">
 <![CDATA[ int main(void) {
-  SMI_HideShowOutlines("Sagittal",0);
+  //SMI_HideShowOutlines("Sagittal",0);
   //SMI_HideShowExtractableContour("Sagittal",0);
   SMI_CopyNotInterpolate("Sagittal",1);
-  SMI_HideShowOutlines("Axial",0);
+  //SMI_HideShowOutlines("Axial",0);
   //SMI_HideShowExtractableContour("Axial",0);
   SMI_CopyNotInterpolate("Axial",1);
   //
@@ -42,8 +42,8 @@ Outlines are loading...
   SMI_HideShowOtlColors("Axial",1);
   // make outline colors transparent:
   SMI_SetEmbeddedOpacityScale("Coronal","Outline","0.2");
-  SMI_SetEmbeddedOpacityScale("Sagittal","Outline","0.1");
-  SMI_SetEmbeddedOpacityScale("Axial","Outline","0.1");
+  SMI_SetEmbeddedOpacityScale("Sagittal","Outline","0.2");
+  SMI_SetEmbeddedOpacityScale("Axial","Outline","0.2");
   } 
 ]]></interpretC>
 

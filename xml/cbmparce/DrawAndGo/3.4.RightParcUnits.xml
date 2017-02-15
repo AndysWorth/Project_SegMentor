@@ -25,7 +25,7 @@ labeling the Right Parcellation Units.
 Hit the 'a' key to begin...
 </showtext>
 
-<task label="Parcellation" url="html/cbmparce/DrawAndGo/index.html">
+<task label="CBM Parcellation" url="html/cbmparce/DrawAndGo/index.html">
 <choice>
   <condition_text>3.4.00. Right PUs Part 01</condition_text>
   <filename>xml/cbmparce/DrawAndGo/3.4.00.RightPUsPart01.xml</filename>

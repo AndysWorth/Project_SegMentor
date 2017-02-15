@@ -4,6 +4,15 @@
 
 <interpretC goon="yes"  doonload="yes" >
 <![CDATA[ int main(void) {
+  // Make display nice
+  SMI_HideShowOtlColors("Coronal",1);
+  SMI_HideShowOtlColors("Sagittal",1);
+  SMI_HideShowOtlColors("Axial",1);
+  // make outline colors transparent:
+  SMI_SetEmbeddedOpacityScale("Coronal","Outline","0.2");
+  SMI_SetEmbeddedOpacityScale("Sagittal","Outline","0.2");
+  SMI_SetEmbeddedOpacityScale("Axial","Outline","0.2");
+ 
   // set up paths for later
   SMI_GetPIDStr(pidstr);           // PID
   SMI_GetSCNStr(scnstr);           // SCN
@@ -44,7 +53,7 @@ Outlines are loading, please wait...
   SMI_LoadAllOtlFiles(2); // 2=don't load if already loaded
  
   // Load ParcLine Contours
-  strcat(fullpath,segpath,"_contour_RightPUs_E.bushort.gz");
+  strcat(fullpath,segpath,"_contour_RightPUs.bushort.gz");
   SMI_LoadContour(fullpath);
  
   // Load notes
