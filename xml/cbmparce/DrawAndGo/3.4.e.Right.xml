@@ -26,6 +26,7 @@ Now loading outlines and Right PU contour...
 
   strcat(fullpath,otlpath,"glm_contour_RightPUs.bushort.gz");
   SMI_LoadContour(fullpath);
+  SMI_ClearAllNotes(); // will write new Note file so remove any existing
   }
 ]]></interpretC>
 
@@ -68,6 +69,9 @@ Press 'a' to save notes and all outlines.
   //
   strcat(statfile,scnpath,"/status/Done_3.4.e.Right.txt");
   SMI_AppendTaskDoneFileInfo("3.4.e Right PUs", statfile,1);
+  // yes, 2 done files! (because 3.4.RightParcUnits.xml button text says so)
+  strcat(statfile,scnpath,"/status/Done_3.4.00.ExtractRightPUs.txt");
+  SMI_AppendTaskDoneFileInfo("3.4.00. Extract Right PUs", statfile,1);
  
   //
   // Just Quit

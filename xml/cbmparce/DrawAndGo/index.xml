@@ -136,7 +136,7 @@ Hit the Enter key (with the main window selected
 and the mouse over an image) to begin...
 </showtext>
 
-<task label="Parcellation" url="html/cbmparce/index.html">
+<task label="CBM Parcellation" url="html/cbmparce/index.html">
 
   <choice>
     <condition_text>Parcellation Setup</condition_text>

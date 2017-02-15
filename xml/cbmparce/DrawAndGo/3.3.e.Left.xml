@@ -26,6 +26,7 @@ Now loading outlines and Left PU contour...
  
   strcat(fullpath,otlpath,"glm_contour_LeftPUs.bushort.gz");
   SMI_LoadContour(fullpath);
+  SMI_ClearAllNotes(); // will write new Note file so remove any existing
   }
 ]]></interpretC>
 
@@ -68,7 +69,10 @@ Press 'a' to save notes and all outlines.
   //
   strcat(statfile,scnpath,"/status/Done_3.3.e.Left.txt");
   SMI_AppendTaskDoneFileInfo("3.3.e Left PUs", statfile,1);
- 
+  // yes, 2 done files! (because 3.3.LeftParcUnits.xml button text says so)
+  strcat(statfile,scnpath,"/status/Done_3.3.00.ExtractLeftPUs.txt");
+  SMI_AppendTaskDoneFileInfo("3.3.00. Extract Left PUs", statfile,1);
+
   //
   // Just Quit
   //
