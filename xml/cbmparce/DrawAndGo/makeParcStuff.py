@@ -394,7 +394,7 @@ lmf.write(' \n')
 lmf.write("Hit the 'a' key to begin...\n")
 lmf.write('</showtext>\n')
 lmf.write('\n')
-lmf.write('<task label="Parcellation" url="html/'+path+'/index.html">\n')
+lmf.write('<task label="CBM Parcellation" url="html/'+path+'/index.html">\n')
 
 for nn in range (1, partNum+1):
   if nn < 10:
@@ -461,7 +461,7 @@ rmf.write(' \n')
 rmf.write("Hit the 'a' key to begin...\n")
 rmf.write('</showtext>\n')
 rmf.write('\n')
-rmf.write('<task label="Parcellation" url="html/'+path+'/index.html">\n')
+rmf.write('<task label="CBM Parcellation" url="html/'+path+'/index.html">\n')
 
 for nn in range (1, partNum+1):
   if nn < 10:

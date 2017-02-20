@@ -46,6 +46,10 @@ Hit the 'a' to continue...
   <filename>xml/cbmparce/DrawAndGo/3.3.09.LeftVIIb.xml</filename>
   </choice>
 
+  <choice>  <condition_text>3.3.10 Left CrusII</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.3.10.LeftCrusII.xml</filename>
+  </choice>
+
 </task>
 
 </segmentorscript>
