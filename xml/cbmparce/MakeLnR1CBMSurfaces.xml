@@ -52,6 +52,8 @@ create 3D cerebellum surface...
   SMI_Show3DROISurface();
   SMI_ExportVRML("JT1aB.wrl");
   SMI_FreeCBMask("JT1-_Thresh:","B");
+  SMI_FreeLabelSetSurfaceShow();
+  SMI_Stop3DROISurface();
 }
 ]]></interpretC>
 
@@ -76,6 +78,8 @@ create 3D cerebellum surface...
   SMI_Show3DROISurface();
   SMI_ExportVRML("JT1bB.wrl");
   SMI_FreeCBMask("JT1_Thresh:","B");
+  SMI_FreeLabelSetSurfaceShow();
+  SMI_Stop3DROISurface();
 }
 ]]></interpretC>
 
@@ -100,78 +104,8 @@ create 3D cerebellum surface...
   SMI_Show3DROISurface();
   SMI_ExportVRML("JT1cB.wrl");
   SMI_FreeCBMask("JT1+_Thresh:","B");
-}
-]]></interpretC>
-
-<interpretC goon="yes" doonload="yes" >
-<![CDATA[ int main(void) {
-  SMI_Start3DROISurface("000 000 000 000 000 000 0");
-  SMI_SetAutoContourColor("JT2- Thresh:1234",1); // 1 is red
-  SMI_SelectAutoContour("JT2- Thresh:1234"); // 1234 is ignored
- 
-  for ( ii=firstSli; ii<lastSli; ii++) {
-    SMI_SetCurrentSlice("Coronal",ii);
-    SMI_SetCBMask("JT2-_Thresh:","B");
-    Print("Done with slice ",ii);
-    }
-  SMI_SaveAutoContourMask("JT2-_Thresh:",12,2); // 12=SMIGG_MASK, 2=Both
-  SMI_SetAutoContourColor("JT2- Thresh:1234",0); // 0 is off
- 
-  // this one string can only be 150 characters in total length!
-  //                     ROI name otl opac lo thr hi use? colorRGB
-  //                     --------- - --- ----------  -------------
-  SMI_Add3DAutoContSurface("UNUSED 0 1.0 108 128 148 1 220 248 164 ");
-  SMI_Show3DROISurface();
-  SMI_ExportVRML("JT2aB.wrl");
-  SMI_FreeCBMask("JT2-_Thresh:","B");
-}
-]]></interpretC>
-
-<interpretC goon="yes" doonload="yes" >
-<![CDATA[ int main(void) {
-  SMI_Start3DROISurface("000 000 000 000 000 000 0");
-  SMI_SetAutoContourColor("JT2 Thresh:1234",1); // 1 is red
-  SMI_SelectAutoContour("JT2 Thresh:1234"); // 1234 is ignored
- 
-  for ( ii=firstSli; ii<lastSli; ii++) {
-    SMI_SetCurrentSlice("Coronal",ii);
-    SMI_SetCBMask("JT2_Thresh:","B");
-    Print("Done with slice ",ii);
-    }
-  SMI_SaveAutoContourMask("JT2_Thresh:",12,2); // 12=SMIGG_MASK, 2=Both
-  SMI_SetAutoContourColor("JT2 Thresh:1234",0); // 0 is off
- 
-  // this one string can only be 150 characters in total length!
-  //                     ROI name otl opac lo thr hi use? colorRGB
-  //                     --------- - --- ----------  -------------
-  SMI_Add3DAutoContSurface("UNUSED 0 1.0 108 128 148 1 220 248 164 ");
-  SMI_Show3DROISurface();
-  SMI_ExportVRML("JT2bB.wrl");
-  SMI_FreeCBMask("JT2_Thresh:","B");
-}
-]]></interpretC>
-
-<interpretC goon="yes" doonload="yes" >
-<![CDATA[ int main(void) {
-  SMI_Start3DROISurface("000 000 000 000 000 000 0");
-  SMI_SetAutoContourColor("JT2+ Thresh:1234",1); // 1 is red
-  SMI_SelectAutoContour("JT2+ Thresh:1234"); // 1234 is ignored
- 
-  for ( ii=firstSli; ii<lastSli; ii++) {
-    SMI_SetCurrentSlice("Coronal",ii);
-    SMI_SetCBMask("JT2+_Thresh:","B");
-    Print("Done with slice ",ii);
-    }
-  SMI_SaveAutoContourMask("JT2+_Thresh:",12,2); // 12=SMIGG_MASK, 2=Both
-  SMI_SetAutoContourColor("JT2+ Thresh:1234",0); // 0 is off
- 
-  // this one string can only be 150 characters in total length!
-  //                     ROI name otl opac lo thr hi use? colorRGB
-  //                     --------- - --- ----------  -------------
-  SMI_Add3DAutoContSurface("UNUSED 0 1.0 108 128 148 1 220 248 164 ");
-  SMI_Show3DROISurface();
-  SMI_ExportVRML("JT2cB.wrl");
-  SMI_FreeCBMask("JT2+_Thresh:","B");
+  SMI_FreeLabelSetSurfaceShow();
+  SMI_Stop3DROISurface();
 }
 ]]></interpretC>
 
