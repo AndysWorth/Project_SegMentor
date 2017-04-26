@@ -115,10 +115,11 @@ loading...
 
 <interpretC goon="yes" doonload="yes" >
 <![CDATA[ int main(void) {
-  SMI_SetSegmenterPrefix("icc");
-  SMI_LoadAllOtlFiles();
   SMI_SetSegmenterPrefix("glm");
+  SMI_LoadAllOtlFiles();
+  SMI_SetSegmenterPrefix("icc"); // last so won't draw over prev outlines
   SMI_LoadAllOtlFiles(1); // 1 means merge
+  SMI_SetSegmenterPrefix("glm"); // set this back to normal
   } 
 ]]></interpretC>
 
