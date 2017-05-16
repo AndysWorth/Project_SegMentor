@@ -39,7 +39,7 @@ create 3D cerebellum surface...
  
   for ( ii=firstSli; ii<lastSli; ii++) {
     SMI_SetCurrentSlice("Coronal",ii);
-    SMI_SetCBMask("JT1-_Thresh:","B");
+    SMI_SetCBMask("JT1-_Thresh:","B",2); // 2=Both Cerebellum
     Print("Done with slice ",ii);
     }
   SMI_SaveAutoContourMask("JT1-_Thresh:",12,2); // 12=SMIGG_MASK, 2=Both
@@ -51,7 +51,7 @@ create 3D cerebellum surface...
   SMI_Add3DAutoContSurface("UNUSED 0 1.0 108 128 148 1 220 248 164 ");
   SMI_Show3DROISurface();
   SMI_ExportVRML("JT1aB.wrl");
-  SMI_FreeCBMask("JT1-_Thresh:","B");
+  SMI_FreeCBMask("JT1-_Thresh:","B",2);
   SMI_FreeLabelSetSurfaceShow();
   SMI_Stop3DROISurface();
 }
@@ -65,7 +65,7 @@ create 3D cerebellum surface...
  
   for ( ii=firstSli; ii<lastSli; ii++) {
     SMI_SetCurrentSlice("Coronal",ii);
-    SMI_SetCBMask("JT1_Thresh:","B");
+    SMI_SetCBMask("JT1_Thresh:","B",2); // 2=Both Cerebellum
     Print("Done with slice ",ii);
     }
   SMI_SaveAutoContourMask("JT1_Thresh:",12,2); // 12=SMIGG_MASK, 2=Both
@@ -77,7 +77,7 @@ create 3D cerebellum surface...
   SMI_Add3DAutoContSurface("UNUSED 0 1.0 108 128 148 1 220 248 164 ");
   SMI_Show3DROISurface();
   SMI_ExportVRML("JT1bB.wrl");
-  SMI_FreeCBMask("JT1_Thresh:","B");
+  SMI_FreeCBMask("JT1_Thresh:","B",2);
   SMI_FreeLabelSetSurfaceShow();
   SMI_Stop3DROISurface();
 }
@@ -91,7 +91,7 @@ create 3D cerebellum surface...
  
   for ( ii=firstSli; ii<lastSli; ii++) {
     SMI_SetCurrentSlice("Coronal",ii);
-    SMI_SetCBMask("JT1+_Thresh:","B");
+    SMI_SetCBMask("JT1+_Thresh:","B",2); // 2=Both Cerebellum
     Print("Done with slice ",ii);
     }
   SMI_SaveAutoContourMask("JT1+_Thresh:",12,2); // 12=SMIGG_MASK, 2=Both
@@ -103,7 +103,7 @@ create 3D cerebellum surface...
   SMI_Add3DAutoContSurface("UNUSED 0 1.0 108 128 148 1 220 248 164 ");
   SMI_Show3DROISurface();
   SMI_ExportVRML("JT1cB.wrl");
-  SMI_FreeCBMask("JT1+_Thresh:","B");
+  SMI_FreeCBMask("JT1+_Thresh:","B",2);
   SMI_FreeLabelSetSurfaceShow();
   SMI_Stop3DROISurface();
 }
