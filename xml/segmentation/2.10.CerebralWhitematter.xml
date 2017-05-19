@@ -52,6 +52,7 @@
   SMI_ShowHideWindow("AUTOCONTOUR","SHOW");
   //SMI_AddAutoContour("Gray-White",0);
   SMI_SetAutoContourColor("Exterior:1234",0); // 0 is off
+  SMI_SetAutoContourColor("CBM_GW Thresh:1234",0); // 0 is off
   SMI_SetAutoContourColor("GW Thresh AutoProc:1234",1); // 1 is red
   SMI_SelectAutoContour("GW Thresh AutoProc:1234"); // 1234 is ignored
  
@@ -86,6 +87,7 @@ when done to save the AutoContour file...
 
 <interpretC goon="yes" doonload="yes" >
 <![CDATA[ int main(void) {
+  SMI_SetAutoContourColor("GW Thresh AutoProc:1234",0); // 0 is off
   SMI_SaveAutoContour();
   // Save 'Done' file for this task
   SMI_AppendTaskDoneFileInfo("2.10.01 Save WM AutoContours", statfile,1);
@@ -167,6 +169,7 @@ Alright, here I go.  This will take a while
     curSli++;
     } // while
   SMI_SetAutoContourColor("GW Thresh AutoProc:1234",0); // 0 is off
+  SMI_SaveAutoContour();
   } 
 ]]></interpretC>
 

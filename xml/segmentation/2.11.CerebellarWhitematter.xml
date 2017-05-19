@@ -53,6 +53,7 @@
   //SMI_AddAutoContour("CB-Gray-White",0);
   SMI_SetAutoContourColor("Exterior:1234",0); // 0 is off
   SMI_SetAutoContourColor("Gray-White:1234",0); // 0 is off
+  SMI_SetAutoContourColor("GW Thresh AutoProc:1234",0); // 0 is off
   SMI_SetAutoContourColor("CBM_GW Thresh:1234",1); // 1 is red
   SMI_SelectAutoContour("CBM_GW Thresh:1234"); // 1234 is ignored
  
@@ -86,6 +87,7 @@ Press 'a' when done to save AutoContours...
 
 <interpretC goon="yes" doonload="yes" >
 <![CDATA[ int main(void) {
+  SMI_SetAutoContourColor("CBM_GW Thresh:1234",0); // 0 is off
   SMI_SaveAutoContour();
   // Save 'Done' file for this task
   SMI_AppendTaskDoneFileInfo("2.11.01 Save CB-WM AutoContours", statfile,1);
