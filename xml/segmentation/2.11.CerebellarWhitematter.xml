@@ -248,6 +248,7 @@ Outlines are now loading.
   SMI_ShowHideWindow("AUTOCONTOUR","HIDE");
   SMI_SetSegmenterPrefix("glm");
   SMI_LoadAllOtlFiles();
+  SMI_IgnoreUnlabeledOtls(1); // 1 means yes ignore them
   SMI_SetSegmenterPrefix("cbwm_");
   SMI_LoadAllOtlFiles(1); // 1 means merge
   SMI_SetSegmenterPrefix("glm"); // save as glm!
