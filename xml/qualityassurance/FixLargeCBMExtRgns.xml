@@ -36,11 +36,13 @@ cerebral cortex if any are left.
   SMI_SetAssignLabelButton(1);
   SMI_LoadAllOtlFiles();
 
-  // the following was already run and Notes will have been loaded
-  // find any regions > 5 voxels, don't set any fixes
-  //SMI_SanityRegionSizeCheck(">",5,"<",0); // > thresh < fixThresh
-  //SMI_AddLabelToCheck(38); // add right cerebral exterior
-  //SMI_StartSanityChecks(39); // add left cerebral exterior
+  // find any regions > 0 voxels, fix them
+  SMI_SanityRegionSizeCheck(">",0,">",0); // > thresh > fixThresh
+  SMI_AddLabelToCheck(38); // add right cerebellar exterior
+  SMI_StartSanityChecks(39); // add left cerebellar exterior
+
+  SMI_SanityCheckFixOnly(); // turn everything off, but fixes on
+  SMI_StartSanityChecks(39); // and fix all notes left from before
 
   SMI_SetStatusMessage("Go!");
   SMI_ShowHideWindow("NOTATIONSWINDOW","SHOW");
