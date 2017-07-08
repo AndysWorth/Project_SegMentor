@@ -54,21 +54,9 @@ cerebral cortex if any are left.
       Main *********************************************************************
 -->
 
-<showtext goon="no" >
-Check and Fix of residual Cerebellum Cortex.
- 
-Outlines have been loaded.
- 
-Press the TAB key and step
-through and fix any remaining 
-Cerebellum Cortex regions.
-  
-Press 'a' and the Notes and all 
-outlines will be saved.
-</showtext>
-
-<showtext goon="yes" name="DoItAgain">
-Check and Fix of residual Cerebellum Cortex.
+<showtext goon="yes">
+Check and Fix of residual 
+Cerebellum Cortex.
  
 Now saving all outlines and 
 Notations...
@@ -92,8 +80,8 @@ Notations...
   //
   // Save 'Done' file for this task
   //
-  strcat(statfile,scnpath,"/status/Done_FixLargeCBMExtRgns.txt");
-  SMI_AppendTaskDoneFileInfo("FixLargeCBMExtRgns", statfile,1);
+  strcat(statfile,scnpath,"/status/Done_FixAllCBMExtRgns.txt");
+  SMI_AppendTaskDoneFileInfo("FixAllCBMExtRgns", statfile,1);
   
   SMI_ThatsAllSheWrote();
 } 

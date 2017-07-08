@@ -35,10 +35,13 @@ whole vermis if any are left.
   SMI_SetAssignLabelButton(1);
   SMI_LoadAllOtlFiles();
 
-  // find any regions > 5 voxels, don't set any fixes
-  SMI_SanityRegionSizeCheck(">",5,"<",0); // > thresh < fixThresh
+  // find any regions > 0 voxels, fix them
+  SMI_SanityRegionSizeCheck(">",0,">",0); // > thresh > fixThresh
   SMI_AddLabelToCheck(78); // add right whole vermis
   SMI_StartSanityChecks(79); // add left whole vermis
+
+  SMI_SanityCheckFixOnly(); // turn everything off, but fixes on
+  SMI_StartSanityChecks(79); // and fix all notes left from before
 
   SMI_SetStatusMessage("Go!");
   SMI_ShowHideWindow("NOTATIONSWINDOW","SHOW");
@@ -50,21 +53,7 @@ whole vermis if any are left.
       Main *********************************************************************
 -->
 
-<showtext goon="no" >
-Check and Fix of residual 
-Whole Vermis.
- 
-Outlines have been loaded.
- 
-Press the TAB key and step
-through and fix any remaining 
-Whole Vermis regions.
-  
-Press 'a' and the Notes and all 
-outlines will be saved.
-</showtext>
-
-<showtext goon="yes" name="DoItAgain">
+<showtext goon="yes">
 Check and Fix of residual 
 Whole Vermis.
  
