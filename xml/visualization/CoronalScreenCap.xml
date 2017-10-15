@@ -9,8 +9,25 @@ to capture every coronal slice
 
 <interpretC goon="yes" doonload="yes">
 <![CDATA[ int main(void) {
-  SMI_ShowHideWindow("SEGMENTOR","SHOW","12 140 446 260");
+  // show labels:
+  SMI_HideShowOutlines("Sagittal",1);
+  SMI_HideShowOutlines("Axial",1);
+  // show color-filled labels:
+  SMI_HideShowOtlColors("Coronal",1);
+  SMI_HideShowOtlColors("Sagittal",1);
+  SMI_HideShowOtlColors("Axial",1);
+  // make outline colors transparent:
+  SMI_SetEmbeddedOpacityScale("Coronal","Outline","0.2");
+  SMI_SetEmbeddedOpacityScale("Sagittal","Outline","0.2");
+  SMI_SetEmbeddedOpacityScale("Axial","Outline","0.2");
+  // Hide projection lines
+  SMI_HideShowProjection("Coronal",0);
+]]></interpretC>
 
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","SHOW","12 140 446 260");
+ 
   SMI_GetFirstSlice("Coronal",firstSlice);
   Print("First slice ",firstSlice);
   SMI_GetNumSlices("Coronal",realNumSlices);
@@ -19,7 +36,7 @@ to capture every coronal slice
   Print("Last slice ",lastSlice);
   for ( ii=firstSlice; ii<lastSlice; ii++) {
     SMI_SetCurrentSlice("Coronal",ii);
-
+ 
     SMI_WaitForRedraw();
     strcat(cmd0,"screencapture -S -ttiff ScreenCap/coronal_",ii);
     strcat(cmd,cmd0,".tiff "); 
@@ -31,11 +48,9 @@ to capture every coronal slice
       Print("Error was ",errcode);
       Print("  for ",cmd);
       }
-
+ 
     Print("Done with slice ",ii);
     }
-
-
   } 
 ]]></interpretC>
 
