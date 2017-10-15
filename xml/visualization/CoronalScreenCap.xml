@@ -9,6 +9,7 @@ to capture every coronal slice
 
 <interpretC goon="yes" doonload="yes">
 <![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","SHOW","12 140 390 259");
   // show labels:
   SMI_HideShowOutlines("Sagittal",1);
   SMI_HideShowOutlines("Axial",1);
@@ -22,6 +23,7 @@ to capture every coronal slice
   SMI_SetEmbeddedOpacityScale("Axial","Outline","0.2");
   // Hide projection lines
   SMI_HideShowProjection("Coronal",0);
+  SMI_SetZooms("Coronal","3.0","3.0",1); // zoom X and Y 3x and LimitEdges()
 ]]></interpretC>
 
 <interpretC goon="yes" doonload="yes">
