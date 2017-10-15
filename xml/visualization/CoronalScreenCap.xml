@@ -18,7 +18,9 @@
   SMI_SetEmbeddedOpacityScale("Axial","Outline","0.2");
   // Hide projection lines
   SMI_HideShowProjection("Coronal",0);
-  SMI_SetZooms("Coronal","3.0","3.0",1); // zoom X and Y 3x and LimitEdges()
+  SMI_SetCenter("Coronal",0,0,0);
+  SMI_SetZooms("Coronal","2.0","2.0",1); // zoom X and Y 3x and LimitEdges()
+  }
 ]]></interpretC>
 
 <showtext goon="no" doonload="yes" url="html/visualization/index.html" >
@@ -28,8 +30,6 @@ to capture every coronal slice
 
 <interpretC goon="yes" doonload="yes">
 <![CDATA[ int main(void) {
-  SMI_ShowHideWindow("SEGMENTOR","SHOW","12 140 446 260");
- 
   SMI_GetFirstSlice("Coronal",firstSlice);
   Print("First slice ",firstSlice);
   SMI_GetNumSlices("Coronal",realNumSlices);
@@ -40,8 +40,8 @@ to capture every coronal slice
     SMI_SetCurrentSlice("Coronal",ii);
  
     SMI_WaitForRedraw();
-    strcat(cmd0,"screencapture -S -ttiff ScreenCap/coronal_",ii);
-    strcat(cmd,cmd0,".tiff "); 
+    strcat(cmd0,"screencapture -S -tpng ScreenCap/coronal_",ii);
+    strcat(cmd,cmd0,".png "); 
     system(cmd);
     if (errcode == 0) {
       Print("No error for ",cmd);
