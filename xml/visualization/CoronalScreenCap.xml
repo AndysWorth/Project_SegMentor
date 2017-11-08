@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<showtext goon="no" doonload="yes" url="html/visualization/index.html" >
+Set up what you want then hit 'a'
+to capture every coronal slice 
+</showtext>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","SHOW","12 140 446 260");
+
+  SMI_GetFirstSlice("Coronal",firstSlice);
+  Print("First slice ",firstSlice);
+  SMI_GetNumSlices("Coronal",realNumSlices);
+  Print("Number of Slices ",realNumSlices);
+  lastSlice = firstSlice + realNumSlices;
+  Print("Last slice ",lastSlice);
+  for ( ii=firstSlice; ii<lastSlice; ii++) {
+    SMI_SetCurrentSlice("Coronal",ii);
+
+    SMI_WaitForRedraw();
+    strcat(cmd0,"screencapture -S -ttiff ScreenCap/coronal_",ii);
+    strcat(cmd,cmd0,".tiff "); 
+    system(cmd);
+    if (errcode == 0) {
+      Print("No error for ",cmd);
+      }
+    else {
+      Print("Error was ",errcode);
+      Print("  for ",cmd);
+      }
+
+    Print("Done with slice ",ii);
+    }
+
+
+  } 
+]]></interpretC>
+
+</segmentorscript>
