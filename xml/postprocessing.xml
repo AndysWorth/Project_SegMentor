@@ -22,6 +22,11 @@
     <filename>xml/postprocessing/5.3.PrepScanForAtlas.xml</filename>
   </choice>
 
+  <choice>
+    <condition_text>5.4. Prepare for Cerebellum Atlas</condition_text>
+    <filename>xml/postprocessing/5.4.PrepForCBMAtlas.xml</filename>
+  </choice>
+
 </task>
 
 <!-- 
