@@ -36,10 +36,11 @@ results...
 <interpretC goon="yes" doonload="yes" >
 <![CDATA[ int main(void) {
  
+  SMI_ClearAllNotes(); // don't need to add the existing notations
   SMI_LoadAllOtlFiles();
  
   // -1=any label, 0=all slices, 0=no ask, 4=ignore outlines w <4 voxels
-  SMI_CheckLabelWithAtlas(-1,0,0,4); 
+  SMI_CheckLabelWithAtlas(-1,0,4); 
  
 }
 ]]></interpretC>
