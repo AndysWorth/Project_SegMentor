@@ -54,6 +54,7 @@
   SMI_SetAutoContourColor("Exterior:1234",0); // 0 is off
   SMI_SetAutoContourColor("Gray-White:1234",0); // 0 is off
   SMI_SetAutoContourColor("GW Thresh AutoProc:1234",0); // 0 is off
+  SMI_SetAutoContourColor("ICC:1234",0); // 0 is off
   SMI_SetAutoContourColor("CBM_GW Thresh:1234",1); // 1 is red
   SMI_SelectAutoContour("CBM_GW Thresh:1234"); // 1234 is ignored
  

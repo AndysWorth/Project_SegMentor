@@ -55,7 +55,7 @@
   SMI_SelectAutoContour("Exterior:1234"); // 1234 is ignored
  
   // check if Exterior AutoContour was finished
-  strcat(statfile,scnpath,"/status/Done_2.03.01.ExteriorAutoContours.txt");
+  strcat(statfile,scnpath,"/status/Done_2.04.01.ExteriorAutoContours.txt");
   strcat(cmd,"ls ",statfile);
   res = system(cmd);
   Print("Result ",res);
@@ -67,7 +67,7 @@
 
 <showtext goon="no"
 url="html/segmentation/exteriorsFromICC.html">
-2.03. Exteriors	
+2.04. Exteriors	
  
 Using previously labeled ICC and
 ventricles, this script will find and
@@ -87,13 +87,13 @@ when done to save the AutoContour file...
 <![CDATA[ int main(void) {
   SMI_SaveAutoContour();
   // Save 'Done' file for this task
-  SMI_AppendTaskDoneFileInfo("2.03.01 Save Exterior AutoContours", statfile,1);
+  SMI_AppendTaskDoneFileInfo("2.04.01 Save Exterior AutoContours", statfile,1);
   } 
 ]]></interpretC>
 
 <showtext goon="no"
 url="html/segmentation/exteriorsFromICC.html">
-2.03. Exteriors	
+2.04. Exteriors	
  
 AutoContours have been saved.  Now check the
 scan back in (press 'Back') and then quit NVM.
@@ -101,7 +101,7 @@ scan back in (press 'Back') and then quit NVM.
 
 <showtext goon="yes" label="GotAutoContour"
 url="html/segmentation/exteriorsFromICC.html">
-2.03. Exteriors	
+2.04. Exteriors	
  
 Using previously labeled ICC and
 ventricles, this script will find and
@@ -125,7 +125,7 @@ loading...
 
 <showtext goon="yes" 
 url="html/segmentation/exteriorsFromICC.html">
-2.03. Exteriors	
+2.04. Exteriors	
  
 Using previously labeled ICC and
 ventricles, this script will find and
@@ -248,7 +248,7 @@ Now getting Exteriors into 'ext' prefix.
 
 <showtext goon="no" 
 url="html/segmentation/exteriorsFromICC.html">
-2.03 Exteriors
+2.04 Exteriors
  
 Done saving outlines with 'tmpext' prefix.
  
@@ -260,7 +260,7 @@ it will go to the final step.
 
 <showtext goon="yes" label="FinalStep"
 url="html/segmentation/exteriorsFromICC.html">
-2.03 Edit Exteriors (final step)
+2.04 Edit Exteriors (final step)
  
 The Exterior and other outlines are now
 loading...
@@ -282,7 +282,7 @@ loading...
 
 <showtext goon="no" 
 url="html/segmentation/exteriorsFromICC.html">
-2.03 Edit Exteriors (final step)
+2.04 Edit Exteriors (final step)
  
 Now you may do the final editing for
 Exteriors.  

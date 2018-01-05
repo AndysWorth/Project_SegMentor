@@ -22,6 +22,11 @@
     <filename>xml/preprocessing/1.3.crop.xml</filename>
   </choice>
 
+  <choice>
+    <condition_text>1.4. Set Atlas Landmarks</condition_text>
+    <filename>xml/preprocessing/1.4.PrepScanForAtlas.xml</filename>
+  </choice>
+
 </task>
 
 <!-- 

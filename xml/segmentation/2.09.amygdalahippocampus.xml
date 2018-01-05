@@ -4,6 +4,7 @@
 
 <interpretC goon="yes" doonload="yes" >
 <![CDATA[ int main(void) {
+  SMI_LoadAllOtlFiles(2); // 2=don't load if already loaded
   SMI_ClearPossibleLabels("50.0");
   SMI_SetPossibleLabel("Left Amygdala",1);
   SMI_SetPossibleLabel("Right Amygdala",1);
@@ -13,8 +14,8 @@
 ]]></interpretC>
 
 <showtext goon="no" doonload="yes"
-url="html/segmentation/2.1.CerebralExteriors.html">
-2.8. Amygdala Hippocampus
+url="html/segmentation/amygdalahippocampus.html">
+2.09. Amygdala Hippocampus
  
 NVM is prepared to label only these:
      Left Amygdala
@@ -34,7 +35,7 @@ to label those structures.
 ]]></interpretC>
 
 <showtext goon="no" 
-url="html/segmentation/2.1.CerebralExteriors.html">
+url="html/segmentation/amygdalahippocampus.html">
 Done.
 </showtext>
 
