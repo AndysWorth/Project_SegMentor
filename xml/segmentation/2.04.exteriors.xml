@@ -272,6 +272,7 @@ loading...
 <![CDATA[ int main(void) {
   SMI_ShowHideWindow("AUTOCONTOUR","HIDE");
   SMI_SetSegmenterPrefix("ext");
+  SMI_IgnoreUnlabeledOtls(1); // 1 means yes ignore them
   SMI_LoadAllOtlFiles();
   //SMI_SetSegmenterPrefix("slc");
   //SMI_LoadAllOtlFiles(1); // 1 means merge
