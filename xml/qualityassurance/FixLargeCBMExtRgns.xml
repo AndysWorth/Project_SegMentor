@@ -1,6 +1,7 @@
 <?xml version="1.0"?>
 
 <segmentorscript>
+
 <!-- 
       Start ********************************************************************
 -->
@@ -37,8 +38,8 @@ cerebral cortex if any are left.
 
   // find any regions > 5 voxels, don't set any fixes
   SMI_SanityRegionSizeCheck(">",5,"<",0); // > thresh < fixThresh
-  SMI_AddLabelToCheck(38); // add right cerebral exterior
-  SMI_StartSanityChecks(39); // add left cerebral exterior
+  SMI_AddLabelToCheck(38); // add right cerebellum exterior
+  SMI_StartSanityChecks(39); // add left cerebellum exterior
 
   SMI_SetStatusMessage("Go!");
   SMI_ShowHideWindow("NOTATIONSWINDOW","SHOW");
@@ -51,7 +52,8 @@ cerebral cortex if any are left.
 -->
 
 <showtext goon="no" >
-Check and Fix of residual Cerebellum Cortex.
+Check and Fix of residual 
+Cerebellum Cortex.
  
 Outlines have been loaded.
  
@@ -64,7 +66,8 @@ outlines will be saved.
 </showtext>
 
 <showtext goon="yes" name="DoItAgain">
-Check and Fix of residual Cerebellum Cortex.
+Check and Fix of residual 
+Cerebellum Cortex.
  
 Now saving all outlines and 
 Notations...
@@ -88,8 +91,8 @@ Notations...
   //
   // Save 'Done' file for this task
   //
-  strcat(statfile,scnpath,"/status/Done_FixFinalCBMExtRgns.txt");
-  SMI_AppendTaskDoneFileInfo("FixFinalCBMExtRgns", statfile,1);
+  strcat(statfile,scnpath,"/status/Done_FixLargeCBMExtRgns.txt");
+  SMI_AppendTaskDoneFileInfo("FixLargeCBMExtRgns", statfile,1);
   
   SMI_ThatsAllSheWrote();
 } 

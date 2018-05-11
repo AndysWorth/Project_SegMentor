@@ -12,9 +12,8 @@ of Cerebellar Cortex.
 Outlines are being loaded.
  
 You don't need to do anything.
-Small regions remaining cerebellar cortex 
+All remaining remaining cerebellar cortex 
 will be assigned to the largest neighbor.
-Notes will be created for the rest.
  
 @C1 Please wait...
 </showtext>
@@ -62,7 +61,7 @@ Notes will be created for the rest.
 
 <interpretC goon="yes" doonload="yes" >
 <![CDATA[ int main(void) {
-  SMI_SanityRegionSizeCheck(">",0,"<",5); // > thresh < fixThresh
+  SMI_SanityRegionSizeCheck(">",0,">",0); // > thresh < fixThresh
   SMI_AddLabelToCheck(38); // add right cerebellar exterior
   SMI_StartSanityChecks(39); // add left cerebellar exterior
   SMI_GetNumUnresolvedNotes(numNotes); // Count notes found

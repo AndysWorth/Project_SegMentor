@@ -36,11 +36,10 @@ whole vermis if any are left.
   SMI_SetAssignLabelButton(1);
   SMI_LoadAllOtlFiles();
 
-  // the following was already run and Notes will have been loaded
   // find any regions > 5 voxels, don't set any fixes
-  //SMI_SanityRegionSizeCheck(">",5,"<",0); // > thresh < fixThresh
-  //SMI_AddLabelToCheck(78); // add right whole vermis
-  //SMI_StartSanityChecks(79); // add left whole vermis
+  SMI_SanityRegionSizeCheck(">",5,"<",0); // > thresh < fixThresh
+  SMI_AddLabelToCheck(78); // add right whole vermis
+  SMI_StartSanityChecks(79); // add left whole vermis
 
   SMI_SetStatusMessage("Go!");
   SMI_ShowHideWindow("NOTATIONSWINDOW","SHOW");

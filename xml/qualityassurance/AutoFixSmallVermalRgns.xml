@@ -62,7 +62,7 @@ Notes will be created for the rest.
 
 <interpretC goon="yes" doonload="yes" >
 <![CDATA[ int main(void) {
-  SMI_SanityRegionSizeCheck(">",0,"<",5); // > thresh < fixThresh
+  SMI_SanityRegionSizeCheck(">",0,">",0); // > thresh < fixThresh
   SMI_AddLabelToCheck(78); // add right whole vermis
   SMI_StartSanityChecks(79); // add left whole vermis
   SMI_GetNumUnresolvedNotes(numNotes); // Count notes found
