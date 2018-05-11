@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+<!-- 
+      Start ********************************************************************
+-->
+<showtext goon="yes" doonload="yes" >
+4.4.2 Fix large residual regions
+of Whole Vermis.
+ 
+Outlines are being loaded.
+ 
+You will be fixing any voxels of
+whole vermis if any are left.
+ 
+@C1 Please wait...
+</showtext>
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  SMI_ShowHideWindow("SEGMENTOR","SHOW","12 140 446 260");
+  SMI_ShowHideWindow("LABELS","HIDE","12 850 0 0");
+  SMI_ShowHideWindow("NOTATIONSWINDOW","HIDE","129 140 0 0");
+  SMI_ShowHideWindow("SANITYWINDOW","SHOW","120 425 0 0");
+  SMI_HideShowOtlColors("Coronal",1);
+  SMI_HideShowOtlColors("Sagittal",1);
+  SMI_HideShowOtlColors("Axial",1);
+  SMI_CopyNotInterpolate("Sagittal",1);
+  SMI_CopyNotInterpolate("Axial",1);
+  SMI_SetEmbeddedOpacityScale("Coronal","Outline","0.3");
+  SMI_SetEmbeddedOpacityScale("Sagittal","Outline","0.3");
+  SMI_SetEmbeddedOpacityScale("Axial","Outline","0.3");
+  SMI_SetTool("LABELTOOL");
+  SMI_ChooseLabel("R-L whole vermis");
+  SMI_SetAssignLabelButton(1);
+  SMI_LoadAllOtlFiles();
+
+  // find any regions > 0 voxels, fix them
+  SMI_SanityRegionSizeCheck(">",0,">",0); // > thresh > fixThresh
+  SMI_AddLabelToCheck(78); // add right whole vermis
+  SMI_StartSanityChecks(79); // add left whole vermis
+
+  SMI_SanityCheckFixOnly(); // turn everything off, but fixes on
+  SMI_StartSanityChecks(79); // and fix all notes left from before
+
+  SMI_SetStatusMessage("Go!");
+  SMI_ShowHideWindow("NOTATIONSWINDOW","SHOW");
+  SMI_SetTool("ZOOMTOOL");
+  }
+]]></interpretC>
+
+<!-- 
+      Main *********************************************************************
+-->
+
+<showtext goon="yes">
+Check and Fix of residual 
+Whole Vermis.
+ 
+Now saving all outlines and 
+Notations...
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_SaveNotes(0); // 0 = don't ask where to save, use default name
+  SMI_SaveAllOtlFiles(0);
+
+  //
+  // buld path to scan
+  //
+  SMI_GetPIDStr(pidstr);                // PID
+  SMI_GetSCNStr(scnstr);                // SCN
+  SMI_GetSEGStr(segstr);                // SEG
+  strcat(pidpath,"Data/",pidstr);       // Data/PID
+  strcat(pidpath,pidpath,"/");          // Data/PID/
+  strcat(scnpath,pidpath,scnstr);       // Data/PID/SCN
+
+  //
+  // Save 'Done' file for this task
+  //
+  strcat(statfile,scnpath,"/status/Done_FixFinalVermalRgns.txt");
+  SMI_AppendTaskDoneFileInfo("FixFinalVermalRgns", statfile,1);
+  
+  SMI_ThatsAllSheWrote();
+} 
+]]></interpretC>
+
+<showtext goon="yes" >
+That's all she wrote.
+
+Never gets here, hahahahaha!
+</showtext>
+
+</segmentorscript>

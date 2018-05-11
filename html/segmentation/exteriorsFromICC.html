@@ -3,7 +3,7 @@
   <head>
     <meta http-equiv="content-type" content="text/html;
       charset=windows-1252">
-    <title>ADNI30: Basic Seg: Exteriors from ICC</title>
+    <title>Basic Seg: Exteriors from ICC</title>
   </head>
   <body>
     <h2><a href="../../index.html">MRI Brain Labeling</a>: <a
@@ -12,7 +12,7 @@
     <p>Labeling the Exteriors in general is described in the <a
         href="exteriors.html">here</a>.<br>
     </p>
-    <hr size="2" width="100%"><br>
+    <hr width="100%" size="2"><br>
     The following describes how to automatically extract and label
     Cerebral Exteriors.
     <h3>Prerequisite: </h3>
@@ -25,18 +25,17 @@
     </blockquote>
     <h3>Step 1: Set Exterior AutoContours<br>
     </h3>
-    <blockquote>
-    </blockquote>
+    <blockquote> </blockquote>
     <p>The "Exterior" AutoContour values need to be set so iso-intensity
       contours look right on all slices.&nbsp; See <a
-href="file:///Volumes/GammaVelorum/NMM/ACIT_Siemens_CIBM/ADNI30/SegMentor/html/segmentation/exteriors.html">this
-        description</a> for how.&nbsp; The script will select the
-      Contour Tool, open the AutoContour Window and add a contour called
-      "Exterior".&nbsp; It will initially have an intensity threshold of
-      0.&nbsp; You will need to set the threshold in representative
-      slices and then the intermediate slices will be interpolated
-      between these set values.&nbsp; When you change to any slice, the
-      Exterior AutoContour will be drawn in red.<br>
+        href="exteriors.html">this description</a> for how.&nbsp; The
+      script will select the Contour Tool, open the AutoContour Window
+      and add a contour called "Exterior".&nbsp; It will initially have
+      an intensity threshold of 0.&nbsp; You will need to set the
+      threshold in representative slices and then the intermediate
+      slices will be interpolated between these set values.&nbsp; When
+      you change to any slice, the Exterior AutoContour will be drawn in
+      red.<br>
     </p>
     <p>First, go to a middle coronal slice and left-click near the
       cerebral exterior to set an iso-intensity threshold, then
@@ -49,10 +48,9 @@ href="file:///Volumes/GammaVelorum/NMM/ACIT_Siemens_CIBM/ADNI30/SegMentor/html/s
     <p>When done, press 'a' and the script will save the AutoContour
       values.<br>
     </p>
-    <h3>Step 2: "HiExt" AutoContours<br>
+    <h3>Step 2: "HiExt" AutoContours (<font color="#ff6600">this is a
+        future step, don't do it now</font>)<br>
     </h3>
-    <p><br>
-    </p>
     Set the "HiExt" (high exterior) iso-intensity contour.&nbsp; This
     threshold should be almost to the WM border.&nbsp; This threshold
     will be used to draw "sulci": The threshold will be decreased until
@@ -65,9 +63,10 @@ href="file:///Volumes/GammaVelorum/NMM/ACIT_Siemens_CIBM/ADNI30/SegMentor/html/s
       two ways: 1) slice-by-slice by pressing the "<b>1: Extract Ext</b>"
       button which is the same as pressing the number "1" key, or 2) by
       continuing with the script to do all slices at once.</p>
-    <br>
     <h3>Slice-by-Slice Exterior Extraction</h3>
     For each slice, assuming the prerequisites are done, pressing the "<b>1:
+
+
 
 
 
@@ -95,7 +94,7 @@ href="file:///Volumes/GammaVelorum/NMM/ACIT_Siemens_CIBM/ADNI30/SegMentor/html/s
       that AutoContour set up, NVM will barf.&nbsp; How do you love it?<br>
       <br>
     </p>
-    <p><font size="-2">&nbsp; © 2005-2014 Neuromorphometrics, Inc. All
+    <p><font size="-2">&nbsp; © 2005-2017 Neuromorphometrics, Inc. All
         rights reserved.</font></p>
   </body>
 </html>

@@ -1,0 +1,244 @@
+<?xml version="1.0"?>
+
+<!-- 
+
+Copy the examples below to get what you want.
+
+The things to change are:
+
+ name: The name of the window.  Each enry must have one but the 
+       last one sticks).  This can be whatever you like. 
+ loadinto: The first two digits are the window number and the
+       second two are the button number within that window.
+       For example: 2001 is the first window and 01 is the first
+       button in that window.  
+       Window numbers must be 20..29
+       Button number can be 1..(whaever fits in the window)
+ subname: The text that shows up in the button.  The first example
+       below is the longest possible name.
+ color: R G and B values copied from (for instance) the 
+       parcLabels.xml file.
+
+Within the 'interpretC' part, you ALSO MUST edit the quoted text
+in SMI_ChooseLabel().  As stated in the comment in the first
+example below, this quoted text must exactly match most of the 
+text from the label file (e.g. parcLabels.xml).  In particular, 
+make sure the spaces match.  The only difference is that instead
+of putting in "Right" or "Left", put in "R-L" for labels that
+appear on the left or right.  For midline structures, just the
+name is needed.
+ 
+-->
+
+<segmentorscript>
+
+<subscript name="CBM Sulci Labels" loadinto="2301">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2301"
+ subname="cbmPrecentral"
+ color="233 36 146">
+<![CDATA[ int main(void) {
+  SMI_SetCurContourByName("cbmPrecentral");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'cbmPrecentral'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Sulci Labels" loadinto="2302">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2302"
+ subname="cbmPreculminate"
+ color="0 156 75">
+<![CDATA[ int main(void) {
+  SMI_SetCurContourByName("cbmPreculminate");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'cbmPreculminate'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Sulci Labels" loadinto="2303">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2303"
+ subname="cbmIntraculminate"
+ color="139 50 139">
+<![CDATA[ int main(void) {
+  SMI_SetCurContourByName("cbmIntraculminate");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'cbmIntraculminate'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Sulci Labels" loadinto="2304">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2304"
+ subname="cbmPrimary"
+ color="230 86 81">
+<![CDATA[ int main(void) {
+  SMI_SetCurContourByName("cbmPrimary");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'cbmPrimary'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Sulci Labels" loadinto="2305">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2305"
+ subname="cbmSuperior Posterior"
+ color="0 181 239">
+<![CDATA[ int main(void) {
+  SMI_SetCurContourByName("cbmSuperior Posterior");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'cbmSuperior Posterior'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Sulci Labels" loadinto="2306">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2306"
+ subname="cbmHorizontal"
+ color="247 235 107">
+<![CDATA[ int main(void) {
+  SMI_SetCurContourByName("cbmHorizontal");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'cbmHorizontal'");
+  } 
+]]></interpretC>
+</subscript>
+
+
+<subscript name="CBM Sulci Labels" loadinto="2307">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2307"
+ subname="cbmAnsoparamedian"
+ color="46 59 151">
+<![CDATA[ int main(void) {
+  SMI_SetCurContourByName("cbmAnsoparamedian");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'cbmAnsoparamedian'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Sulci Labels" loadinto="2308">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2308"
+ subname="cbmPrepyramidal-Prebiventer"
+ color="0 171 77">
+<![CDATA[ int main(void) {
+  SMI_SetCurContourByName("cbmPrepyramidal-Prebiventer");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'cbmPrepyramidal-Prebiventer'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Sulci Labels" loadinto="2309">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2309"
+ subname="cbmIntrabiventer"
+ color="157 83 79">
+<![CDATA[ int main(void) {
+  SMI_SetCurContourByName("cbmIntrabiventer");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'cbmIntrabiventer'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Sulci Labels" loadinto="2310">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2310"
+ subname="cbmSecondary"
+ color="47 51 145">
+<![CDATA[ int main(void) {
+  SMI_SetCurContourByName("cbmSecondary");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'cbmSecondary'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Sulci Labels" loadinto="2311">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2311"
+ subname="cbmPosterolateral"
+ color="127 130 51">
+<![CDATA[ int main(void) {
+  SMI_SetCurContourByName("cbmPosterolateral");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'cbmPosterolateral'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Sulci Labels" loadinto="2312">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2312"
+ subname="cbmParavermal"
+ color="169 200 169">
+<![CDATA[ int main(void) {
+  SMI_SetCurContourByName("cbmParavermal");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'cbmParavermal'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Sulci Labels" loadinto="2313">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2313"
+ subname="cbmExtra2"
+ color="200 200 162">
+<![CDATA[ int main(void) {
+  SMI_SetCurContourByName("cbmExtra2");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'cbmExtra2'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Sulci Labels" loadinto="2314">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2314"
+ subname="cbmExtra3"
+ color="194 171 165">
+<![CDATA[ int main(void) {
+  SMI_SetCurContourByName("cbmExtra3");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'cbmExtra3'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Sulci Labels" loadinto="2315">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2315"
+ subname="cbmExtra4"
+ color="190 164 189">
+<![CDATA[ int main(void) {
+  SMI_SetCurContourByName("cbmExtra4");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'cbmExtra4'");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="CBM Sulci Labels" loadinto="2316">
+<!-- the loadinto below must be the same as loadinto above -->
+<interpretC goon="no" doonload="yes" loadinto="2316"
+ subname="cbmExtra5"
+ color="167 166 200">
+<![CDATA[ int main(void) {
+  SMI_SetCurContourByName("cbmExtra5");
+  // This is only for display:
+  SMI_SetStatusMessage("chose label 'cbmExtra5'");
+  } 
+]]></interpretC>
+</subscript>
+
+</segmentorscript>

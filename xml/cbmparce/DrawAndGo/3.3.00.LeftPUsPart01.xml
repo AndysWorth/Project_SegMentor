@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<showtext goon="no" doonload="yes" url="html/cbmparce/DrawAndGo/WhichPLstodrawtomarkPUs.html">
+Left Parcellation Part 01
+ 
+Hit the 'a' to continue...  
+</showtext>
+
+<task label="Left Parcellation Part 01" url="html/cbmparce/DrawAndGo/index.html">
+
+  <choice>  <condition_text>3.3.01 Left I-IV</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.3.01.LeftI-IV.xml</filename>
+  </choice>
+
+  <choice>  <condition_text>3.3.02 Left V</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.3.02.LeftV.xml</filename>
+  </choice>
+
+  <choice>  <condition_text>3.3.03 Left VI</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.3.03.LeftVI.xml</filename>
+  </choice>
+
+  <choice>  <condition_text>3.3.04 Left CrusI</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.3.04.LeftCrusI.xml</filename>
+  </choice>
+
+  <choice>  <condition_text>3.3.05 Left X</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.3.05.LeftX.xml</filename>
+  </choice>
+
+  <choice>  <condition_text>3.3.06 Left IX</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.3.06.LeftIX.xml</filename>
+  </choice>
+
+  <choice>  <condition_text>3.3.07 Left VIIIb</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.3.07.LeftVIIIb.xml</filename>
+  </choice>
+
+  <choice>  <condition_text>3.3.08 Left VIIIa</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.3.08.LeftVIIIa.xml</filename>
+  </choice>
+
+  <choice>  <condition_text>3.3.09 Left VIIb</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.3.09.LeftVIIb.xml</filename>
+  </choice>
+
+  <choice>  <condition_text>3.3.10 Left CrusII</condition_text>
+  <filename>xml/cbmparce/DrawAndGo/3.3.10.LeftCrusII.xml</filename>
+  </choice>
+
+</task>
+
+</segmentorscript>

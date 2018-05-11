@@ -18,18 +18,23 @@
   </choice>
 
   <choice> 
+    <condition_text>2.01. ICC</condition_text>
+    <filename>xml/segmentation/2.01.icc.xml</filename>
+  </choice> 
+
+  <choice> 
     <condition_text>2.02. Midline Structures</condition_text>
     <filename>xml/segmentation/2.02.midlinestructures.xml</filename>
   </choice> 
 
   <choice> 
-    <condition_text>2.03. Exteriors</condition_text>
-    <filename>xml/segmentation/2.03.exteriors.xml</filename>
+    <condition_text>2.03. Lateral Ventricals</condition_text>
+    <filename>xml/segmentation/2.03.lateralventricals.xml</filename>
   </choice> 
 
   <choice> 
-    <condition_text>2.04. Lateral Ventricals</condition_text>
-    <filename>xml/segmentation/2.04.lateralventricals.xml</filename>
+    <condition_text>2.04. Exteriors</condition_text>
+    <filename>xml/segmentation/2.04.exteriors.xml</filename>
   </choice> 
 
   <choice> 

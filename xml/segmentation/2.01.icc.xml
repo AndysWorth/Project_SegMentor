@@ -76,7 +76,7 @@ url="html/segmentation/ICC/ICC.html">
  
 AutoContours have been saved.
  
-Draw exteriors in every other slice.
+Draw ICCs in every other slice.
 Then press 'a' to interpolate.
 </showtext>
 
@@ -115,7 +115,7 @@ to go on to check left-right.
 
 <showtext goon="yes" doonload="yes"
 url="html/segmentation/ICC/ICC_Left-Right.html">
-2.11. Intra-Cranial Cavity
+2.01.04 Intra-Cranial Cavity
  
 The Segmenter Prefix has been set to 'icc'
 and the outlines are loading now...
@@ -125,7 +125,7 @@ Please wait.
 
 <showtext goon="no" doonload="yes"
 url="html/segmentation/ICC/ICC.html">
-2.11. Intra-Cranial Cavity
+2.01.05 Intra-Cranial Cavity
  
 The Segmenter Prefix has been set to 'icc'
 and the outlines are loaded.

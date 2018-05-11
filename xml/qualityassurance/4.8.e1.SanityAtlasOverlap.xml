@@ -49,14 +49,18 @@ results...
   strcat(scnpath,pidpath,scnstr);       // Data/PID/SCN
   strcat(otlpath,scnpath,"/otl/");   // Data/PID/SCN/otl/
   strcat(p1,otlpath,segstr);   // Data/PID/SCN/otl/glm
-  strcat(fname,p1,"_AtlasOverlap.4.8.e1.csv");   // final csv file name
- 
-  SMI_SetSanityCSVFileName(fname);
+
+  strcat(Nname,p1,"_Notations.4.8.e1.xml");   // final Notes file name
+  SMI_LoadNotes(Nname); // 0 = don't ask where to save
+
+  strcat(Cname,p1,"_AtlasOverlap.4.8.e1.csv");   // final csv file name
+  SMI_SetSanityCSVFileName(Cname);
  
   SMI_SanityAtlasOverlapCheck(-1,0); // thresh(-1=no thresh) fixThresh(unused)
  
   SMI_StartSanityChecks(-1); // -1 means run on all labels
  
+  SMI_SaveNotes(0,Nname); // 0 = don't ask where to save
 }
 ]]></interpretC>
 

@@ -7,6 +7,7 @@
   // make sure window is showing so they can read
   SMI_CopyNotInterpolate("Sagittal",1);
   SMI_CopyNotInterpolate("Axial",1);
+  SMI_LoadContour();
   }
 ]]></interpretC>
 
@@ -29,12 +30,159 @@
 ]]></interpretC>
 </subscript>
 
+<subscript name="3: Clear All Contours" loadinto="3">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_ClearContourAllSlices("Coronal","DELCONTKEY");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="4: Save L AC Surf" loadinto="4">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  // start 3D windowd to create data structures
+  //                      Bckg RGB   NoClr RGB   twist mellon
+  //                     ----------- ----------- -
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+ 
+  // Load outlines to find cerebellum slices
+  SMI_LoadAllOtlFiles(2); // 2=don't load if already loaded
+ 
+  // find cerebellum slices
+  firstSli = SMI_GetFirstSliceNumWith(1,"Cerebellum Exterior");
+  Print("Return value from SMI_GetFirstSliceNumWith was ",firstSli);
+  lastSli = SMI_GetLastSliceNumWith(1,"Cerebellum Exterior");
+  Print("Return value from SMI_GetLastSliceNumWith was ",lastSli);
+ 
+  SMI_ShowHideWindow("AUTOCONTOUR","SHOW");
+  //SMI_SetAutoContourColor("JT1- Thresh:1234",1); // 1 is red
+  // SMI_SelectAutoContour("JT1- Thresh:1234"); // 1234 is ignored
+  okay = SMI_GetCurAutoContourNames(ACfull,ACcolonNS,AConlyNS);
+  if (okay == 1) {
+    Print("Current AutoContour Full Name is ",ACfull);
+    Print("Current AutoContour Colon Name is ",ACcolonNS);
+    Print("Current AutoContour Colon Name is ",AConlyNS);
+ 
+    for ( ii=firstSli; ii<lastSli; ii++) {
+      SMI_SetCurrentSlice("Coronal",ii);
+      SMI_SetCBMask(ACcolonNS,"L");
+      Print("Done with slice ",ii);
+      }
+    SMI_SaveAutoContourMask(ACcolonNS,12,0); // 12=SMIGG_MASK, 0=Left
+    //SMI_SetAutoContourColor("JT1- Thresh:1234",0); // 1 is off
+ 
+    // this one string can only be 150 characters in total length!
+    //                     ROI name otl opac lo thr hi use? colorRGB
+    //                     --------- - --- ----------  -------------
+    SMI_Add3DAutoContSurface("UNUSED 0 1.0 108 128 148 1 220 248 164 ");
+    SMI_Show3DROISurface();
+    SMI_ExportVRML(AConlyNS);
+    }
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="5: Save R AC Surf" loadinto="5">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  // start 3D windowd to create data structures
+  //                      Bckg RGB   NoClr RGB   twist mellon
+  //                     ----------- ----------- -
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+ 
+  // Load outlines to find cerebellum slices
+  SMI_LoadAllOtlFiles(2); // 2=don't load if already loaded
+ 
+  // find cerebellum slices
+  firstSli = SMI_GetFirstSliceNumWith(1,"Cerebellum Exterior");
+  Print("Return value from SMI_GetFirstSliceNumWith was ",firstSli);
+  lastSli = SMI_GetLastSliceNumWith(1,"Cerebellum Exterior");
+  Print("Return value from SMI_GetLastSliceNumWith was ",lastSli);
+ 
+  SMI_ShowHideWindow("AUTOCONTOUR","SHOW");
+  //SMI_SetAutoContourColor("JT1- Thresh:1234",1); // 1 is red
+  // SMI_SelectAutoContour("JT1- Thresh:1234"); // 1234 is ignored
+  okay = SMI_GetCurAutoContourNames(ACfull,ACcolonNS,AConlyNS);
+  if (okay == 1) {
+    Print("Current AutoContour Full Name is ",ACfull);
+    Print("Current AutoContour Colon Name is ",ACcolonNS);
+    Print("Current AutoContour Colon Name is ",AConlyNS);
+ 
+    for ( ii=firstSli; ii<lastSli; ii++) {
+      SMI_SetCurrentSlice("Coronal",ii);
+      SMI_SetCBMask(ACcolonNS,"R");
+      Print("Done with slice ",ii);
+      }
+    SMI_SaveAutoContourMask(ACcolonNS,12,1); // 12=SMIGG_MASK, 1=Right
+    //SMI_SetAutoContourColor("JT1- Thresh:1234",0); // 1 is off
+ 
+    // this one string can only be 150 characters in total length!
+    //                     ROI name otl opac lo thr hi use? colorRGB
+    //                     --------- - --- ----------  -------------
+    SMI_Add3DAutoContSurface("UNUSED 0 1.0 108 128 148 1 220 248 164 ");
+    SMI_Show3DROISurface();
+    SMI_ExportVRML(AConlyNS);
+    }
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="6: Save B AC Surf" loadinto="6">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  // start 3D windowd to create data structures
+  //                      Bckg RGB   NoClr RGB   twist mellon
+  //                     ----------- ----------- -
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+ 
+  // Load outlines to find cerebellum slices
+  SMI_LoadAllOtlFiles(2); // 2=don't load if already loaded
+ 
+  // find cerebellum slices
+  firstSli = SMI_GetFirstSliceNumWith(1,"Cerebellum Exterior");
+  Print("Return value from SMI_GetFirstSliceNumWith was ",firstSli);
+  lastSli = SMI_GetLastSliceNumWith(1,"Cerebellum Exterior");
+  Print("Return value from SMI_GetLastSliceNumWith was ",lastSli);
+ 
+  SMI_ShowHideWindow("AUTOCONTOUR","SHOW");
+  //SMI_SetAutoContourColor("JT1- Thresh:1234",1); // 1 is red
+  // SMI_SelectAutoContour("JT1- Thresh:1234"); // 1234 is ignored
+  okay = SMI_GetCurAutoContourNames(ACfull,ACcolonNS,AConlyNS);
+  if (okay == 1) {
+    Print("Current AutoContour Full Name is ",ACfull);
+    Print("Current AutoContour Colon Name is ",ACcolonNS);
+    Print("Current AutoContour Colon Name is ",AConlyNS);
+ 
+    for ( ii=firstSli; ii<lastSli; ii++) {
+      SMI_SetCurrentSlice("Coronal",ii);
+      SMI_SetCBMask(ACcolonNS,"B");
+      Print("Done with slice ",ii);
+      }
+    SMI_SaveAutoContourMask(ACcolonNS,12,2); // 12=SMIGG_MASK, 2=Both
+    //SMI_SetAutoContourColor("JT1- Thresh:1234",0); // 1 is off
+ 
+    // this one string can only be 150 characters in total length!
+    //                     ROI name otl opac lo thr hi use? colorRGB
+    //                     --------- - --- ----------  -------------
+    SMI_Add3DAutoContSurface("UNUSED 0 1.0 108 128 148 1 220 248 164 ");
+    SMI_Show3DROISurface();
+    SMI_ExportVRML(AConlyNS);
+    }
+  } 
+]]></interpretC>
+</subscript>
+
 <!-- 
       Tasks *******************************************************************
 -->
 <showtext goon="no" doonload="yes" url="index.html">
 This SegMentor script is your guide for 
 Cerebellar Parcellation. 
+ 
+Note that the "JT" surfaces must be generated by 
+Andy before any of this can be done so check 
+everything back in and let him know.
  
 Hit the Enter key (with the main window selected
 and the mouse over an image) to begin...
@@ -43,74 +191,41 @@ and the mouse over an image) to begin...
 <task label="CBM Parcellation" url="html/cbmparce/index.html">
 
   <choice>
-    <condition_text>CBM Parc Label Window</condition_text>
-    <filename>xml/cbmparce/CBMParcLabelWin.xml</filename>
+    <condition_text>Label Windows</condition_text>
+    <filename>xml/cbmparce/LabelWindows/index.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>CBM Vermal Label Window</condition_text>
-    <filename>xml/cbmparce/CBMVermLabelWin.xml</filename>
+    <condition_text>3D Windows</condition_text>
+    <filename>xml/cbmparce/3D/index.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>CBM Sulci Label Window</condition_text>
-    <filename>xml/cbmparce/CBMSulcLabelWin.xml</filename>
+    <condition_text>Show Left "JT" CBM Surfaces</condition_text>
+    <filename>xml/cbmparce/JT/ShowLefCBM.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>3D CBM Right Exterior</condition_text>
-    <filename>xml/cbmparce/3DCBMRightExterior.xml</filename>
+    <condition_text>Show Right "JT" CBM Surfaces</condition_text>
+    <filename>xml/cbmparce/JT/ShowRigCBM.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>3D CBM Left Exterior</condition_text>
-    <filename>xml/cbmparce/3DCBMLeftExterior.xml</filename>
+    <condition_text>Show Both "JT" CBM Surfaces</condition_text>
+    <filename>xml/cbmparce/JT/ShowLnRCBM.xml</filename>
   </choice>
 
   <choice>
-    <condition_text>3D CBM Right White Matter</condition_text>
-    <filename>xml/cbmparce/3DCBMRightWhiteMatter.xml</filename>
+    <condition_text>Draw and Go Parc Lines</condition_text>
+    <filename>xml/cbmparce/DrawAndGo/index.xml</filename>
   </choice>
 
+<!-- 
   <choice>
-    <condition_text>3D CBM Left White Matter</condition_text>
-    <filename>xml/cbmparce/3DCBMLeftWhiteMatter.xml</filename>
+    <condition_text>Show Left+Right CBM Surfaces</condition_text>
+    <filename>xml/cbmparce/ShowLnRCBM.xml</filename>
   </choice>
-
-  <choice>
-    <condition_text>3D CBM Cerebellar Vermal Lobules I-V</condition_text>
-    <filename>xml/cbmparce/3DCBMCerebellarVermalLobulesI-V.xml</filename>
-  </choice>
-
-  <choice>
-    <condition_text>3D CBM Cerebellar Vermal Lobules VI-VII</condition_text>
-    <filename>xml/cbmparce/3DCBMCerebellarVermalLobulesVI-VII.xml</filename>
-  </choice>
-
-  <choice>
-    <condition_text>3D CBM Cerebellar Vermal Lobules VIII-X</condition_text>
-    <filename>xml/cbmparce/3DCBMCerebellarVermalLobulesVIII-X.xml</filename>
-  </choice>
-
-  <choice>
-    <condition_text>3D CBM Right PUs on GM</condition_text>
-    <filename>xml/cbmparce/3DCBMRightPUsOnGM.xml</filename>
-  </choice>
-
-  <choice>
-    <condition_text>3D CBM Left PUs on GM</condition_text>
-    <filename>xml/cbmparce/3DCBMLeftPUsOnGM.xml</filename>
-  </choice>
-
-  <choice>
-    <condition_text>3D CBM Right PUs on WM</condition_text>
-    <filename>xml/cbmparce/3DCBMRightPUsOnWM.xml</filename>
-  </choice>
-
-  <choice>
-    <condition_text>3D CBM Left PUs on WM</condition_text>
-    <filename>xml/cbmparce/3DCBMLeftPUsOnWM.xml</filename>
-  </choice>
+-->
 
 </task>
 

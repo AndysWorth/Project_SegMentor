@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<showtext goon="yes" doonload="yes">
+This won't be seen because the UI is not showing.
+This SegMentor script will save the 
+scan as NIFTI.
+Then it will re-run nvm to go on as 
+usual.
+  
+You don't need to do anything, so
+just relax...
+</showtext>
+
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+
+  //
+  // buld strings for paths and result files
+  //
+  SMI_GetPIDStr(pidstr);                // PID
+  SMI_GetSCNStr(scnstr);                // SCN
+  SMI_GetSEGStr(segstr);                // SEG
+ 
+  strcat(pidpath,"Data/",pidstr);       // Data/PID
+  strcat(pidpath,pidpath,"/");          // Data/PID/
+  strcat(scnpath,pidpath,scnstr);       // Data/PID/SCN
+  strcat(niftipath,scnpath,"/NIFTI/");  // Data/PID/SCN/NIFTI/
+ 
+  strcat(p0,niftipath,pidstr);   // Data/PID/SCN/NIFTI/PID
+  strcat(p0,p0,"_");             // Data/PID/SCN/NIFTI/PID_
+  strcat(p0,p0,scnstr);          // Data/PID/SCN/NIFTI/PID_SCN
+ 
+  strcat(f1,p0,".nii ");          // Data/PID/SCN/NIFTI/PID_SCN.nii
+
+  // make sure result is not already there because it won't be written if so
+  strcat(cmd,"rm ",f1);          // rm Data/PID/SCN/NIFTI/PID_SCN.nii
+  system(cmd);
+
+  //
+  // save mri scan at native size in NIFTI format
+  //
+  strcat(name,pidstr,"_");          // PID_
+  strcat(name,name,scnstr);         // PID_SCN
+  SMI_SaveScanAsNIFTI(name);
+
+  //
+  // Save 'Done' file for this task
+  //
+  strcat(statfile,scnpath,"/status/Done_doSaveMRIAsNIFTI.txt");
+  SMI_AppendTaskDoneFileInfo("doSaveMRIAsNIFTI", statfile,1);
+  } 
+]]></interpretC>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_ThatsAllSheWrote();
+  } 
+]]></interpretC>
+
+<showtext goon="no" label="TheEnd">
+That's all she wrote.
+</showtext>
+
+</segmentorscript>
