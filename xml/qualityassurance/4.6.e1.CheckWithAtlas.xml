@@ -36,10 +36,11 @@ results...
 <interpretC goon="yes" doonload="yes" >
 <![CDATA[ int main(void) {
  
+  SMI_ClearAllNotes(); // don't need to add the existing notations
   SMI_LoadAllOtlFiles();
  
   // -1=any label, 0=all slices, 0=no ask, 4=ignore outlines w <4 voxels
-  SMI_CheckLabelWithAtlas(-1,0,0,4); 
+  SMI_CheckLabelWithAtlas(-1,0,4); 
  
 }
 ]]></interpretC>
@@ -67,7 +68,7 @@ Notations...
   strcat(p1,otlpath,segstr);   // Data/PID/SCN/otl/glm
   strcat(fname,p1,"_Notations.4.6.e1.xml");   // final Notes file name
 
-  SMI_SaveNotes(0,fname); // 0 = don't ask where to save
+  SMI_SaveNotes(0,fname); // 0 = don't ask where to save (overwrites note file)
 } 
 ]]></interpretC>
 

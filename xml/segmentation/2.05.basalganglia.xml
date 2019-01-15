@@ -4,6 +4,7 @@
 
 <interpretC goon="yes" doonload="yes" >
 <![CDATA[ int main(void) {
+  SMI_LoadAllOtlFiles(2); // 2=don't load if already loaded
   SMI_ClearPossibleLabels("50.0");
   SMI_SetPossibleLabel("Left Caudate",1);
   SMI_SetPossibleLabel("Right Caudate",1);
@@ -19,8 +20,8 @@
 ]]></interpretC>
 
 <showtext goon="no" 
-          url="html/segmentation/2.1.CerebralExteriors.html">
-2.4. Basal Ganglia
+          url="html/segmentation/basalganglia.html">
+2.05. Basal Ganglia
  
 NVM is prepared to label only these:
      Left Caudate
@@ -46,7 +47,7 @@ to label those structures.
 ]]></interpretC>
 
 <showtext goon="no" 
-url="html/segmentation/2.1.CerebralExteriors.html">
+url="html/segmentation/basalganglia.html">
 Done.
 </showtext>
 

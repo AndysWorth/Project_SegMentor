@@ -50,10 +50,11 @@
   SMI_SetCurContour(0); // Red
   SMI_SetTool("CONTOURTOOL");
   SMI_ShowHideWindow("AUTOCONTOUR","SHOW");
-  SMI_AddAutoContour("Gray-White",0);
+  //SMI_AddAutoContour("Gray-White",0);
   SMI_SetAutoContourColor("Exterior:1234",0); // 0 is off
-  SMI_SetAutoContourColor("Gray-White:1234",1); // 1 is red
-  SMI_SelectAutoContour("Gray-White:1234"); // 1234 is ignored
+  SMI_SetAutoContourColor("CBM_GW Thresh:1234",0); // 0 is off
+  SMI_SetAutoContourColor("GW Thresh AutoProc:1234",1); // 1 is red
+  SMI_SelectAutoContour("GW Thresh AutoProc:1234"); // 1234 is ignored
  
   // check if WM AutoContour was finished
   strcat(statfile,scnpath,"/status/Done_2.10.01.WMAutoContours.txt");
@@ -74,7 +75,7 @@ Using previously labeled Exterior,
 ventricles, etc., this script will find 
 and label the Cerebral White Matter.
  
-The first step is to set up AutoContours
+The first step is to fix up AutoContours
 for the White Matter: move to represenatative
 slices in the scan and use the Contour Tool
 to set and adjust the Red iso-intensity value
@@ -86,6 +87,7 @@ when done to save the AutoContour file...
 
 <interpretC goon="yes" doonload="yes" >
 <![CDATA[ int main(void) {
+  SMI_SetAutoContourColor("GW Thresh AutoProc:1234",0); // 0 is off
   SMI_SaveAutoContour();
   // Save 'Done' file for this task
   SMI_AppendTaskDoneFileInfo("2.10.01 Save WM AutoContours", statfile,1);
@@ -166,7 +168,8 @@ Alright, here I go.  This will take a while
     SMI_ClearTheContour("Coronal","DELCONTKEY",curSli);
     curSli++;
     } // while
-  SMI_SetAutoContourColor("Gray-White:1234",0); // 0 is off
+  SMI_SetAutoContourColor("GW Thresh AutoProc:1234",0); // 0 is off
+  SMI_SaveAutoContour();
   } 
 ]]></interpretC>
 
@@ -241,6 +244,7 @@ Outlines are now loading.
   SMI_ShowHideWindow("AUTOCONTOUR","HIDE");
   SMI_SetSegmenterPrefix("glm");
   SMI_LoadAllOtlFiles();
+  SMI_IgnoreUnlabeledOtls(1); // 1 means yes ignore them
   SMI_SetSegmenterPrefix("wm_");
   SMI_LoadAllOtlFiles(1); // 1 means merge
   SMI_SetSegmenterPrefix("glm"); // save as glm!
@@ -252,10 +256,11 @@ url="html/segmentation/cerebralwm.html">
 2.10 Cerebral White Matter (final step)
 
 Now you may do the final editing for
-Cerebral White Matter.
+Cerebral White Matter: add big 'finger'
+regions as necessary.
 
 When you're finished, be sure to
-SAVE ALL OUTLINE FILES.
+@C2SAVE ALL OUTLINE FILES.
 
 Press 'a' to turn off AutoContours and to
 certify that this step is Done.
@@ -263,7 +268,7 @@ certify that this step is Done.
 
 <interpretC goon="yes" >
 <![CDATA[ int main(void) {
-  SMI_SetAutoContourColor("Gray-White:1234",0); // 0 is off
+  SMI_SetAutoContourColor("GW Thresh AutoProc:1234",0); // 0 is off
   SMI_SaveAutoContour();
   }
 ]]></interpretC>

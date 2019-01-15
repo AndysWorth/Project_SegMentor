@@ -42,7 +42,7 @@ be assigned to the largest neighbor.
 <interpretC goon="yes" label="DoItAgain" >
 <![CDATA[ int main(void) {
   //
-  // buld paths and set Notes file name
+  // build paths and set Notes file name
   //
   SMI_GetPIDStr(pidstr);                // PID
   SMI_GetSCNStr(scnstr);                // SCN

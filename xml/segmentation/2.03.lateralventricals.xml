@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  SMI_LoadAllOtlFiles(2); // 2=don't load if already loaded
+  SMI_ClearPossibleLabels("50.0");
+  SMI_SetPossibleLabel("Left Lateral Ventricle",1);
+  SMI_SetPossibleLabel("Right Lateral Ventricle",1);
+  SMI_SetPossibleLabel("3rd Ventricle",1);
+  } 
+]]></interpretC>
+
+
+<showtext goon="no" doonload="yes"
+url="html/segmentation/lateralventricles.html">
+2.03. Lateral Ventricles
+ 
+     Left Lateral Ventricle
+     Right Lateral Ventricle
+     5th Ventricle
+ 
+Once you have extracted outlines for those,
+press 'a' to use the probabilistic atlas
+to label those structures.
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_AutoLabelUnlabeled(0,0); // 1=thisSliceNotAll, 1=askFirst
+  } 
+]]></interpretC>
+
+<showtext goon="no" 
+url="html/segmentation/lateralventricles.html">
+Done.
+</showtext>
+
+</segmentorscript>

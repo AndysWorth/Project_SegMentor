@@ -1,0 +1,111 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>Which PLs to draw to mark PUs</title>
+  </head>
+  <body>
+    <h1>Which PLs to draw to mark PUs</h1>
+    <p>Which Parcellation Lines (PLs) to draw to mark which Parcellation
+      Units (PUs) for the Cerebellum<br>
+    </p>
+    <hr width="100%" size="2"><br>
+    The two screen shots below show the lines that should be used.&nbsp;
+    <b>The trick here is that the <tt>Left CrusII</tt> Parcellation
+      Lines (PL) is never drawn!</b>&nbsp; This makes it so the lines
+    drawn for the Parcellation Units (PUs) at the clockwise and
+    counter-clockwise (medial) extremes (red and purple) always specify
+    the correct region when there is only one PL drawn.&nbsp; Moving
+    laterally from the midline then requires the <tt>Left CrusII</tt>
+    to be skipped.&nbsp; The rule to remember is that the PL <i>marks
+      the end</i> of the PU region going from the mid-line to the left
+    (similarly on the right).&nbsp; Then the presence of cyan and yellow
+    PLs map to PU=CrusII.<br>
+    <br>
+    In slices that have most of the cerebellar PUs:<br>
+    <br>
+    <div align="center"><img
+        src="../images/Screen%20Shot%202017-02-09%20at%2011.12.55%20AM.png"
+        title="Which PLs to draw" alt="Which PLs to draw" width="479"
+        height="548"><br>
+      <div align="left">A more anterior slice that has <tt>Left X</tt>:<br>
+      </div>
+      <br>
+      <img
+        src="../images/Screen%20Shot%202017-02-09%20at%2011.17.04%20AM.png"
+        title="Which PLs to draw" alt="Which PLs to draw" width="409"
+        height="515"><br>
+    </div>
+    <br>
+    Note that the lines drawn above only show schematically where the
+    different PLs should be drawn.&nbsp; They should be drawn on top of
+    the cerebellar exterior region to divide it into PUs.<br>
+    <br>
+    <h2> Drawing Order</h2>
+    In this case where the Parcellation Line is circled in red, the <tt>Left
+      IX</tt> (purple) PL needs to be drawn all the way down instead of
+    doing that with the <tt>Left VIIIb</tt> (green) PL so that the <tt>Left
+      IX</tt> will be labeled correctly.&nbsp; The <tt>Left VIIIb</tt>
+    PL should be a single line that goes from the exterior to just touch
+    the <tt>Left IX</tt> PL.<br>
+    <br>
+    To fixe this, the PL drawing order should be clockwise from the top
+    stopping at Left CrusII, then counter-clockwise from the bottom,
+    instead of just clockwise all the way through. <br>
+    <br>
+    <img
+      src="./images/Screen%20Shot%202017-02-10%20at%2011.18.11%20AM.png"
+      title="Draw Left IX (purple) all the way down" alt="Draw Left IX
+      (purple) all the way down" width="466" height="508"> <img
+src="file:///Volumes/GammaVelorum/NMM/NRI/Cerebellum/SegMentor/html/cbmparce/images/Screen%20Shot%202017-02-10%20at%2011.18.27%20AM.png"
+      title="Draw Left IX (purple) all the way down" alt="Draw Left IX
+      (purple) all the way down" width="464" height="506"><br>
+    <br>
+    <h2>Ignore only a few PL pixels?</h2>
+    In the slice below, the <tt>Left VIIb</tt> (yellow) PL has 1 pixel
+    that shows up in the PU that should be labeled <tt>Left CrusI</tt>.&nbsp;
+    The normal PL to PU mapping is<br>
+    <br>
+    &nbsp;&nbsp;&nbsp; &nbsp;<tt>Left CrusI</tt>, <tt>Left VI</tt> (2
+    PL’s) -&gt; <tt>Left CrusI</tt> PU <br>
+    <br>
+    but the extra pixel of <tt>Left VIIb</tt> showing up means I could
+    add a 3 PL mapping:<br>
+    <br>
+    &nbsp;&nbsp;&nbsp; &nbsp;<tt>Left CrusI</tt>, <tt>Left VI</tt>, <tt>Left
+      VIIb</tt> (3 PL’s) -&gt; <tt>Left CrusI</tt> PU <br>
+    <br>
+    OR, I could just ignore, say, less than 2 or 3 PL pixels that may
+    sometimes occur. <br>
+    <br>
+    This kind of drawing issue (a T junction of two PLs where the extra
+    pixels spill over) seems like something that might happen a
+    lot.&nbsp; But I am hesitant to add a general rule to ignore the PL
+    iff it is only a few pixels because it might hide labeling
+    errors.&nbsp; Adding additional PL to PL mappings to cover cases
+    where it is allowed without adding that general rule might flush out
+    errors.<br>
+    <br>
+    What do you think?&nbsp; Did this happen with parcellating the
+    cortex?&nbsp; If we’re moving to more general auto-labeling using
+    this draw-and-go technique, this seems like it will always be an
+    issue.<br>
+    <blockquote><img
+src="file:///Volumes/GammaVelorum/NMM/NRI/Cerebellum/SegMentor/html/cbmparce/images/Screen%20Shot%202017-02-10%20at%2011.44.53%20AM.png"
+        title="Ignore only a few PL pixels?" alt="Ignore only a few PL
+        pixels?" width="656" height="671"><br>
+    </blockquote>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <font size="-2">&nbsp; © 2017 Neuromorphometrics, Inc. All rights
+      reserved.</font><br>
+  </body>
+</html>

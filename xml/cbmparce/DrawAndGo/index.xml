@@ -1,0 +1,159 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      Number Buttons setup *****************************************************
+-->
+<subscript name="1: Save All Otls" loadinto="1">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SaveAllOtlFiles(0);
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="2: Save Contour" loadinto="2">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetStatusMessage("Saving contour... ");
+  SMI_SaveContour();
+  SMI_SetStatusMessage("Done saving contour.");
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="3: draw-go-next" loadinto="3">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetDoOnDrawDone(15);
+  SMI_SetScriptMessage("Draw then go FORWARD",2,4);
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="4: draw-go-prev" loadinto="4">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetDoOnDrawDone(16);
+  SMI_SetScriptMessage("Draw then go BACKWARD",3,4);
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="5: draw-go-OFF" loadinto="5">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_SetDoOnDrawDone(0);
+  SMI_SetScriptMessage("",0,0);
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="6: WM Parc LH" loadinto="6">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_Start3DROISurface("000 000 000 160 160 160 0");
+//SMI_TurnOn3D(5,4,"0 1.0 108 110 148 0 000 000 000 ");
+//SMI_Show3DROISurface();
+//  Setting 3D view and window position:
+  SMI_3DSetInitialPosition(); // always required
+  SMI_3DSetClippingRange("185.284","473.374"); 
+  SMI_3DSetFocalPoint("77.5","75.5","96.0");
+  SMI_3DSetPosition("68.5009","-236.745","87.4419");
+  SMI_3DSetViewUp("-1.0","0.0","0.0");
+  SMI_3DSetWindowLocAndSize(20,100,600,500); //window position+size
+  //  Left WM with labels
+  SMI_TurnOn3D(5,4,"0 1.0 108 110 148 0 000 000 000 ");
+  SMI_Show3DROISurface(); // this one must be here (last)
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="7: WM Parc RH" loadinto="7">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_Start3DROISurface("000 000 000 160 160 160 0");
+  //SMI_TurnOn3D(5,3,"0 1.0 108 110 148 0 000 000 000 ");
+//SMI_Show3DROISurface();
+  SMI_3DSetInitialPosition(); // always required
+  SMI_3DSetClippingRange("185.284","473.374");
+  SMI_3DSetFocalPoint("77.5","75.5","96.0");
+  SMI_3DSetPosition("68.5009","-236.745","87.4419");
+  SMI_3DSetViewUp("-1.0","0.0","0.0");
+  SMI_3DSetWindowLocAndSize(20,650,600,500); //window position+size
+  //  Right WM with labels
+  SMI_TurnOn3D(5,3,"0 1.0 108 110 148 0 000 000 000 ");
+  SMI_Show3DROISurface(); // this one must be here (last)
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="8: GM Parc LH" loadinto="8">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_Start3DROISurface("000 000 000 160 160 160 0");
+  SMI_3DSetInitialPosition(); // always required
+  SMI_3DSetClippingRange("185.284","473.374");
+  SMI_3DSetFocalPoint("77.5","75.5","96.0");
+  SMI_3DSetPosition("68.5009","-236.745","87.4419");
+  SMI_3DSetViewUp("-1.0","0.0","0.0");
+  SMI_3DSetWindowLocAndSize(1300,100,600,500); //window position+size
+  //  Left Parcellation Units on GM:
+  SMI_TurnOn3D(4,7,"0 1.0 118 128 138 0 000 000 000 ");
+  SMI_Show3DROISurface(); // this one must be here (last)
+  } 
+]]></interpretC>
+</subscript>
+
+<subscript name="9: GM Parc RH" loadinto="9">
+<interpretC goon="yes" doonload="yes">
+<![CDATA[ int main(void) {
+  SMI_Start3DROISurface("000 000 000 160 160 160 0");
+//SMI_Show3DROISurface();
+  SMI_3DSetInitialPosition(); // always required
+  SMI_3DSetClippingRange("185.284","473.374");
+  SMI_3DSetFocalPoint("77.5","75.5","96.0");
+  SMI_3DSetPosition("68.5009","-236.745","87.4419");
+  SMI_3DSetViewUp("-1.0","0.0","0.0");
+  SMI_3DSetWindowLocAndSize(1300,650,600,500); //window position+size
+  //  Right Parcellation Units on GM:
+  SMI_TurnOn3D(4,6,"0 1.0 118 128 138 0 000 000 000 ");
+  SMI_Show3DROISurface(); // this one must be here (last)
+  } 
+]]></interpretC>
+</subscript>
+
+
+<!-- 
+      Tasks *******************************************************************
+-->
+<showtext goon="no" doonload="yes" url="html/cbmparce/index.html">
+This SegMentor script is your guide for 
+Parcellation of the Cerebellum. 
+ 
+Hit the Enter key (with the main window selected
+and the mouse over an image) to begin...
+</showtext>
+
+<task label="CBM Parcellation" url="html/cbmparce/index.html">
+
+  <choice>
+    <condition_text>Parcellation Setup</condition_text>
+    <filename>xml/cbmparce/DrawAndGo/setup.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3.1. Left Parc Units</condition_text>
+    <filename>xml/cbmparce/DrawAndGo/3.3.LeftParcUnits.xml</filename>
+  </choice>
+
+  <choice>
+    <condition_text>3.2. Right Parc Units</condition_text>
+    <filename>xml/cbmparce/DrawAndGo/3.4.RightParcUnits.xml</filename>
+  </choice>
+
+</task>
+
+</segmentorscript>
+

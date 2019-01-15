@@ -1,0 +1,122 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<!-- 
+      Start ********************************************************************
+-->
+
+<showtext goon="yes" doonload="yes" >
+Show Cerebellum Magic Surface
+ 
+Using AutoContour CBM Thresh AutoProc to
+create 3D cerebellum surface...
+</showtext>
+
+<!-- 
+      Main *********************************************************************
+-->
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  // start 3D windowd to create data structures
+  //                      Bckg RGB   NoClr RGB   twist mellon
+  //                     ----------- ----------- -
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+ 
+  // Load outlines to find cerebellum slices
+  SMI_LoadAllOtlFiles(2); // 2=don't load if already loaded
+ 
+  // find cerebellum slices
+  firstSli = SMI_GetFirstSliceNumWith(1,"Cerebellum Exterior");
+  Print("Return value from SMI_GetFirstSliceNumWith was ",firstSli);
+  lastSli = SMI_GetLastSliceNumWith(1,"Cerebellum Exterior");
+  Print("Return value from SMI_GetLastSliceNumWith was ",lastSli);
+ 
+  SMI_ShowHideWindow("AUTOCONTOUR","SHOW");
+  SMI_SetAutoContourColor("JT1- Thresh:1234",1); // 1 is red
+  SMI_SelectAutoContour("JT1- Thresh:1234"); // 1234 is ignored
+ 
+  for ( ii=firstSli; ii<lastSli; ii++) {
+    SMI_SetCurrentSlice("Coronal",ii);
+    SMI_SetCBMask("JT1-_Thresh:","R",1); // 1=Right Cerebellum
+    Print("Done with slice ",ii);
+    }
+  SMI_SaveAutoContourMask("JT1-_Thresh:",12,1); // 12=SMIGG_MASK, 1=Right
+  SMI_SetAutoContourColor("JT1- Thresh:1234",0); // 1 is off
+ 
+  // this one string can only be 150 characters in total length!
+  //                     ROI name otl opac lo thr hi use? colorRGB
+  //                     --------- - --- ----------  -------------
+  SMI_Add3DAutoContSurface("UNUSED 0 1.0 108 128 148 1 220 248 164 ");
+  SMI_Show3DROISurface();
+  SMI_ExportVRML("JT1aR.wrl");
+  SMI_FreeCBMask("JT1-_Thresh:","R",2);
+  SMI_FreeLabelSetSurfaceShow();
+  SMI_Stop3DROISurface();
+}
+]]></interpretC>
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+  SMI_SetAutoContourColor("JT1 Thresh:1234",1); // 1 is red
+  SMI_SelectAutoContour("JT1 Thresh:1234"); // 1234 is ignored
+ 
+  for ( ii=firstSli; ii<lastSli; ii++) {
+    SMI_SetCurrentSlice("Coronal",ii);
+    SMI_SetCBMask("JT1_Thresh:","R",1); // 1=Right Cerebellum
+    Print("Done with slice ",ii);
+    }
+  SMI_SaveAutoContourMask("JT1_Thresh:",12,1); // 12=SMIGG_MASK, 1=Right
+  SMI_SetAutoContourColor("JT1 Thresh:1234",0); // 0 is off
+ 
+  // this one string can only be 150 characters in total length!
+  //                     ROI name otl opac lo thr hi use? colorRGB
+  //                     --------- - --- ----------  -------------
+  SMI_Add3DAutoContSurface("UNUSED 0 1.0 108 128 148 1 220 248 164 ");
+  SMI_Show3DROISurface();
+  SMI_ExportVRML("JT1bR.wrl");
+  SMI_FreeCBMask("JT1_Thresh:","R",2);
+  SMI_FreeLabelSetSurfaceShow();
+  SMI_Stop3DROISurface();
+}
+]]></interpretC>
+
+<interpretC goon="yes" doonload="yes" >
+<![CDATA[ int main(void) {
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+  SMI_SetAutoContourColor("JT1+ Thresh:1234",1); // 1 is red
+  SMI_SelectAutoContour("JT1+ Thresh:1234"); // 1234 is ignored
+ 
+  for ( ii=firstSli; ii<lastSli; ii++) {
+    SMI_SetCurrentSlice("Coronal",ii);
+    SMI_SetCBMask("JT1+_Thresh:","R",1); // 1=Right Cerebellum
+    Print("Done with slice ",ii);
+    }
+  SMI_SaveAutoContourMask("JT1+_Thresh:",12,1); // 12=SMIGG_MASK, 1=Right
+  SMI_SetAutoContourColor("JT2+ Thresh:1234",0); // 0 is off
+ 
+  // this one string can only be 150 characters in total length!
+  //                     ROI name otl opac lo thr hi use? colorRGB
+  //                     --------- - --- ----------  -------------
+  SMI_Add3DAutoContSurface("UNUSED 0 1.0 108 128 148 1 220 248 164 ");
+  SMI_Show3DROISurface();
+  SMI_ExportVRML("JT1cR.wrl");
+  SMI_FreeCBMask("JT1+_Thresh:","R",2);
+  SMI_FreeLabelSetSurfaceShow();
+  SMI_Stop3DROISurface();
+}
+]]></interpretC>
+
+<showtext goon="yes" label="TheEnd">
+That's all she wrote.
+</showtext>
+
+<interpretC goon="yes" label="theCmd" >
+<![CDATA[ int main(void) {
+  SMI_ThatsAllSheWrote();
+  } 
+]]></interpretC>
+
+</segmentorscript>

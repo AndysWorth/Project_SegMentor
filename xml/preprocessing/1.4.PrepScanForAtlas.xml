@@ -1,0 +1,322 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<showtext goon="no"  doonload="yes" 
+          url="html/preprocessing/PrepareScanForAtlas/AtlasLandmarks.html" >
+@l@bSet Atlas Landmarks
+ 
+Press Enter TO SKIP A BIT, BROTHER
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_SetTool("LANDMARKTOOL");
+  SMI_ChooseLandmark("AC_POINT");
+  // hide all landmarks
+  SMI_HideShowLandmarks("Sagittal",0);
+  SMI_HideShowLandmarks("Axial",0);
+  SMI_HideShowLandmarks("Coronal",0);
+  SMI_ShowHideWindow("LANDMARKS","HIDE");
+  SMI_HideShowContour("Coronal",0);
+  SMI_HideShowContour("Sagittal",0);
+  SMI_HideShowContour("Axial",0);
+  SMI_HideShowOutlines("Coronal",0);
+  SMI_HideShowOutlines("Sagittal",0);
+  SMI_HideShowOutlines("Axial",0);
+  SMI_SetTool("ARROWTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="yes"  doonload="yes"
+          url="html/preprocessing/PrepareScanForAtlas/AtlasLandmarks.html" >
+@l@bDouble Click on AC
+ 
+All views are centered near the AC Point
+and the Landmarks have been hidden.
+The Arrow tool is selected.  
+ 
+Please double click on the the AC Point.
+ 
+Press Enter to go on to set the zooms
+and positions...
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_SetTool("ZOOMTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="yes"  doonload="yes"
+          url="html/preprocessing/PrepareScanForAtlas/AtlasLandmarks.html" >
+@l@bZoom
+ 
+All views are centered near the AC Point
+and the Landmarks have been hidden.
+The Zoom tool is selected.  
+ 
+Please zoom in so you can find the AC Point.
+ 
+Press Enter to go on to adjust brightness
+and contrast...
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_SetTool("ARROWTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="yes"  doonload="yes"
+          url="html/preprocessing/PrepareScanForAtlas/AtlasLandmarks.html" >
+@l@bBrightness/Contrast
+ 
+Adjust the brightness/contrast so you 
+can see the AC Point.
+ 
+Then adjust the slice positions to center
+the red projection lines on the AC Point.
+ 
+Press Enter to go on to adjust the landmark
+position...
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_HideShowLandmarks("Coronal",1);
+  SMI_HideShowLandmarks("Sagittal",1);
+  SMI_HideShowLandmarks("Axial",1);
+  SMI_SetTool("LANDMARKTOOL");
+  SMI_ShowHideWindow("LANDMARKS","SHOW");
+  } 
+]]></interpretC>
+
+<showtext goon="yes"  doonload="yes"
+          url="html/preprocessing/PrepareScanForAtlas/AtlasLandmarks.html" >
+@l@bAnterior Commisure
+ 
+Click to set the AC landmark.
+ 
+Use the Landmark tool buttons to
+adjust the AC Landmark position
+ 
+Press Enter to go on to the next landmark,
+the PC point...
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_ChooseLandmark("PC_POINT");
+  SMI_SetTool("ARROWTOOL");
+  SMI_ShowHideWindow("LANDMARKS","HIDE");
+  } 
+]]></interpretC>
+
+<showtext goon="yes"  doonload="yes"
+          url="html/preprocessing/PrepareScanForAtlas/AtlasLandmarks.html" >
+@l@bFind PC Point
+ 
+Adjust the slice positions to center the
+red projection lines on the PC point.
+Be sure to try to keep the PC point in the
+same planes as the AC point.
+ 
+Press Enter to go on to adjust the PC 
+landmark position...
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_SetTool("LANDMARKTOOL");
+  SMI_ShowHideWindow("LANDMARKS","SHOW");
+  } 
+]]></interpretC>
+
+<showtext goon="yes"  doonload="yes"
+          url="html/preprocessing/PrepareScanForAtlas/AtlasLandmarks.html" >
+@l@b Posterior Commisure
+ 
+Click to set the PC landmark.
+ 
+Now use the Landmark tool buttons to
+adjust the PC Landmark position.
+ 
+Press Enter to go on to the next landmark,
+the Anterior point...
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_SetZooms("Coronal","1.0","1.0",1);
+  SMI_SetZooms("Sagittal","1.0","1.0",1);
+  SMI_SetZooms("Axial","1.0","1.0",1);
+  SMI_GoToLandmark("PC_POINT");
+  SMI_SetTool("ZOOMTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="no"  doonload="yes"
+          url="html/preprocessing/PrepareScanForAtlas/AtlasLandmarks.html" >
+@l@bRe-Zoom
+ 
+The zooms ahve been reset.  Zoom in as 
+necessary, but leave space so you can
+see all landmarks at once.
+ 
+When done, press Enter to go on...
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_ChooseLandmark("Anterior");
+  SMI_SetTool("LANDMARKTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="no"  doonload="yes"
+          url="html/preprocessing/PrepareScanForAtlas/AtlasLandmarks.html" >
+@l@bAnterior 
+ 
+First adjust the slice positions to be able
+to see the PC point.
+ 
+Then use the Landmark tool buttons to
+adjust the Anterior Landmark position.
+ 
+When done, press Enter to go on to adjust 
+the Posterior landmark position...
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_ChooseLandmark("Posterior");
+  SMI_SetTool("LANDMARKTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="no"  doonload="yes"
+          url="html/preprocessing/PrepareScanForAtlas/AtlasLandmarks.html" >
+@l@bPosterior 
+ 
+First adjust the slice positions to be able
+to see the PC point.
+ 
+Then use the Landmark tool buttons to
+adjust the Posterior Landmark position.
+ 
+When done, press Enter to go on to adjust 
+the Left landmark position...
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_ChooseLandmark("Left");
+  SMI_SetTool("LANDMARKTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="no"  doonload="yes"
+          url="html/preprocessing/PrepareScanForAtlas/AtlasLandmarks.html" >
+@l@bLeft 
+ 
+First adjust the slice positions to be able
+to see the PC point.
+ 
+Then use the Landmark tool buttons to
+adjust the Left Landmark position.
+Note: it will be on the RIGHT side of
+the image because the subject is facing
+you.
+ 
+When done, press Enter to go on to adjust 
+the Right landmark position...
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_ChooseLandmark("Right");
+  SMI_SetTool("LANDMARKTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="no"  doonload="yes"
+          url="html/preprocessing/PrepareScanForAtlas/AtlasLandmarks.html" >
+@l@bRight 
+ 
+First adjust the slice positions to be able
+to see the PC point.
+ 
+Then use the Landmark tool buttons to
+adjust the Right Landmark position.
+ 
+When done, press Enter to go on to adjust 
+the Superior landmark position...
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_ChooseLandmark("Superior");
+  SMI_SetTool("LANDMARKTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="no"  doonload="yes"
+          url="html/preprocessing/PrepareScanForAtlas/AtlasLandmarks.html" >
+@l@bSuperior 
+ 
+First adjust the slice positions to be able
+to see the PC point.
+ 
+Then use the Landmark tool buttons to
+adjust the Superior Landmark position.
+ 
+When done, press Enter to go on to adjust 
+the Inferior landmark position...
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_ChooseLandmark("Inferior");
+  SMI_SetTool("LANDMARKTOOL");
+  } 
+]]></interpretC>
+
+<showtext goon="no"  doonload="yes"
+          url="html/preprocessing/PrepareScanForAtlas/AtlasLandmarks.html" >
+@l@bInferior
+ 
+First adjust the slice positions to be able
+to see the PC point.
+ 
+Then use the Landmark tool buttons to
+adjust the Inferior Landmark position.
+ 
+Press 'a' to save the landmark file.
+</showtext>
+
+<interpretC goon="yes">
+<![CDATA[ int main(void) {
+  SMI_SaveLandmark();
+  SMI_AddNote(1,0,"Screen capture of Atlas Landmark locations"); 
+  // 1 = save notes after adding, 0 = don't ask for name
+  } 
+]]></interpretC>
+
+<showtext goon="no"  doonload="yes"
+          url="html/preprocessing/PrepareScanForAtlas/SaveAsNIFTIforAtlas.html" >
+@l@bScreen Capture
+ 
+Press the camera button in the note
+window to do a screen capture to save a
+picture of all landmarks and the scan
+name.
+ 
+Be sure to include the PID and SCN numbers 
+at the top in the image captured.
+ 
+When done, press 'a' to go on and mark 
+this task as done.
+</showtext>
+
+</segmentorscript>

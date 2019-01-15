@@ -1,0 +1,145 @@
+<?xml version="1.0"?>
+
+<segmentorscript>
+
+<showtext goon="yes" doonload="yes" >
+@l@C1 3D CBM Screen Capture
+ 
+3D rendering of cerebellum will be shown.
+ 
+This is an automatic step.
+</showtext>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_LoadAllOtlFiles(2); // 2=don't load if already loaded
+ 
+  SMI_ShowHideWindow("SEGMENTOR","HIDE");
+ 
+  SMI_Start3DROISurface("000 000 000 000 000 000 0");
+  //  Set 3D view and window position: From Anterior
+  SMI_3DSetInitialPosition(); // required to set pos. in Show3DROISurface()
+  SMI_3DSetWindowLocAndSize("2000", "133", "139", "135");
+
+  SMI_3DSetClippingRange(" 87.7", "223.6");
+  SMI_3DSetViewUp("  0.0", " -1.0", "  0.0");
+  SMI_3DSetFocalPoint(" 55.4", "128.9", " 60.7");
+  SMI_3DSetPosition(" 55.4", "129.9", "208.4");
+ 
+  SMI_ImportVRML("JT1cL.wrl");
+  SMI_Show3DROISurface();
+
+  //SMI_3DAzimuth("90.0");
+  //SMI_3DElevation();
+  //SMI_3DZoom("1.8");
+ 
+  //
+  // buld strings for paths and result png picture file
+  //
+  SMI_GetPIDStr(pidstr);                 // PID
+  SMI_GetSCNStr(scnstr);                 // SCN
+  strcat(pidpath,"3D/",pidstr);          // .../3D/PID
+  strcat(pidpath,pidpath,"_");           // .../3D/PID_
+  strcat(scnpath,pidpath,scnstr);        // .../3D/PID_SCN
+  strcat(fullname,scnpath,"_Ant.png");   // .../3D/PID_SCN_Ant.png
+  SMI_ScreenShot3D(fullname);
+  } 
+]]></interpretC>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+ 
+  //  Change 3D view and window position: From Left Lateral
+  SMI_3DSetClippingRange("  8.1", "367.2");
+  SMI_3DSetPosition("-89.6", "131.4", " 61.9");
+ 
+  SMI_CallSetCamera();
+ 
+  //
+  // buld strings for paths and result png picture file
+  //
+  strcat(fullname,scnpath,"_Lat.png");   // .../3D/PID_SCN_Lat.png
+  SMI_ScreenShot3D(fullname);
+  } 
+]]></interpretC>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+ 
+  //  Change 3D view and window position: From Posterior
+  SMI_3DSetClippingRange(" 84.5", "222.1");
+  SMI_3DSetPosition(" 56.3", "127.1", "-84.6");
+ 
+  SMI_CallSetCamera();
+ 
+  //
+  // buld strings for paths and result png picture file
+  //
+  strcat(fullname,scnpath,"_Pos.png");   // .../3D/PID_SCN_Pos.png
+  SMI_ScreenShot3D(fullname);
+  } 
+]]></interpretC>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+ 
+  //  Change 3D view and window position: From Left Medial
+  SMI_3DSetClippingRange(" 96.2", "206.7");
+  SMI_3DSetPosition("200.4", "127.6", " 60.0");
+ 
+  SMI_CallSetCamera();
+ 
+  //
+  // buld strings for paths and result png picture file
+  //
+  strcat(fullname,scnpath,"_Med.png");   // .../3D/PID_SCN_Med.png
+  SMI_ScreenShot3D(fullname);
+  } 
+]]></interpretC>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+ 
+  //  Change 3D view and window position: From Superior 
+  //                     (image right is anterior, left is posterior)
+  SMI_3DSetClippingRange(" 83.1", "223.3");
+  SMI_3DSetViewUp(" -1.0", "  0.0", " -0.0");
+  SMI_3DSetPosition(" 55.0", "-16.1", " 60.4");
+
+  SMI_CallSetCamera();
+ 
+  //
+  // buld strings for paths and result png picture file
+  //
+  strcat(fullname,scnpath,"_Sup.png");   // .../3D/PID_SCN_Sup.png
+  SMI_ScreenShot3D(fullname);
+  } 
+]]></interpretC>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+ 
+  //  Change 3D view and window position: From Inferior 
+  //                     (image right is anterior, left is posterior)
+  SMI_3DSetClippingRange(" 82.5", "224.1");
+  SMI_3DSetViewUp("  1.0", " -0.0", " -0.0");
+  SMI_3DSetPosition(" 55.9", "273.9", " 59.0");
+ 
+  SMI_CallSetCamera();
+ 
+  //
+  // buld strings for paths and result png picture file
+  //
+  strcat(fullname,scnpath,"_Inf.png");   // .../3D/PID_SCN_Inf.png
+  SMI_ScreenShot3D(fullname);
+  } 
+]]></interpretC>
+
+<interpretC goon="yes" >
+<![CDATA[ int main(void) {
+  SMI_ThatsAllSheWrote();
+  } 
+]]></interpretC>
+
+</segmentorscript>
+

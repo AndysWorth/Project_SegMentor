@@ -10,17 +10,121 @@
       <meta charset="utf-8">
     </h2>
     <h2><a href="../../index.html">MRI Brain Labeling</a>: Parcellation
-      of Cerebellar Cortex<br>
-    </h2>
-    Wouldn't it be nice if there was something here?&nbsp; Why, yes it
-    would.&nbsp; Thanks for asking!<br>
-    <div align="center"><br>
-    </div>
-    <br>
-    <br>
+      of Cerebellar Cortex</h2>
+    <blockquote> <a
+href="file:///Users/andy/NMM/NRI/Cerebellum/Literature/MRI_Atlas_of_the_Cerebellum/MRI.pdf"
+        style="font-family: Times; font-size: medium; font-style:
+        normal; font-variant-ligatures: normal; font-variant-caps:
+        normal; font-weight: normal; letter-spacing: normal; orphans: 2;
+        text-align: start; text-indent: 0px; text-transform: none;
+        white-space: normal; widows: 2; word-spacing: 0px;
+        -webkit-text-stroke-width: 0px;">MRI_Atlas_of_the_Cerebellum</a><br>
+      <br>
+      <span style="color: rgb(34, 34, 34); font-family: Arial,
+        sans-serif; font-size: 13px; font-style: normal;
+        font-variant-ligatures: normal; font-variant-caps: normal;
+        font-weight: normal; letter-spacing: normal; orphans: 2;
+        text-align: left; text-indent: 0px; text-transform: none;
+        white-space: normal; widows: 2; word-spacing: 0px;
+        -webkit-text-stroke-width: 0px; background-color: rgb(248, 248,
+        248); display: inline !important; float: none;">Schmahmann,
+        Jeremy D., Julien Doyon, David McDonald, Colin Holmes, Karyne
+        Lavoie, Amy S. Hurwitz, Noor Kabani, Arthur Toga, Alan Evans,
+        and Michael Petrides. "Three-dimensional MRI atlas of the human
+        cerebellum in proportional stereotaxic space."<span
+          class="Apple-converted-space">&nbsp;</span></span><i
+        style="color: rgb(34, 34, 34); font-family: Arial, sans-serif;
+        font-size: 13px; font-variant-ligatures: normal;
+        font-variant-caps: normal; font-weight: normal; letter-spacing:
+        normal; orphans: 2; text-align: left; text-indent: 0px;
+        text-transform: none; white-space: normal; widows: 2;
+        word-spacing: 0px; -webkit-text-stroke-width: 0px;
+        background-color: rgb(248, 248, 248);">Neuroimage</i><span
+        style="color: rgb(34, 34, 34); font-family: Arial, sans-serif;
+        font-size: 13px; font-style: normal; font-variant-ligatures:
+        normal; font-variant-caps: normal; font-weight: normal;
+        letter-spacing: normal; orphans: 2; text-align: left;
+        text-indent: 0px; text-transform: none; white-space: normal;
+        widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px;
+        background-color: rgb(248, 248, 248); display: inline
+        !important; float: none;"><span class="Apple-converted-space">&nbsp;</span>10,
+
+
+
+        no. 3 (1999): 233-260. <a
+href="file:///Users/andy/NMM/NRI/Cerebellum/Literature/Three-Dimensional%20MRI%20Atlas%20of%20the%20Human%20Cerebellum%20in%20Proportional%20Stereotaxic%20Space.pdf">(pdf)</a></span><br>
+      <span style="color: rgb(34, 34, 34); font-family: Arial,
+        sans-serif; font-size: 13px; font-style: normal;
+        font-variant-ligatures: normal; font-variant-caps: normal;
+        font-weight: normal; letter-spacing: normal; orphans: 2;
+        text-align: left; text-indent: 0px; text-transform: none;
+        white-space: normal; widows: 2; word-spacing: 0px;
+        -webkit-text-stroke-width: 0px; background-color: rgb(248, 248,
+        248); display: inline !important; float: none;"></span></blockquote>
+    <span style="color: rgb(34, 34, 34); font-family: Arial, sans-serif;
+      font-size: 13px; font-style: normal; font-variant-ligatures:
+      normal; font-variant-caps: normal; font-weight: normal;
+      letter-spacing: normal; orphans: 2; text-align: left; text-indent:
+      0px; text-transform: none; white-space: normal; widows: 2;
+      word-spacing: 0px; -webkit-text-stroke-width: 0px;
+      background-color: rgb(248, 248, 248); display: inline !important;
+      float: none;"> </span> <span style="color: rgb(34, 34, 34);
+      font-family: Arial, sans-serif; font-size: 13px; font-style:
+      normal; font-variant-ligatures: normal; font-variant-caps: normal;
+      font-weight: normal; letter-spacing: normal; orphans: 2;
+      text-align: left; text-indent: 0px; text-transform: none;
+      white-space: normal; widows: 2; word-spacing: 0px;
+      -webkit-text-stroke-width: 0px; background-color: rgb(248, 248,
+      248); display: inline !important; float: none;"><br>
+    </span><img src="images/cerebellar_regions.png" title="Cerebellar
+      Regions" alt="Cerebellar Regions" width="655" height="622"><br>
+    <ol>
+      <li>&nbsp;Label Cerebellum Exterior, brain stem and ventricles (do
+        not label WM) in general following <a
+href="file:///Volumes/GammaVelorum/NMM/NRI/Cerebellum/SegMentor/html/segmentation/cerebellum.html">Cerebellum
+
+
+          Segmentation</a>, but interpolation can be used to skip every
+        other slice for the exterior.&nbsp; You can check in each scan
+        and go on to the next.<br>
+      </li>
+      <li>&nbsp;After exteriors exist,&nbsp; the GM and WM peaks will be
+        found inside the exterior and the G-W and "JT" thresholds will
+        be calculated.&nbsp; Using these, WM will be extracted and
+        labeled, and the "JT" surfaces will be created.&nbsp; The first
+        part is done by calling <tt>doEstimateCBMThresh.py</tt>, then
+        the AutoContours generated by that can be edited as
+        necessary.&nbsp; Also e.g., <tt>doMakeLefCBMSurfaces.py</tt>
+        will be called to generate the surfaces.&nbsp; </li>
+      <li><span>When the automation is finished, you can label WM by
+          clicking on&nbsp; "<tt>2.11.CerebellarWhitematter</tt>" which
+          is the last step under "<tt>2. Basic Segmentation</tt>".&nbsp;
+          This script will guide you through all steps: editing the
+          (previously created) AutoContour "<tt>CBM_GW Thresh</tt>" and
+          saving them, then re-running NVM to do the WM
+          extraction.&nbsp; You could step though each slice and press
+          '2' in NVM to run <tt>SMI_ExtractAndLabelWM</tt>, which calls
+          <tt>nvm_OutlineScan::ExtractAndLabelWhiteMatter()</tt>, but
+          you're better off letting the script go through all
+          slices.&nbsp; You'll keep re-running NVM to go to the next
+          step and the final one is to edit the cerebellar WM outlines
+          as necessary.</span></li>
+      <li>&nbsp;Using the JT surfaces, sulci lines can be drawn to
+        understand the anatomy.</li>
+      <li>&nbsp;Run "Draw and Go" parcellation and finally check the
+        results.&nbsp; You can basically just keep pressing 'a' to
+        advance the SegMentor script and it will go through all of these
+        steps.&nbsp; Each script is for a separate PU.&nbsp; It will set
+        up the contour to draw and you can step through all
+        slices.&nbsp; Then 'a' goes on to the next.&nbsp; Click for a
+        description of <a href="DrawAndGo/WhichPLstodrawtomarkPUs.html">which
+          Parcellation Lines (PLs) to draw to mark which Parcellation
+          Units (PUs)</a>.<br>
+      </li>
+    </ol>
     <ol>
     </ol>
-    <p><font size="-2">&nbsp; © 2015 Neuromorphometrics, Inc. All rights
-        reserved.</font></p>
+    <p><font size="-2">&nbsp; © 2015-2017 Neuromorphometrics, Inc. All
+        rights reserved.</font></p>
   </body>
 </html>
